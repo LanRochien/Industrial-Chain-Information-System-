@@ -74,45 +74,55 @@ const submitForm = (formEl) => {
 </script>
 
 <template>
-  <div class="form-container">
-    <h2>产业链智能推荐系统</h2>
-    <el-form
-        ref="ruleFormRef"
-        style="max-width: 600px"
-        :model="ruleForm"
-        status-icon
-        :rules="rules"
-        label-width="auto"
-        class="demo-ruleForm"
-    >
-      <el-form-item label="用户名">
-        <el-input v-model="form.name"
-                  placeholder="请输入用户名"
-                  clearable/>
-      </el-form-item>
-      <el-form-item label="密码" prop="pass">
-        <el-input v-model="ruleForm.pass" type="password" autocomplete="off" />
-      </el-form-item>
-      <el-form-item label="验证码" prop="age">
-        <el-input v-model.number="ruleForm.code" />
-      </el-form-item>
-      <el-form-item>
-        <el-button type="primary" @click="submitForm(ruleFormRef)">
-          Submit
-        </el-button>
+  <div class="full-screen-background">
+    <div class="form-container">
+      <h2>产业链智能推荐系统</h2>
+      <el-form
+          ref="ruleFormRef"
+          style="max-width: 600px"
+          :model="ruleForm"
+          status-icon
+          :rules="rules"
+          label-width="auto"
+          class="login-ruleForm"
+      >
+        <el-form-item label="用户名">
+          <el-input v-model="form.name"
+                    placeholder="请输入用户名"
+                    clearable/>
+        </el-form-item>
+        <el-form-item label="密码" prop="pass">
+          <el-input v-model="ruleForm.pass" type="password" autocomplete="off" />
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" @click="submitForm(ruleFormRef)">
+            Submit
+          </el-button>
 
-      </el-form-item>
-    </el-form>
+        </el-form-item>
+      </el-form>
+    </div>
   </div>
+
 </template>
 
 <style scoped>
+
+.full-screen-background {
+  background-image: url('../../assets/index0.jpg'); /* 替换为你的背景图片路径 */
+  background-size: cover;
+  background-position: center;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 /* 设置盒子容器的样式 */
 .form-container {
-  background-color: #ffffff;
-  border: 1px solid #eaeaea;
+  background-color: rgba(0, 128, 0, 0.3); /* 半透明背景 */
   padding: 20px;
-  margin: 20px auto;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
   width: 350px;
   height: 450px;
@@ -135,4 +145,6 @@ h2 {
   text-align: center;
   margin-bottom: 20px;
 }
+
 </style>
+
