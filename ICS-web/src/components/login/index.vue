@@ -1,76 +1,57 @@
 <script setup>
-// import {reactive} from 'vue'
-
-const form = reactive({
-  name: '',
-  password: '',
-})
-
-const onSubmit = () => {
-  console.log('submit!')
-}
-
-import { reactive, ref } from 'vue'
+import {reactive, ref} from 'vue'
 
 const ruleFormRef = ref()
 
-const checkAge = (rule, value, callback) => {
-  if (!value) {
-    return callback(new Error('请输入验证码'))
+// 验证用户名
+const validateName = (rule, value, callback) => {
+  if (value === '') {
+    callback(new Error('请输入用户名称'));
+  } else if (value.length < 3 || value.length > 20) {
+    callback(new Error('用户名长度应在3到20个字符之间'));
+  } else if (!/^\w+$/.test(value)) {
+    callback(new Error('用户名只能包含字母、数字和下划线'));
+  } else {
+    callback();
   }
-  setTimeout(() => {
-    if (!Number.isInteger(value)) {
-      callback(new Error('Please input digits'))
-    } else {
-      if (value < 18) {
-        callback(new Error('Age must be greater than 18'))
-      } else {
-        callback()
-      }
-    }
-  }, 1000)
-}
+};
 
-// 判断密码输入
+// 验证密码
 const validatePass = (rule, value, callback) => {
   if (value === '') {
-    callback(new Error('请输入密码'))
-  }
-}
-
-// 判断验证码输入
-const validateCode = (rule, value, callback) => {
-  if (value === '') {
-    callback(new Error('Please input the password'))
+    callback(new Error('请输入登录密码'));
+  } else if (value.length < 6 || value.length > 20) {
+    callback(new Error('密码长度应在6到20个字符之间'));
+  } else if (!/(?=.*[a-zA-Z])(?=.*\d)/.test(value)) {
+    callback(new Error('密码应包含至少一个字母和一个数字'));
   } else {
-    if (ruleForm.checkPass !== '') {
-      if (!ruleFormRef.value) return
-      ruleFormRef.value.validateField('checkPass')
-    }
-    callback()
+    callback();
   }
-}
+};
 
 const ruleForm = reactive({
-  pass: '',
-  code:''
+  name: '',
+  pass: ''
 })
 
+// 定义数据的验证规则，响应式
+//trigger: 'blur' -> 验证逻辑的触发方式:字段失去焦点时
 const rules = reactive({
-  pass: [{ validator: validatePass, trigger: 'blur' }],
-  age: [{ validator: checkAge, trigger: 'blur' }],
+  name: [{validator: validateName, trigger: 'blur'}],
+  pass: [{validator: validatePass, trigger: 'blur'}],
 })
 
+//API: validate 任一表单项被校验后触发
 const submitForm = (formEl) => {
-  if (!formEl) return
+  if (!formEl) return;
   formEl.validate((valid) => {
     if (valid) {
-      console.log('submit!')
+      console.log('submit!');
     } else {
-      console.log('error submit!')
+      console.log('error submit!');
     }
-  })
-}
+  });
+};
 </script>
 
 <template>

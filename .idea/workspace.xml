@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="eba4a4db-639a-4d33-a7a2-5a0d17ee81b4" name="更改" comment="第一次提交">
-      <change beforePath="$PROJECT_DIR$/ICS-web/src/components/login/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/components/login/index.vue" afterDir="false" />
-    </list>
+    <list default="true" id="eba4a4db-639a-4d33-a7a2-5a0d17ee81b4" name="更改" comment="第x次提交" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -46,7 +44,7 @@
     &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;login&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/Code/WSWorkSpace/industrychain&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/Code/WSWorkSpace/industrychain/ICS-web/package.json&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -84,7 +82,7 @@
   </component>
   <component name="RunManager">
     <configuration name="npm dev" type="js.build_tools.npm">
-      <package-json value="$PROJECT_DIR$/package.json" />
+      <package-json value="$PROJECT_DIR$/ICS-web/package.json" />
       <command value="run" />
       <scripts>
         <script value="dev" />
@@ -109,7 +107,8 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1718767580534</updated>
-      <workItem from="1718767581582" duration="20236000" />
+      <workItem from="1718767581582" duration="20750000" />
+      <workItem from="1718802077179" duration="7971000" />
     </task>
     <task id="LOCAL-00001" summary="第一次提交">
       <option name="closed" value="true" />
@@ -135,7 +134,47 @@
       <option name="project" value="LOCAL" />
       <updated>1718793030480</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="第2次提交">
+      <option name="closed" value="true" />
+      <created>1718801510886</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1718801510886</updated>
+    </task>
+    <task id="LOCAL-00005" summary="第2次提交">
+      <option name="closed" value="true" />
+      <created>1718801514342</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1718801514342</updated>
+    </task>
+    <task id="LOCAL-00006" summary="第2次提交">
+      <option name="closed" value="true" />
+      <created>1718801727372</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1718801727372</updated>
+    </task>
+    <task id="LOCAL-00007" summary="第2次提交">
+      <option name="closed" value="true" />
+      <created>1718801732598</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1718801732598</updated>
+    </task>
+    <task id="LOCAL-00008" summary="第x次提交">
+      <option name="closed" value="true" />
+      <created>1718810130672</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1718810130672</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -166,6 +205,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="第一次提交" />
-    <option name="LAST_COMMIT_MESSAGE" value="第一次提交" />
+    <MESSAGE value="第2次提交" />
+    <MESSAGE value="第x次提交" />
+    <option name="LAST_COMMIT_MESSAGE" value="第x次提交" />
   </component>
 </project>
