@@ -75,9 +75,24 @@ const submitForm = (formEl) => {
 
 <template>
   <div class="full-screen-background">
-    <div class="form-container">
-      <h2>产业链智能推荐系统</h2>
-      <el-form
+    <div class="container">
+    <div class="header" >
+      <img src="../../assets/login/logo.svg" alt="">
+      <div class="title">产业链智能推荐系统</div>
+    </div>
+      <div class="topside">
+        <img src="../../assets/login/topside.svg" alt="">
+      </div>
+      <div class="form-container">
+        <div class="form-head">
+          <div class="form-title">
+            用户登录
+          </div>
+          <div class="form-subtitle">
+            USER LOGIN
+          </div>
+        </div>
+     <el-form
           ref="ruleFormRef"
           style="max-width: 600px"
           :model="ruleForm"
@@ -86,33 +101,56 @@ const submitForm = (formEl) => {
           label-width="auto"
           class="login-ruleForm"
       >
-        <el-form-item label="用户名">
-          <el-input v-model="form.name"
+        <el-form-item >
+
+          <svg t="1718808073076"  viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1046" width="40" height="40"><path d="M512 512c141.141333 0 256-114.816 256-256s-114.858667-256-256-256-256 114.858667-256 256 114.858667 256 256 256zM42.666667 884.778667v21.034666C42.666667 1008 205.525333 1024 407.722667 1024h208.554666C810.538667 1024 981.333333 1008 981.333333 905.813333v-21.034666C981.333333 689.322667 832.256 554.666667 632.704 554.666667H391.253333C191.701333 554.666667 42.666667 689.28 42.666667 884.778667z" fill="#3cdcd2" p-id="1047"></path></svg>          <el-input
+                    v-model="form.name"
                     placeholder="请输入用户名"
                     clearable/>
+
         </el-form-item>
-        <el-form-item label="密码" prop="pass">
-          <el-input v-model="ruleForm.pass" type="password" autocomplete="off" />
+        <el-form-item  prop="pass" >
+          <svg t="1718808113018"  viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1406" id="mx_n_1718808113018" width="40" height="40"><path d="M884.363636 325.818182a93.090909 93.090909 0 0 1 93.090909 93.090909v512a93.090909 93.090909 0 0 1-93.090909 93.090909H139.636364a93.090909 93.090909 0 0 1-93.090909-93.090909V418.909091a93.090909 93.090909 0 0 1 93.090909-93.090909h744.727272z m-372.363636 186.181818a93.090909 93.090909 0 0 0-46.545455 173.707636V791.272727a46.545455 46.545455 0 0 0 93.09091 0l0.046545-105.565091A93.090909 93.090909 0 0 0 512 512z" fill="#3cdcd2" p-id="1407"></path><path d="M512 0c175.197091 0 319.534545 127.627636 325.632 289.373091l0.186182 10.565818V372.363636h-93.090909V299.938909C744.727273 186.786909 641.489455 93.090909 512 93.090909 386.094545 93.090909 285.044364 181.620364 279.505455 290.583273L279.272727 299.938909V372.363636H186.181818V299.938909C186.181818 133.213091 333.032727 0 512 0z" fill="#3cdcd2" p-id="1408"></path></svg>
+          <el-input v-model="ruleForm.pass"
+                    placeholder="请输入密码"
+                    type="password"
+                    autocomplete="off" />
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="submitForm(ruleFormRef)">
-            Submit
+
+          <el-button class="form-submit" type="primary" @click="submitForm(ruleFormRef)">
+            登录
           </el-button>
 
         </el-form-item>
       </el-form>
+    </div>
+      <div class="bottom-side">
+        <img src="../../assets/login/bottomside.svg" alt="">
+      </div>
     </div>
   </div>
 
 </template>
 
 <style scoped>
+.header{
+  color:#3cdcd2;
+  font-weight: bold;
+  font-size: 28px;
+  margin: 20px auto;
+  width: fit-content;
+  display: flex;
+  flex-flow: row;
+
+}
 
 .full-screen-background {
-  background-image: url('../../assets/index0.jpg'); /* 替换为你的背景图片路径 */
+  background-image: url('../../assets/login/index0.jpg');
   background-size: cover;
+  background-repeat: no-repeat;
   background-position: center;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
   display: flex;
   align-items: center;
@@ -121,30 +159,51 @@ const submitForm = (formEl) => {
 
 /* 设置盒子容器的样式 */
 .form-container {
-  background-color: rgba(0, 128, 0, 0.3); /* 半透明背景 */
-  padding: 20px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  width: 350px;
-  height: 450px;
-}
-
-.el-form-item {
-  margin-bottom: 15px;
-}
-
-.el-button--primary {
+  background-image: url("../../assets/login/bg2.svg");
   width: 100%;
-  margin-top: 10px;
-}
+  padding:40px 40px ;
 
-.el-input__inner {
-  height: 40px;
 }
-
-h2 {
-  text-align: center;
+.form-head{
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  color:#3cdcd2 ;
   margin-bottom: 20px;
+  padding-left: 18px;
 }
+.form-head::before {
+  content: "";
+  width: 8px;
+  height:28px;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform:translatey(-40%);
+  background: #3cdcd2;
+}
+.form-title{
+  font-size: 26px;
+  font-weight: bold;
+
+}
+.form-subtitle{
+  font-size: 18px;
+  margin-left: 10px;
+}
+.form-submit{
+  margin: 0 auto;
+  width:100%;
+}
+.el-form-item{
+  margin-bottom: 40px;
+}
+.el-input{
+  width: 80%;
+  height: 40px;
+  margin-left: 20px;
+}
+
 
 </style>
 
