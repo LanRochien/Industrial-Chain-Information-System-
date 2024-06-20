@@ -5,6 +5,7 @@ const ruleFormRef = ref()
 
 const user=1
 const admin=0
+
 // 验证用户名
 const validateName = (rule, value, callback) => {
   if (value === '') {
@@ -47,39 +48,48 @@ const rules = reactive({
 
 
 //API: validate 任一表单项被校验后触发
-const submitForm = (formEl) => {
+const submitForm = (formEl,role) => {
   if (!formEl) return;
 
   formEl.validate((valid) => {
     if (valid) {
-      console.log('submit!');
-      ruleForm.token="new"
       console.log(ruleForm)
     if  (role==user)
       {
+        let data={
+          userName:'',
+          password:'',
+        }
+        data.userName=ruleForm.name
+        data.password=ruleForm.pass
         axios({
           method: 'post',
           url: '/api/user/login',
-          data: {
-            name: '123',
-            password: '1235',
-            token: 'adfadf'
-          }
+          data: data,
+
         }).then((response) => {
+          if (timeVerification(response.data.expriration)){
+
+          }
           //处理token，检验时间
           console.log(response.data)
         })
       }
     else if(role == admin){
+      let data={
+        adminName:'1',
+        password:'2'
+      }
+      data.adminName=ruleForm.name
+      data.password=ruleForm.pass
+
+      console.log(data)
       axios({
         method: 'post',
         url: '/api/admin/login',
-        data: {
-          name: '123',
-          password: '1235',
-          token: 'adfadf'
-        }
+        data: data
       }).then((response) => {
+
         console.log(response.data)
       })
     }
