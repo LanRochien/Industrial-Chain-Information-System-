@@ -1,9 +1,7 @@
 package com.team.service.impl;
 
-import com.team.domain.Admin;
-import com.team.domain.LoginAdmin;
-import com.team.domain.ResponseResult;
-import com.team.service.LoginService;
+import com.team.domain.*;
+import com.team.service.Admin_LoginService;
 import com.team.utils.JwtUtil;
 import com.team.utils.RedisCache;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,13 +10,12 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.Objects;
 
 @Service
-public class LoginServiceImpl implements LoginService {
-
+public class AdminLoginServiceImpl implements Admin_LoginService{
 
     @Autowired
     private AuthenticationManager authenticationManager;
@@ -36,15 +33,18 @@ public class LoginServiceImpl implements LoginService {
             throw new RuntimeException("登录失败");
         }
 
-        //如果认证通过了，使用userid生成一个jwt jwt存入ResponseResult返回
-        LoginAdmin loginAdmin = (LoginAdmin) authenticate.getPrincipal();
-        String adminid = loginAdmin.getAdmin().getAdminId().toString();
-        String jwt = JwtUtil.createJWT(adminid);
-        Map<String,String> map = new HashMap<>();
-        map.put("token",jwt);
-        //把完整的用户信息存入redis  userid作为key
-        redisCache.setCacheObject("login:"+adminid,loginAdmin);
-        return new ResponseResult(200,"登录成功",map);
+        //如果认证通过了，使用id生成一个jwt jwt存入ResponseResult返回
+        LoginAdmin loginadmin = (LoginAdmin) authenticate.getPrincipal();
+        String adminid = loginadmin.getAdmin().getAdminId().toString(); //获取用户id
+        String adminname = loginadmin.getAdmin().getAdminName(); //获取用户名
+        String jwt = JwtUtil.createJWT(adminid);//根据用户id生产jwt
+        //把完整的用户信息存入redis userid作为key
+        redisCache.setCacheObject("login:"+adminid,loginadmin);
+        return new ResponseResult(adminid,adminname,jwt);
+    }
 
+    @Override
+    public ResponseResult logout() {
+        return null;
     }
 }
