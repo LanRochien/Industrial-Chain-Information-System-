@@ -1,6 +1,6 @@
 <script setup>
 import {reactive, ref} from 'vue'
-
+import axios from '../../api/api.js'
 const ruleFormRef = ref()
 
 // 验证用户名
@@ -41,17 +41,38 @@ const rules = reactive({
   pass: [{validator: validatePass, trigger: 'blur'}],
 })
 
+//有效期判断
+
+
 //API: validate 任一表单项被校验后触发
 const submitForm = (formEl) => {
   if (!formEl) return;
+
   formEl.validate((valid) => {
     if (valid) {
       console.log('submit!');
+      ruleForm.token="new"
+      console.log(ruleForm)
+      axios({
+        method: 'get',
+        url: '/api/user/login',
+        data: {
+          name: '123',
+          password: '1235',
+          token:'adfadf'
+        }
+      }).then((response)=>{
+        console.log(response.data)
+      }
+
+      )
     } else {
       console.log('error submit!');
     }
   });
 };
+
+
 </script>
 
 <template>
