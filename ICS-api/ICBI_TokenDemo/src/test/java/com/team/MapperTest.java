@@ -23,10 +23,11 @@ public class MapperTest {
 
 //        $2a$10$npv5JSeFR6/wLz8BBMmSBOMb8byg2eyfK4/vvoBk3RKtTLBhIhcpy
 
-        System.out.println(passwordEncoder.
-                matches("1234",
-                        "$2a$10$npv5JSeFR6/wLz8BBMmSBOMb8byg2eyfK4/vvoBk3RKtTLBhIhcpy"));
-//        String encode = passwordEncoder.encode("1234");
+//        System.out.println(passwordEncoder.
+//                matches("1234",
+//                        "$2a$10$npv5JSeFR6/wLz8BBMmSBOMb8byg2eyfK4/vvoBk3RKtTLBhIhcpy"));
+        String encode = passwordEncoder.encode("达到发发daDF非FSF方法");
+        System.out.println(encode);
 //        String encode2 = passwordEncoder.encode("1234");
 //        System.out.println(encode);
 //        System.out.println(encode2);
