@@ -2,6 +2,7 @@ import { createRouter, createWebHashHistory } from 'vue-router';
 
 // 引入登录页面
 import Login from '../components/login/login.vue'
+import Index from '../components/index/index.vue'
 
 // 本地静态路由
 const constantRoutes = [
@@ -11,8 +12,8 @@ const constantRoutes = [
         component: Login
     },
     {
-        path: '/login',
-        component: Login
+        path: '/index',
+        component: Index
     }
 ];
 

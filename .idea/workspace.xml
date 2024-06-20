@@ -4,17 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="eba4a4db-639a-4d33-a7a2-5a0d17ee81b4" name="更改" comment="第x次提交">
-      <change afterPath="$PROJECT_DIR$/ICS-web/src/api/api.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ICS-web/src/api/index.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/_2024_6_19_11_07____.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/_2024_6_19_11_07____.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/_2024_6_19_11_13____.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/_2024_6_19_11_13____.xml" afterDir="false" />
+    <list default="true" id="eba4a4db-639a-4d33-a7a2-5a0d17ee81b4" name="更改" comment="axios配置">
+      <change afterPath="$PROJECT_DIR$/ICS-web/src/components/index/index.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ICS-web/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ICS-web/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ICS-web/src/components/login/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/components/login/login.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ICS-web/src/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/main.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ICS-web/src/router/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/router/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICS-web/src/style/global.css" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/style/global.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -48,7 +42,9 @@
   &quot;associatedIndex&quot;: 8
 }</component>
   <component name="ProjectId" id="2i55QRvJvKgYeeAyrzMpddDFtmS" />
-  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -126,7 +122,7 @@
       <updated>1718767580534</updated>
       <workItem from="1718767581582" duration="20750000" />
       <workItem from="1718802077179" duration="7971000" />
-      <workItem from="1718852303186" duration="1149000" />
+      <workItem from="1718852303186" duration="11240000" />
     </task>
     <task id="LOCAL-00001" summary="第一次提交">
       <option name="closed" value="true" />
@@ -192,7 +188,14 @@
       <option name="project" value="LOCAL" />
       <updated>1718810130672</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="axios配置">
+      <created>1718853512200</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1718853512200</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -225,6 +228,7 @@
     <MESSAGE value="第一次提交" />
     <MESSAGE value="第2次提交" />
     <MESSAGE value="第x次提交" />
-    <option name="LAST_COMMIT_MESSAGE" value="第x次提交" />
+    <MESSAGE value="axios配置" />
+    <option name="LAST_COMMIT_MESSAGE" value="axios配置" />
   </component>
 </project>
