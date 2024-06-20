@@ -1,9 +1,10 @@
 <script setup>
 import {reactive, ref} from 'vue'
 import axios from '../../api/api.js'
-
 const ruleFormRef = ref()
 
+const user=1
+const admin=0
 // 验证用户名
 const validateName = (rule, value, callback) => {
   if (value === '') {
@@ -52,20 +53,36 @@ const submitForm = (formEl) => {
   formEl.validate((valid) => {
     if (valid) {
       console.log('submit!');
-      ruleForm.token = "new"
+      ruleForm.token="new"
       console.log(ruleForm)
+    if  (role==user)
+      {
+        axios({
+          method: 'post',
+          url: '/api/user/login',
+          data: {
+            name: '123',
+            password: '1235',
+            token: 'adfadf'
+          }
+        }).then((response) => {
+          //处理token，检验时间
+          console.log(response.data)
+        })
+      }
+    else if(role == admin){
       axios({
-        method: 'get',
-        url: '/api/user/login',
+        method: 'post',
+        url: '/api/admin/login',
         data: {
           name: '123',
           password: '1235',
           token: 'adfadf'
         }
       }).then((response) => {
-            console.log(response.data)
-          }
-      )
+        console.log(response.data)
+      })
+    }
     } else {
       console.log('error submit!');
     }
@@ -164,13 +181,21 @@ const timeVerification = (responseTimestampStr) => {
           </div>
           <el-form-item>
 
-            <el-button color="#50c8be" class="form-submit" type="primary" @click="submitForm(ruleFormRef)">
-              登录
-            </el-button>
+          <el-button color="#50c8be" class="form-submit" type="primary" @click="submitForm(ruleFormRef,user)">
+            登录
+          </el-button>
 
-          </el-form-item>
-        </el-form>
-      </div>
+        </el-form-item>
+       <el-form-item>
+
+         <el-button color="#50c8be" class="form-submit" type="primary" @click="submitForm(ruleFormRef,admin)">
+           管理员登录
+         </el-button>
+
+       </el-form-item>
+      </el-form>
+
+    </div>
       <div class="bottom-side">
         <img src="../../assets/login/bottomside.svg" alt="">
       </div>
@@ -180,8 +205,8 @@ const timeVerification = (responseTimestampStr) => {
 </template>
 
 <style scoped>
-.header {
-  color: #3cdcd2;
+.header{
+  color:#3cdcd2;
   font-weight: bold;
   font-size: 28px;
   margin: 20px auto;
@@ -207,55 +232,53 @@ const timeVerification = (responseTimestampStr) => {
 .form-container {
   background-image: url("../../assets/login/bg2.svg");
   width: 100%;
-  padding: 40px 40px;
+  padding:40px 40px ;
 
 }
-
-.form-head {
+.form-head{
   position: relative;
   display: flex;
   align-items: baseline;
-  color: #3cdcd2;
+  color:#3cdcd2 ;
   margin-bottom: 20px;
   padding-left: 18px;
 }
-
 .form-head::before {
   content: "";
   width: 8px;
-  height: 28px;
+  height:28px;
   position: absolute;
   top: 50%;
   left: 0;
-  transform: translatey(-40%);
+  transform:translatey(-40%);
   background: #3cdcd2;
 }
-
-.form-title {
+.form-title{
   font-size: 26px;
   font-weight: bold;
-}
 
-.form-subtitle {
+}
+.form-subtitle{
   font-size: 18px;
   margin-left: 10px;
 }
-
-.form-submit {
+.form-submit{
   margin: 0 auto;
-  width: 100%;
+  width:100%;
 }
-
-.form-item {
+.form-item{
   display: flex;
   margin-bottom: 20px;
 }
-
-.item-input {
+.item-input{
   margin-left: 20px;
-  height: 40px;
+  height:40px;
   width: 80%;
+
 }
+
+
+
 
 
 </style>
