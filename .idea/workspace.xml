@@ -5,16 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="eba4a4db-639a-4d33-a7a2-5a0d17ee81b4" name="更改" comment="第x次提交">
-      <change afterPath="$PROJECT_DIR$/ICS-web/src/api/api.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ICS-web/src/api/index.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/_2024_6_19_11_07____.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/_2024_6_19_11_07____.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/_2024_6_19_11_13____.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/_2024_6_19_11_13____.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ICS-web/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ICS-web/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ICS-web/src/components/login/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/components/login/login.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ICS-web/src/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/main.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICS-web/src/components/login/login.vue" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/components/login/login.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ICS-web/src/router/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/router/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICS-web/src/style.css" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -24,22 +18,24 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Vue Composition API Component" />
         <option value="JavaScript File" />
+        <option value="Vue Composition API Component" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="PUSH_TAGS">
+      <GitPushTagMode>
+        <option name="argument" value="--follow-tags" />
+        <option name="title" value="Current Branch" />
+      </GitPushTagMode>
+    </option>
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
         <entry key="$PROJECT_DIR$" value="master" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
-    <option name="UPDATE_TYPE" value="REBASE" />
-  </component>
-  <component name="MarkdownSettingsMigration">
-    <option name="stateVersion" value="1" />
   </component>
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
@@ -56,12 +52,9 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ASKED_ADD_EXTERNAL_FILES": "true",
-    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "WebServerToolWindowFactoryState": "false",
     "git-widget-placeholder": "login",
-    "last_opened_file_path": "C:/Users/lan/Desktop/web-comprehensive-practice-master/client_side",
+    "last_opened_file_path": "D:/Code/WSWorkSpace/smallboot-master/smallboot-master",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -69,7 +62,7 @@
     "nodejs_interpreter_path": "node",
     "nodejs_package_manager_path": "npm",
     "npm.npm dev.executor": "Run",
-    "settings.editor.selected.configurable": "vcs.Git",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
     "ts.external.directory.path": "D:\\Program Files\\JetBrains\\WebStorm 2024.1.4\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external",
     "vue.rearranger.settings.migration": "true"
   },
@@ -81,6 +74,7 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\Code\WSWorkSpace\industrychain\ICS-web\src\assets\industrymap" />
       <recent name="D:\Code\WSWorkSpace\industrychain\ICS-web\src\assets" />
       <recent name="D:\Code\WSWorkSpace\industrychain\src\components\login" />
     </key>
@@ -125,8 +119,10 @@
       <option name="presentableId" value="Default" />
       <updated>1718767580534</updated>
       <workItem from="1718767581582" duration="20750000" />
-      <workItem from="1718802077179" duration="7971000" />
-      <workItem from="1718852303186" duration="1149000" />
+      <workItem from="1718802077179" duration="15613000" />
+      <workItem from="1718852792837" duration="207000" />
+      <workItem from="1718853008406" duration="7163000" />
+      <workItem from="1718864637328" duration="14187000" />
     </task>
     <task id="LOCAL-00001" summary="第一次提交">
       <option name="closed" value="true" />
@@ -192,7 +188,47 @@
       <option name="project" value="LOCAL" />
       <updated>1718810130672</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="第x次提交">
+      <option name="closed" value="true" />
+      <created>1718810184974</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1718810184974</updated>
+    </task>
+    <task id="LOCAL-00010" summary="第x次提交">
+      <option name="closed" value="true" />
+      <created>1718810190755</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1718810190755</updated>
+    </task>
+    <task id="LOCAL-00011" summary="第x次提交">
+      <option name="closed" value="true" />
+      <created>1718810951401</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1718810951401</updated>
+    </task>
+    <task id="LOCAL-00012" summary="第x次提交">
+      <option name="closed" value="true" />
+      <created>1718812721106</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1718812721106</updated>
+    </task>
+    <task id="LOCAL-00013" summary="第x次提交">
+      <option name="closed" value="true" />
+      <created>1718812980233</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1718812980233</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
