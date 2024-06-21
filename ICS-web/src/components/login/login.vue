@@ -129,7 +129,7 @@ const timeVerification = (responseTimestampStr) => {
     <div class="container">
       <div class="header">
         <img src="../../assets/login/logo.svg" alt="">
-        <div class="title">产业链智能推荐系统</div>
+        <div class="title">产业链智能推荐及精准招商平台</div>
       </div>
       <div class="topside">
         <img src="../../assets/login/topside.svg" alt="">
