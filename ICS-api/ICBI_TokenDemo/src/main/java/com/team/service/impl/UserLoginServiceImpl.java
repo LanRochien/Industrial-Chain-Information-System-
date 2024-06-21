@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Objects;
+import java.util.concurrent.TimeUnit;
 
 @Service
 public class UserLoginServiceImpl implements User_LoginService {
@@ -53,6 +54,8 @@ public class UserLoginServiceImpl implements User_LoginService {
         String jwt = JwtUtil.createJWT(userid);//根据用户id生产jwt
         //把完整的用户信息存入redis userid作为key
         redisCache.setCacheObject("loginuser:"+userid,loginuser);
+        //给注入的redis键值对设置有效时间
+        redisCache.expire("loginadmin:"+userid,3, TimeUnit.MINUTES);
         return new ResponseResult(userid,username,formattedDate,type,jwt);
 
     }
@@ -66,7 +69,7 @@ public class UserLoginServiceImpl implements User_LoginService {
         Loginer loginer = (Loginer) authentication.getPrincipal();
         Integer userid = loginer.getUser().getUserId();
         //删除redis中的值
-        redisCache.deleteObject("login:"+userid);
+        redisCache.deleteObject("loginuser:"+userid);
         return new ResponseResult(200,"用户退出");
     }
 }

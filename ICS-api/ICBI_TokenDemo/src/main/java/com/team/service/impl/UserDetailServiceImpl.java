@@ -28,14 +28,11 @@ public class UserDetailServiceImpl implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        System.out.println("UserDetailServiceImpl.............");
-       // 查询用户信息
+        //查询用户信息
         LambdaQueryWrapper<User> queryWrapper1 = new LambdaQueryWrapper<>();
         queryWrapper1.eq(User::getUserName,username);//根据User::getUserName为column，username作为变量值
-        System.out.println(userMapper.selectOne(queryWrapper1));
         User user = userMapper.selectOne(queryWrapper1);
 
-        System.out.println(".................................");
         //查询管理员信息
         LambdaQueryWrapper<Admin> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(Admin::getAdminName,username);
@@ -46,13 +43,10 @@ public class UserDetailServiceImpl implements UserDetailsService {
         }
 
         //假设这是一个给定的权限
-        List<String> list = new ArrayList<>(Arrays.asList("test","admin"));
+        List<String> list = new ArrayList<>(Arrays.asList("admin"));
         if(Objects.isNull(admin)){ //如果是admin表里没有数据
             if(Objects.equals(user.getType(),"vip")){
                 list.add("test333"); //添加权限
-                for (String s : list) {
-                    System.out.println(s);
-                }
             }
             return new Loginer(user,list,false);
         }

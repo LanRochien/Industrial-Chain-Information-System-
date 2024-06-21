@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.Objects;
@@ -40,12 +41,21 @@ public class AdminLoginServiceImpl implements Admin_LoginService{
         //把完整的用户信息存入redis userid作为key
         redisCache.setCacheObject("loginadmin:"+adminid,loginer);
         //给注入的redis键值对设置有效时间
-        redisCache.expire("loginadmin:"+adminid,1, TimeUnit.MINUTES);
+        redisCache.expire("loginadmin:"+adminid,3, TimeUnit.MINUTES);
         return new ResponseResult(adminid,adminname,jwt);
     }
 
     @Override
     public ResponseResult logout() {
-        return null;
+
+        //获取SecurityContextHolder中的用户id
+        //会调用Loginner的getUserName()方法，由于没有使用/api/admin登录是不会在SecurityContextHolder中生成user的，所以将其特判以避免出现null
+        UsernamePasswordAuthenticationToken authentication = (UsernamePasswordAuthenticationToken) SecurityContextHolder.getContext().getAuthentication();
+        Loginer loginer = (Loginer) authentication.getPrincipal();
+        Integer adminid = loginer.getAdmin().getAdminId();
+        System.out.println("............");
+        //删除redis中的值
+        redisCache.deleteObject("loginadmin:"+adminid);
+        return new ResponseResult(200,"管理员退出");
     }
 }

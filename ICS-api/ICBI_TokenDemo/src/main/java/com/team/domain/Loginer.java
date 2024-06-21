@@ -76,7 +76,13 @@ public class Loginer implements UserDetails {
         if(isAdmin){
             return admin.getAdminName();
         }else{
-            return user.getUserName();
+            if(user != null)
+            {
+                return user.getUserName();
+            }
+            else{
+                return "";
+            }
         }
     }
     @Override
