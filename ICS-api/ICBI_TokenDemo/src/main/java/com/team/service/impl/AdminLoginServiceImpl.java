@@ -11,6 +11,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
 import java.util.Objects;
+import java.util.concurrent.TimeUnit;
 
 @Service
 public class AdminLoginServiceImpl implements Admin_LoginService{
@@ -37,7 +38,9 @@ public class AdminLoginServiceImpl implements Admin_LoginService{
         String adminname = loginer.getAdmin().getAdminName(); //获取用户名
         String jwt = JwtUtil.createJWT(adminid);//根据用户id生产jwt
         //把完整的用户信息存入redis userid作为key
-        redisCache.setCacheObject("login:"+adminid,loginer);
+        redisCache.setCacheObject("loginadmin:"+adminid,loginer);
+        //给注入的redis键值对设置有效时间
+        redisCache.expire("loginadmin:"+adminid,1, TimeUnit.MINUTES);
         return new ResponseResult(adminid,adminname,jwt);
     }
 

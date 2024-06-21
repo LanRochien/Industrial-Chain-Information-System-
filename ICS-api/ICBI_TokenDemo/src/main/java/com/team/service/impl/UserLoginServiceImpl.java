@@ -52,7 +52,7 @@ public class UserLoginServiceImpl implements User_LoginService {
         String formattedDate = sdf.format(expiration);
         String jwt = JwtUtil.createJWT(userid);//根据用户id生产jwt
         //把完整的用户信息存入redis userid作为key
-        redisCache.setCacheObject("login:"+userid,loginuser);
+        redisCache.setCacheObject("loginuser:"+userid,loginuser);
         return new ResponseResult(userid,username,formattedDate,type,jwt);
 
     }
