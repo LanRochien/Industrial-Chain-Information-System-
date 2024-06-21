@@ -50,7 +50,7 @@ onUnmounted(()=>{
 </template>
 <style scoped>
 .header{
-  background-image: url("../../assets/industryanalysis/headerbg.png");
+  background-image: url("../../assets/header/headerbg.png");
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
