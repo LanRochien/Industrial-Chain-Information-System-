@@ -1,6 +1,6 @@
 package com.team.service.impl;
 
-import com.team.domain.LoginUser;
+import com.team.domain.Loginer;
 import com.team.domain.ResponseResult;
 import com.team.domain.User;
 import com.team.service.User_LoginService;
@@ -15,8 +15,6 @@ import org.springframework.stereotype.Service;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Objects;
 
 @Service
@@ -34,7 +32,6 @@ public class UserLoginServiceImpl implements User_LoginService {
     @Override
     public ResponseResult login(User user) {
         //AuthenticationManager authenticate进行用户认证'
-        System.out.println("hhhhh");
         UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(user.getUserName(),user.getPassword());
         Authentication authenticate = authenticationManager.authenticate(authenticationToken);
         //如果认证没通过，给出对应的提示
@@ -43,7 +40,7 @@ public class UserLoginServiceImpl implements User_LoginService {
         }
 
         //如果认证通过了，使用id生成一个jwt jwt存入ResponseResult返回
-        LoginUser loginuser = (LoginUser) authenticate.getPrincipal();
+        Loginer loginuser = (Loginer) authenticate.getPrincipal();
         String userid = loginuser.getUser().getUserId().toString(); //获取用户id
         String username = loginuser.getUser().getUserName(); //获取用户名
         String type = loginuser.getUser().getType(); //获取限制
@@ -66,8 +63,8 @@ public class UserLoginServiceImpl implements User_LoginService {
     public ResponseResult logout() {
         //获取SecurityContextHolder中的用户id
         UsernamePasswordAuthenticationToken authentication = (UsernamePasswordAuthenticationToken) SecurityContextHolder.getContext().getAuthentication();
-        LoginUser loginUser = (LoginUser) authentication.getPrincipal();
-        Integer userid = loginUser.getUser().getUserId();
+        Loginer loginer = (Loginer) authentication.getPrincipal();
+        Integer userid = loginer.getUser().getUserId();
         //删除redis中的值
         redisCache.deleteObject("login:"+userid);
         return new ResponseResult(200,"用户退出");

@@ -13,19 +13,35 @@ import java.util.stream.Collectors;
 
 @Data
 @NoArgsConstructor
-public class LoginUser implements UserDetails {
+public class Loginer implements UserDetails {
 
     private User user;
 
+    private Admin admin;
+
     private List<String> permissions;
 
-    public LoginUser(User user){
+    private boolean isAdmin; // 标识是否是Admin
+
+    public Loginer(User user){
         this.user = user;
     }
 
-    public LoginUser(User user, List<String> permissions) {
+    public Loginer(Admin admin){
+        this.admin = admin;
+    }
+
+    public Loginer(Admin admin, List<String> permissions, boolean isAdmin) {
+        this.isAdmin = isAdmin;
+        this.admin = admin;
+        this.permissions = permissions;
+    }
+
+    public Loginer(User user, List<String> permissions, boolean isAdmin) {
+        this.isAdmin = isAdmin;
         this.user = user;
         this.permissions = permissions;
+
     }
 
     @JSONField(serialize = false)
@@ -49,11 +65,19 @@ public class LoginUser implements UserDetails {
     }
     @Override
     public String getPassword() {
-        return user.getPassword();
+        if(isAdmin){
+            return admin.getPassword();
+        }else{
+            return user.getPassword();
+        }
     }
     @Override
     public String getUsername() {
-        return user.getUserName();
+        if(isAdmin){
+            return admin.getAdminName();
+        }else{
+            return user.getUserName();
+        }
     }
     @Override
     public boolean isAccountNonExpired() {

@@ -12,23 +12,24 @@ import java.util.Date;
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @Data
-@AllArgsConstructor
-@NoArgsConstructor
 public class ResponseResult<T> {
-    /**
-     * 状态码
-     */
-    private String adminId;
-    /**
-     * 提示信息，如果有错误时，前端可以获取该字段进行提示
-     */
-    private String adminname;
-    /**
-     * 查询到的结果数据，
-     */
 
+    //管理员id
+    private String adminid;
+
+    //管理员账户
+    private String adminname;
+
+    //用户id
+    private String userid;
+
+    //用户账号
+    private String username;
+
+    //用户到期时间
     private String expiration;
 
+    //用户限制
     private String limit;
 
     private T token;
@@ -37,15 +38,17 @@ public class ResponseResult<T> {
 
     private String msg;
 
-    public ResponseResult(String adminId, String adminname, T token) {
-        this.adminId = adminId;
+    //返回管理员信息
+    public ResponseResult(String adminid, String adminname, T token) {
+        this.adminid = adminid;
         this.adminname = adminname;
         this.token = token;
     }
 
-    public ResponseResult(String adminId, String adminname, String expiration, String limit, T token) {
-        this.adminId = adminId;
-        this.adminname = adminname;
+    //返回用户信息
+    public ResponseResult(String userid, String username, String expiration, String limit, T token) {
+        this.userid = userid;
+        this.username = username;
         this.expiration = expiration;
         this.limit = limit;
         this.token = token;

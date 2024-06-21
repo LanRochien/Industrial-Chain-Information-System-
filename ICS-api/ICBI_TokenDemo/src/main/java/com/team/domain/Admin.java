@@ -24,4 +24,8 @@ public class Admin implements Serializable {
     private String password;
 
     private static final long serialVersionUID = 1L;
+
+    public String getName() {
+        return adminName;
+    }
 }

@@ -10,8 +10,6 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.Objects;
 
 @Service
@@ -34,12 +32,12 @@ public class AdminLoginServiceImpl implements Admin_LoginService{
         }
 
         //如果认证通过了，使用id生成一个jwt jwt存入ResponseResult返回
-        LoginAdmin loginadmin = (LoginAdmin) authenticate.getPrincipal();
-        String adminid = loginadmin.getAdmin().getAdminId().toString(); //获取用户id
-        String adminname = loginadmin.getAdmin().getAdminName(); //获取用户名
+        Loginer loginer = (Loginer) authenticate.getPrincipal();
+        String adminid = loginer.getAdmin().getAdminId().toString(); //获取用户id
+        String adminname = loginer.getAdmin().getAdminName(); //获取用户名
         String jwt = JwtUtil.createJWT(adminid);//根据用户id生产jwt
         //把完整的用户信息存入redis userid作为key
-        redisCache.setCacheObject("login:"+adminid,loginadmin);
+        redisCache.setCacheObject("login:"+adminid,loginer);
         return new ResponseResult(adminid,adminname,jwt);
     }
 
