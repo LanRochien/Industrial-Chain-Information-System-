@@ -1,8 +1,11 @@
 <template>
   <div class="index-container">
-    <div class="header">
-      <div class="header-title">产业链智能分析及精准招商系统</div>
-    </div>
+<!--    <div class="header">-->
+<!--      <div class="header-title">产业链智能分析及精准招商系统</div>-->
+<!--    </div>-->
+    <Header>
+      产业链智能分析及精准招商系统
+    </Header>
     <div class="container">
       <div class="center-box">
         <div class="function-block">
@@ -48,32 +51,25 @@
   </div>
 </template>
 <script setup>
+import Header from '../header/header.vue'
 
 </script>
 <style scoped>
 
-.header{
-  position: absolute;
-  color: white;
-  font-weight: bold;
-  font-size: 3vh;
-  background-image: url("../../assets/index/title.png");
-  background-size: cover;
-  background-position: center;
-  width: 100%;
-  height: 12vh;
-}
-.header-title{
-  width: fit-content;
-  margin:4vh auto;
-}
-.container{
+.index-container{
   background-image: url("../../assets/index/bg.jpg");
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
   width: 100%;
   height: 100vh;
+
+}
+.container{
+  position: absolute;
+  top: 0;
+  height: 100vh;
+  width: 100%;
   display:flex;
   align-items:center;
   justify-content:center;
