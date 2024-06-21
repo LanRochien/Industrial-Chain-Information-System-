@@ -1,6 +1,6 @@
 package com.team.filter;
 
-import com.team.domain.LoginUser;
+import com.team.domain.Loginer;
 import com.team.utils.JwtUtil;
 import com.team.utils.RedisCache;
 import io.jsonwebtoken.Claims;
@@ -35,27 +35,37 @@ public class JwtAuthenticationTokenFilter extends OncePerRequestFilter {
         }
 
         //解析token
-        String userid;
+        String id;
         try {
             Claims claims = JwtUtil.parseJWT(token);
-            userid = claims.getSubject(); //获取生成的用户id
+            id = claims.getSubject(); //获取生成的用户id
         } catch (Exception e) {
             e.printStackTrace();
             throw new RuntimeException("token非法");
         }
         //从redis中获取该用户信息
-        String redisKey = "login:" + userid; //与存入的格式相同
-        LoginUser loginUser = redisCache.getCacheObject(redisKey); //获取存入的对象
+        String redisKey1 = "loginadmin:" + id; //匹配管理员存储的redis
+        String redisKey2 = "loginuser:" + id; //匹配用户存储的redis
+        Loginer loginer1 = redisCache.getCacheObject(redisKey1); //获取存入的对象
+        Loginer loginer2 = redisCache.getCacheObject(redisKey2); //获取存入的对象
 
-        //Redis没有存储该用户信息
-        if(Objects.isNull(loginUser)){
+        //Redis没有存储用户信息
+        if(Objects.isNull(loginer1) && Objects.isNull(loginer2)){
             throw new RuntimeException("用户未登录");
         }
         //存入SecurityContextHolder
-        //TODO 获取权限信息封装到Authentication中
-        UsernamePasswordAuthenticationToken authenticationToken =
-                new UsernamePasswordAuthenticationToken(loginUser,null,loginUser.getAuthorities()); //一个已认证的状态
-        SecurityContextHolder.getContext().setAuthentication(authenticationToken);
+        if(Objects.isNull(loginer1)){ //说明该信息来自用户
+            //TODO 获取权限信息封装到Authentication中
+            UsernamePasswordAuthenticationToken authenticationToken =
+                    new UsernamePasswordAuthenticationToken(loginer2,null, loginer2.getAuthorities()); //一个已认证的状态
+            SecurityContextHolder.getContext().setAuthentication(authenticationToken);
+        }
+        else{ //说明该来自管理员
+            //TODO 获取权限信息封装到Authentication中
+            UsernamePasswordAuthenticationToken authenticationToken =
+                    new UsernamePasswordAuthenticationToken(loginer1,null, loginer1.getAuthorities()); //一个已认证的状态
+            SecurityContextHolder.getContext().setAuthentication(authenticationToken);
+        }
         //放行
         filterChain.doFilter(request, response);
     }
