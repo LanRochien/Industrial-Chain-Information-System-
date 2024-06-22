@@ -30,7 +30,7 @@
               placehoder="Default"
               size="large"
               style="width:240px"
-              @change="resChange()">
+              @change="$emit('chain-change',res_chain)">
       <el-option v-for="data in chain"
                   :key="data.value"
                   :label="data.label"

@@ -1,6 +1,10 @@
 <script setup>
   import Header from '../header/header.vue'
   // import Chainselector from "../chainselector/chainselector.vue";
+  function getIndustry(chain){
+    console.log(chain)
+
+  }
 </script>
 
 <template>
@@ -13,7 +17,7 @@
     <div class="analysis-docker">
       <div class="chain-container">
         <div class="chain-top">
-            <ChainSelector>
+            <ChainSelector @chain-change="getIndustry">
             </ChainSelector>
         </div>
         <div class="chain-middle">
