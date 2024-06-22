@@ -1,16 +1,8 @@
 <script setup>
 
 import {ref} from "vue";
-import {useTransition} from '@vueuse/core'
-import Header from '../header/header.vue'
+import ChainSelector from "../chainselector/chainselector.vue";
 
-
-// // 总数统计
-// const source = ref(0)
-// const outputValue = useTransition(source, {
-//   duration: 1500,
-// })
-// source.value = 18
 
 // 公司总数
 const companyTotal = ref(2500);
@@ -37,6 +29,18 @@ const leadingEnterprisesTableData = [
     name: '龙头企业test3',
     industry: '3333333',
     value: '33',
+  },
+  {
+    rank: '4',
+    name: '龙头企业test4',
+    industry: '4444444',
+    value: '44',
+  },
+  {
+    rank: '5',
+    name: '龙头企业test5',
+    industry: '5555555',
+    value: '55',
   },
 ];
 
@@ -65,9 +69,21 @@ const valueRankTableData = [
   },
   {
     rank: '3',
-    name: '企业市值test2',
+    name: '企业市值test3',
     industry: '3333333',
     value: '33',
+  },
+  {
+    rank: '4',
+    name: '企业市值test4',
+    industry: '4444444',
+    value: '44',
+  },
+  {
+    rank: '5',
+    name: '企业市值test5',
+    industry: '5555555',
+    value: '55',
   },
 ];
 
@@ -112,6 +128,9 @@ const downButtonNames = ref([
   {id: 2, name: '医疗保险'},
   {id: 3, name: '健康管理'},
 ]);
+function chainChange(chain){
+  console.log(chain)
+}
 </script>
 
 
@@ -123,16 +142,9 @@ const downButtonNames = ref([
     <div class="layout">
       <div class="main">
         <div class="main-option">
-          <div class="flex flex-wrap gap-4 items-center">
-            <el-select v-model="value" placeholder="Select">
-              <el-option
-                  v-for="item in options"
-                  :key="item.value"
-                  :label="item.label"
-                  :value="item.value"
-              />
-            </el-select>
-          </div>
+          <ChainSelector @chain-change="chainChange">
+
+          </ChainSelector>
         </div>
         <div class="total">
           <div class="total-grid">
@@ -202,19 +214,19 @@ const downButtonNames = ref([
           <div class="recommend-table">
             <el-table size="small" height="32vh" :data="leadingEnterprisesTableData"
                       :row-class-name="tableRowClassName">
-              <el-table-column width="50" prop="rank" label="排名"/>
-              <el-table-column width="90" prop="name" label="企业名"/>
-              <el-table-column width="130" prop="industry" label="相关产业"/>
-              <el-table-column width="80" prop="value" label="市值(亿元)"/>
+              <el-table-column width="40vh" prop="rank" label="排名" />
+              <el-table-column width="100vh" prop="name" label="企业名"/>
+              <el-table-column width="130vh" prop="industry" label="相关产业"/>
+              <el-table-column width="80vh" prop="value" label="市值(亿元)"/>
             </el-table>
           </div>
           <div class="recommend-rank-header">
             <div class="recommend-rank-title">企业市值排名列表</div>
           </div>
           <div class="recommend-rank-table">
-            <el-table size="small" height="32vh" :data="valueRankTableData" :row-class-name="tableRowClassName">
+            <el-table size="small" height="32vh" :data="valueRankTableData" :row-class-name="tableRowClassName" @cell-click="handleRowClick">
               <el-table-column width="40vh" prop="rank" label="排名"/>
-              <el-table-column width="90vh" prop="name" label="企业名"/>
+              <el-table-column width="100vh" prop="name" label="企业名"/>
               <el-table-column width="130vh" prop="industry" label="相关产业"/>
               <el-table-column width="80vh" prop="value" label="市值(亿元)"/>
             </el-table>
@@ -277,8 +289,8 @@ const downButtonNames = ref([
 .total-grid-column {
   font-size: 3vh;
   display: grid;
-  grid-template-columns: minmax(min-content, max-content) 1fr; /* 第一列自适应，第二列占据剩余空间 */
-  //grid-template-columns: 4vh 2vh;
+  /* 第一列自适应，第二列占据剩余空间 */
+  grid-template-columns: minmax(min-content, max-content) 1fr;
   grid-column-gap: 0.5vh;
 }
 
@@ -392,7 +404,7 @@ const downButtonNames = ref([
 
 .recommend-title, .recommend-rank-title {
   margin-left: 6vh;
-  font-size: 2vh;
+  font-size: 1.8vh;
   color: rgba(255, 255, 255, 0.8);
   font-weight: bold;
 }
