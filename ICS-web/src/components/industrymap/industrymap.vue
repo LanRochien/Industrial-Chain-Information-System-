@@ -5,71 +5,79 @@ import {useTransition} from '@vueuse/core'
 import Header from '../header/header.vue'
 
 
-// 总数统计
-const source = ref(0)
-const outputValue = useTransition(source, {
-  duration: 1500,
-})
-source.value = 18
+// // 总数统计
+// const source = ref(0)
+// const outputValue = useTransition(source, {
+//   duration: 1500,
+// })
+// source.value = 18
+
+// 公司总数
+const companyTotal = ref(2500);
+const industryTotal = ref(205);
+const patentTotal = ref(9751);
 
 
-// 表格
-const tableData = [
+// 龙头企业表格
+const leadingEnterprisesTableData = [
   {
-    date: '1',
-    name: 'Tom',
-    address: 'No',
+    rank: '1',
+    name: '龙头企业test1',
+    industry: '1111',
+    value: '11',
   },
   {
-    date: '2',
-    name: 'Tom',
-    address: 'No',
+    rank: '2',
+    name: '龙头企业test2',
+    industry: '2222222',
+    value: '22',
   },
   {
-    date: '3',
-    name: 'Tom',
-    address: 'No',
-  },
-  {
-    date: '4',
-    name: '测试测试测试',
-    address: 'No',
-  },
-  {
-    date: '4',
-    name: 'Tom',
-    address: '10000000',
-  },
-  {
-    date: '4',
-    name: 'Tom',
-    address: 'No',
-  },
-  {
-    date: '4',
-    name: 'Tom',
-    address: 'No',
-  },
-  {
-    date: '4',
-    name: 'Tom',
-    address: 'No',
-  },
-  {
-    date: '4',
-    name: 'Tom',
-    address: 'No',
+    rank: '3',
+    name: '龙头企业test3',
+    industry: '3333333',
+    value: '33',
   },
 ];
 
-// 按日期排序
-tableData.sort((a, b) => {
-  const dateA = new Date(a.date);
-  const dateB = new Date(b.date);
-  return dateA - dateB;
+// 按排名排序,用的elementplus的函数
+leadingEnterprisesTableData.sort((a, b) => {
+  const rankA = new Date(a.rank);
+  const rankB = new Date(b.rank);
+  return rankA - rankB;
 });
+console.log(leadingEnterprisesTableData);
 
-console.log(tableData);
+
+// 龙头企业表格
+const valueRankTableData = [
+  {
+    rank: '1',
+    name: '企业市值test1',
+    industry: '1111',
+    value: '11',
+  },
+  {
+    rank: '2',
+    name: '企业市值test2',
+    industry: '2222222',
+    value: '22',
+  },
+  {
+    rank: '3',
+    name: '企业市值test2',
+    industry: '3333333',
+    value: '33',
+  },
+];
+
+// 按市值排序
+valueRankTableData.sort((a, b) => {
+  const valueA = new Date(a.value);
+  const valueB = new Date(b.value);
+  return valueA - valueB;
+});
+console.log(valueRankTableData);
 
 // 设置斑马线
 const tableRowClassName = ({row, rowIndex}) => {
@@ -126,34 +134,30 @@ const downButtonNames = ref([
             </el-select>
           </div>
         </div>
-        <div class="main-statistics">
-          <el-row>
-            <el-col :span="6">
-              公司总数
-              <el-statistic value-style="color:white" :value="outputValue">
-                <template #suffix>
-                  家
-                </template>
-              </el-statistic>
-            </el-col>
+        <div class="total">
+          <div class="total-grid">
+            <div class="total-title">公司总数</div>
+            <div class="total-grid-column">
+              <div class="total-number">{{ companyTotal }}</div>
+              <div class="total-unit">家</div>
+            </div>
+          </div>
 
-            <el-col :span="6">
-              产业总量
-              <el-statistic value-style="color:white" :value="562">
-                <template #suffix>
-                  亿
-                </template>
-              </el-statistic>
-            </el-col>
-            <el-col :span="6">
-              专利总数
-              <el-statistic value-style="color:white" :value="975">
-                <template #suffix>
-                  个
-                </template>
-              </el-statistic>
-            </el-col>
-          </el-row>
+          <div class="total-grid">
+            <div class="total-title">产业总量</div>
+            <div class="total-grid-column">
+              <div class="total-number">{{ industryTotal }}</div>
+              <div class="total-unit">亿</div>
+            </div>
+          </div>
+
+          <div class="total-grid">
+            <div class="total-title">专利总数</div>
+            <div class="total-grid-column">
+              <div class="total-number">{{ patentTotal }}</div>
+              <div class="total-unit">个</div>
+            </div>
+          </div>
         </div>
       </div>
       <div class="grid-box">
@@ -196,28 +200,27 @@ const downButtonNames = ref([
             <div class="recommend-title">龙头企业推荐</div>
           </div>
           <div class="recommend-table">
-            <el-table size="small" height="32vh" :data="tableData" :row-class-name="tableRowClassName">
-              <el-table-column width="50" prop="date" label="排名"/>
+            <el-table size="small" height="32vh" :data="leadingEnterprisesTableData"
+                      :row-class-name="tableRowClassName">
+              <el-table-column width="50" prop="rank" label="排名"/>
               <el-table-column width="90" prop="name" label="企业名"/>
-              <el-table-column width="130" prop="name" label="相关产业"/>
-              <el-table-column width="80" prop="address" label="市值(亿元)"/>
+              <el-table-column width="130" prop="industry" label="相关产业"/>
+              <el-table-column width="80" prop="value" label="市值(亿元)"/>
             </el-table>
           </div>
           <div class="recommend-rank-header">
             <div class="recommend-rank-title">企业市值排名列表</div>
           </div>
           <div class="recommend-rank-table">
-            <el-table size="small" height="32vh" width="500vh" :data="tableData" :row-class-name="tableRowClassName">
-              <el-table-column width="40vh" prop="date" label="排名"/>
+            <el-table size="small" height="32vh" :data="valueRankTableData" :row-class-name="tableRowClassName">
+              <el-table-column width="40vh" prop="rank" label="排名"/>
               <el-table-column width="90vh" prop="name" label="企业名"/>
-              <el-table-column width="130vh" prop="name" label="相关产业"/>
-              <el-table-column width="80vh" prop="address" label="市值(亿元)"/>
+              <el-table-column width="130vh" prop="industry" label="相关产业"/>
+              <el-table-column width="80vh" prop="value" label="市值(亿元)"/>
             </el-table>
           </div>
         </div>
       </div>
-
-
     </div>
   </div>
 </template>
@@ -241,10 +244,9 @@ const downButtonNames = ref([
 }
 
 .main {
-  background-color: red;
   display: grid;
   width: 100%;
-  grid-template-columns: 25% 40%;
+  grid-template-columns: 25% 30%;
   grid-column-gap: 12%;
 }
 
@@ -253,13 +255,48 @@ const downButtonNames = ref([
   margin-left: 10vh;
 }
 
-.main-statistics {
+.total {
+  margin-left: 5vh;
+  display: grid;
+  grid-template-columns: 12vh 12vh 12vh;
   color: white;
+}
+
+.total-grid {
+  margin-top: 2vh;
+  width: 25vh;
+  height: 5vh;
+  display: grid;
+  grid-template-rows: 2vh 3vh;
+}
+
+.total-title {
   font-size: 1.5vh;
 }
 
+.total-grid-column {
+  font-size: 3vh;
+  display: grid;
+  grid-template-columns: minmax(min-content, max-content) 1fr; /* 第一列自适应，第二列占据剩余空间 */
+  //grid-template-columns: 4vh 2vh;
+  grid-column-gap: 0.5vh;
+}
+
+.total-number {
+  width: fit-content;
+  text-align: center;
+  font-family: NUMBER;
+  margin-top: 1vh;
+  color: #3cdcd2;
+}
+
+.total-unit {
+  margin-top: 2vh;
+  font-size: 1vh;
+  color: #3cdcd2;
+}
+
 .grid-box {
-  //background-color: yellow;
   display: grid;
   grid-column-gap: 1%;
   grid-template-columns: 74% 25%;
@@ -286,7 +323,7 @@ const downButtonNames = ref([
 
 .chain-label-text {
   background-color: rgba(2, 101, 203, 0.8);
-  border-radius: 12px 12px 0px 0px;
+  border-radius: 12px;
   font-size: 2.5vh;
   color: white;
   text-align: center;

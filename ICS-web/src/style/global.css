@@ -8,3 +8,8 @@
     font-family: FZFENGYS;
 
 }
+
+@font-face {
+    font-family: NUMBER;
+    src: url(../assets/industrymap/Number.ttf);
+}
