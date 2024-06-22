@@ -2,7 +2,7 @@ package com.team.user.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
-import com.team.user.domain.User;
+import com.team.domain.User;
 import org.apache.ibatis.annotations.Mapper;
 
 @Mapper

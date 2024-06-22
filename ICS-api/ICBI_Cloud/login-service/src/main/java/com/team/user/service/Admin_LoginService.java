@@ -1,8 +1,8 @@
 package com.team.user.service;
 
 
-import com.team.user.domain.Admin;
-import com.team.user.domain.ResponseResult;
+import com.team.domain.Admin;
+import com.team.domain.ResponseResult;
 
 public interface Admin_LoginService {
     ResponseResult login(Admin admin);

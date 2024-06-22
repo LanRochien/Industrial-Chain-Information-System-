@@ -1,7 +1,7 @@
 package com.team.user.controller;
 
-import com.team.user.domain.ResponseResult;
-import com.team.user.domain.User;
+import com.team.domain.ResponseResult;
+import com.team.domain.User;
 import com.team.user.service.User_LoginService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;

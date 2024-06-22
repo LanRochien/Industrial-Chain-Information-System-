@@ -1,13 +1,13 @@
 package com.team.user.service.impl;
 
 
-import com.team.user.domain.Loginer;
-import com.team.user.domain.ResponseResult;
-import com.team.user.domain.User;
+import com.team.domain.Loginer;
 import com.team.user.service.User_LoginService;
-import com.team.user.utils.JwtUtil;
-import com.team.user.utils.RedisCache;
+import com.team.domain.ResponseResult;
+import com.team.domain.User;
 
+import com.team.utils.JwtUtil;
+import com.team.user.utils.RedisCache;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;

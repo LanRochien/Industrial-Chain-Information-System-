@@ -1,9 +1,9 @@
 package com.team.user.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.team.user.domain.Admin;
-import com.team.user.domain.Loginer;
-import com.team.user.domain.User;
+import com.team.domain.Admin;
+import com.team.domain.Loginer;
+import com.team.domain.User;
 import com.team.user.mapper.AdminMapper;
 import com.team.user.mapper.UserMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,6 +33,7 @@ public class UserDetailServiceImpl implements UserDetailsService {
         queryWrapper1.eq(User::getUserName,username);//根据User::getUserName为column，username作为变量值
         User user = userMapper.selectOne(queryWrapper1);
 
+        System.out.println("user:" + user);
         //查询管理员信息
         LambdaQueryWrapper<Admin> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(Admin::getAdminName,username);
@@ -43,7 +44,7 @@ public class UserDetailServiceImpl implements UserDetailsService {
         }
 
         //假设这是一个给定的权限
-        List<String> list = new ArrayList<>(Arrays.asList("admin"));
+        List<String> list = new ArrayList<>(Arrays.asList("test"));
         if(Objects.isNull(admin)){ //如果是admin表里没有数据
             //
             if(Objects.equals(user.getType(),"0")){
