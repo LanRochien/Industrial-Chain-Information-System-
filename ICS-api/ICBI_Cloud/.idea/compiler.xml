@@ -11,7 +11,8 @@
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
-      <module name="Industry-test" target="17" />
+      <module name="ICBC_Cloud" target="17" />
+      <module name="ICBI_Cloud" target="17" />
       <module name="login-service" target="17" />
     </bytecodeTargetLevel>
   </component>

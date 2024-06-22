@@ -2,7 +2,8 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/Industry-test.iml" filepath="$PROJECT_DIR$/Industry-test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/ICBC_Cloud.iml" filepath="$PROJECT_DIR$/ICBC_Cloud.iml" />
+      <module fileurl="file://$PROJECT_DIR$/ICBI_Cloud.iml" filepath="$PROJECT_DIR$/ICBI_Cloud.iml" />
       <module fileurl="file://$PROJECT_DIR$/login-service/login-service.iml" filepath="$PROJECT_DIR$/login-service/login-service.iml" />
     </modules>
   </component>
