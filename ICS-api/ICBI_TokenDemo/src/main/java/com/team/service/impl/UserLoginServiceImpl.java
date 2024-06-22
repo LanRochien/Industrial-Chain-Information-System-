@@ -44,7 +44,7 @@ public class UserLoginServiceImpl implements User_LoginService {
         Loginer loginuser = (Loginer) authenticate.getPrincipal();
         String userid = loginuser.getUser().getUserId().toString(); //获取用户id
         String username = loginuser.getUser().getUserName(); //获取用户名
-        String type = loginuser.getUser().getType(); //获取限制
+        String type = loginuser.getUser().getType(); //获取用户类型
 
         // 创建一个 SimpleDateFormat 对象来定义日期格式
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
