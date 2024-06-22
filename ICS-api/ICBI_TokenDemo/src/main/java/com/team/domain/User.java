@@ -14,14 +14,19 @@ import lombok.Data;
 @TableName(value ="users")
 @Data
 public class User implements Serializable {
+
+    //标识主键
+    @TableId
     private Integer userId;
 
+    //用户名
     private String userName;
 
     private String password;
 
     private Date expiration;
 
+    //用户类型（0管理员，1普通用户）
     private String type;
 
     private static final long serialVersionUID = 1L;
