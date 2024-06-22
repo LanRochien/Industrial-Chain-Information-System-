@@ -51,7 +51,6 @@
   </div>
 </template>
 <script setup>
-import Header from '../header/header.vue'
 
 </script>
 <style scoped>

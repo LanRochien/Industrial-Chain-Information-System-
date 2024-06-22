@@ -1,5 +1,6 @@
 <script setup>
   import Header from '../header/header.vue'
+  // import Chainselector from "../chainselector/chainselector.vue";
 </script>
 
 <template>
@@ -10,7 +11,20 @@
       产业链智能分析
     </Header>
     <div class="analysis-docker">
+      <div class="chain-container">
+        <div class="chain-top">
+            <ChainSelector>
+            </ChainSelector>
+        </div>
+        <div class="chain-middle">
 
+        </div>
+        <div class="chain-bottom">
+
+        </div>
+      </div>
+      <div class="chain-analysis"></div>
+      <div class="chain-statistic"></div>
     </div>
   </div>
 </template>
@@ -26,6 +40,15 @@
 }
 
 .analysis-docker{
-
+  width: 100%;
+  height: inherit;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
 }
+.chain-container{
+  display: grid;
+  height: inherit;
+  grid-template-rows: 1fr 1fr 1fr;
+}
+
 </style>
