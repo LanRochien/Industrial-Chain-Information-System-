@@ -1,38 +1,8 @@
 <script setup>
-import {ref} from 'vue'
+
+import {ref} from "vue";
 import {useTransition} from '@vueuse/core'
-import {SwitchButton, ChatLineRound, Male} from '@element-plus/icons-vue'
-
-// 产业链下拉框
-const value = ref('')
-const options = [
-  {
-    value: 'Option1',
-    label: 'Option1',
-  },
-  {
-    value: 'Option2',
-    label: 'Option2',
-  },
-  {
-    value: 'Option3',
-    label: 'Option3',
-  },
-  {
-    value: 'Option4',
-    label: 'Option4',
-  },
-  {
-    value: 'Option5',
-    label: 'Option5',
-  },
-]
-
-
-// 按钮跳转测试
-function goToTest() {
-  window.location.href = 'https://www.baidu.com';
-}
+import Header from '../header/header.vue'
 
 
 // 总数统计
@@ -101,7 +71,7 @@ tableData.sort((a, b) => {
 
 console.log(tableData);
 
-
+// 设置斑马线
 const tableRowClassName = ({row, rowIndex}) => {
   if (rowIndex % 2 == 0) {
     return "";
@@ -111,97 +81,142 @@ const tableRowClassName = ({row, rowIndex}) => {
 };
 
 
+// 生成多个产业按钮
+const upButtonNames = ref([
+  {id: 1, name: 'xxx上游测试xxx'},
+  {id: 2, name: '生物药'},
+  {id: 3, name: '中医药'},
+  {id: 4, name: '化学原料及制剂'},
+  {id: 5, name: '医疗设备'},
+  {id: 6, name: '体外诊断'},
+  {id: 7, name: '医疗耗材'},
+]);
+
+const midButtonNames = ref([
+  {id: 1, name: 'xxx中游测试xxx'},
+  {id: 2, name: '医疗信息服务'},
+  {id: 3, name: '医药电商'},
+  {id: 4, name: '数字医保'},
+]);
+
+const downButtonNames = ref([
+  {id: 1, name: 'xxx中游测试xxx'},
+  {id: 2, name: '医疗保险'},
+  {id: 3, name: '健康管理'},
+]);
 </script>
 
 
 <template>
   <div class="full-screen-background">
-    <div class="title-date">
-      <div class="title-day">2024年6月20日</div>
-      <div class="title-week">星期四</div>
-    </div>
-    <div class="title-background">
-      <div class="title">产业图谱展示</div>
-    </div>
-    <div class="back-index">
-      <button @click="goToTest" class="back-icon">
-        <el-icon size="25" color="white">
-          <SwitchButton/>
-        </el-icon>
-      </button>
-      返回首页
-    </div>
-    <div class="main">
-      <div class="main-option">
-        <div class="flex flex-wrap gap-4 items-center">
-          <el-select v-model="value" placeholder="Select" style="width: 240px ">
-            <el-option
-                v-for="item in options"
-                :key="item.value"
-                :label="item.label"
-                :value="item.value"
-            />
-          </el-select>
+    <Header>
+      产业图谱展示
+    </Header>
+    <div class="layout">
+      <div class="main">
+        <div class="main-option">
+          <div class="flex flex-wrap gap-4 items-center">
+            <el-select v-model="value" placeholder="Select">
+              <el-option
+                  v-for="item in options"
+                  :key="item.value"
+                  :label="item.label"
+                  :value="item.value"
+              />
+            </el-select>
+          </div>
+        </div>
+        <div class="main-statistics">
+          <el-row>
+            <el-col :span="6">
+              公司总数
+              <el-statistic value-style="color:white" :value="outputValue">
+                <template #suffix>
+                  家
+                </template>
+              </el-statistic>
+            </el-col>
+
+            <el-col :span="6">
+              产业总量
+              <el-statistic value-style="color:white" :value="562">
+                <template #suffix>
+                  亿
+                </template>
+              </el-statistic>
+            </el-col>
+            <el-col :span="6">
+              专利总数
+              <el-statistic value-style="color:white" :value="975">
+                <template #suffix>
+                  个
+                </template>
+              </el-statistic>
+            </el-col>
+          </el-row>
         </div>
       </div>
-      <div class="main-statistics">
-        <el-row>
-          <el-col :span="6">
-            公司总数
-            <el-statistic value-style="color:white" :value="outputValue">
-              <template #suffix>
-                家
-              </template>
-            </el-statistic>
-          </el-col>
+      <div class="grid-box">
+        <div class="industry-list">
+          <div class="up-chain-label">
+            <div class="chain-label-text">
+              <div class="chain-text">上游产业</div>
+            </div>
+            <div class="all-chain-list">
+              <div class="chain-list-button" v-for="(item, index) in upButtonNames" :key="item.id">
+                <el-button color="#2358b4" size="large">{{ item.name }}</el-button>
+              </div>
+            </div>
+          </div>
+          <div class="mid-chain-label">
+            <div class="chain-label-text">
+              <div class="chain-text">中游产业</div>
+            </div>
+            <div class="all-chain-list">
+              <div class="chain-list-button" v-for="(item, index) in midButtonNames" :key="item.id">
+                <el-button color="#2358b4" size="large">{{ item.name }}</el-button>
+              </div>
+            </div>
+          </div>
+          <div class="down-chain-label">
+            <div class="chain-label-text">
+              <div class="chain-text">下游产业</div>
+            </div>
+            <div class="all-chain-list">
+              <div class="chain-list-button" v-for="(item, index) in downButtonNames" :key="item.id">
+                <el-button color="#2358b4" size="large">{{ item.name }}</el-button>
+              </div>
+            </div>
+          </div>
+        </div>
 
-          <el-col :span="6">
-            产业总量
-            <el-statistic value-style="color:white" :value="562">
-              <template #suffix>
-                亿
-              </template>
-            </el-statistic>
-          </el-col>
-          <el-col :span="6">
-            专利总数
-            <el-statistic value-style="color:white" :value="975">
-              <template #suffix>
-                个
-              </template>
-            </el-statistic>
-          </el-col>
-        </el-row>
 
+        <div class="recommend">
+          <div class="recommend-header">
+            <div class="recommend-title">龙头企业推荐</div>
+          </div>
+          <div class="recommend-table">
+            <el-table size="small" height="32vh" :data="tableData" :row-class-name="tableRowClassName">
+              <el-table-column width="50" prop="date" label="排名"/>
+              <el-table-column width="90" prop="name" label="企业名"/>
+              <el-table-column width="130" prop="name" label="相关产业"/>
+              <el-table-column width="80" prop="address" label="市值(亿元)"/>
+            </el-table>
+          </div>
+          <div class="recommend-rank-header">
+            <div class="recommend-rank-title">企业市值排名列表</div>
+          </div>
+          <div class="recommend-rank-table">
+            <el-table size="small" height="32vh" width="500vh" :data="tableData" :row-class-name="tableRowClassName">
+              <el-table-column width="40vh" prop="date" label="排名"/>
+              <el-table-column width="90vh" prop="name" label="企业名"/>
+              <el-table-column width="130vh" prop="name" label="相关产业"/>
+              <el-table-column width="80vh" prop="address" label="市值(亿元)"/>
+            </el-table>
+          </div>
+        </div>
       </div>
-    </div>
 
-
-    <div class="recommend">
-      <div class="recommend-header">
-        <div class="recommend-title">产业链智能推荐系统</div>
-      </div>
-      <div class="recommend-table">
-        <el-table size="small" height="39vh" :data="tableData" :row-class-name="tableRowClassName">
-          <el-table-column width="50" prop="date" label="排名"/>
-          <el-table-column width="90" prop="name" label="企业名"/>
-          <el-table-column width="130" prop="name" label="相关产业"/>
-          <el-table-column width="80" prop="address" label="市值(亿元)"/>
-        </el-table>
-      </div>
-      <div class="recommend-rank-header">
-        <div class="recommend-rank-title">产业链智能推荐系统</div>
-      </div>
-      <div class="recommend-rank-table">
-        <el-table size="small" height="39vh" :data="tableData" :row-class-name="tableRowClassName">
-          <el-table-column width="50" prop="date" label="排名"/>
-          <el-table-column width="90" prop="name" label="企业名"/>
-          <el-table-column width="130" prop="name" label="相关产业"/>
-          <el-table-column width="80" prop="address" label="市值(亿元)"/>
-        </el-table>
-      </div>
-    </div>
-    <div class="industryChainRecommend">
 
     </div>
   </div>
@@ -219,104 +234,97 @@ const tableRowClassName = ({row, rowIndex}) => {
   justify-content: center;
 }
 
-.title-background {
-  width: 100%;
-  height: 12vh;
-  background-image: url("../../assets/industrymap/titlebackground.png");
-  display: flex;
-  position: absolute;
-  top: 0;
-  background-position: center;
-  background-size: cover;
-}
-
-.title-date {
-  width: auto;
-  font-size: 13px;
-  color: white;
-  display: flex;
-}
-
-.title-day {
-  margin-left: 2vh;
-  margin-top: 1vh;
-}
-
-.title-week {
-  margin-top: 1vh;
-  margin-left: 1vh;
-}
-
-.title {
-  position: relative;
-  font-size: 3vh;
-  font-weight: bold;
-  color: white;
-  width: fit-content;
-  margin-left: auto;
-  margin-right: auto;
-  margin-top: 3vh;
-}
-
-.back-index {
-  position: absolute;
-  color: white;
-  font-size: 13px;
-  width: 55px;
-  top: 6%;
-  left: 15%;
-}
-
-.back-icon {
-  background-color: rgba(0, 0, 0, 0);
-  margin-left: 8px;
-  height: 35px;
-  width: 35px;
-  border-radius: 100%;
-  border: 2px solid rgba(255, 255, 255, 0.5);
+.layout {
+  display: grid;
+  grid-template-rows: 8vh 75vh;
+  grid-row-gap: 2vh;
 }
 
 .main {
-  background-color: bisque;
-  position: absolute;
-  top: 15%;
-  left: 0;
-  height: 10vh;
+  background-color: red;
+  display: grid;
   width: 100%;
-  display: flex;
+  grid-template-columns: 25% 40%;
+  grid-column-gap: 12%;
 }
 
+
 .main-option {
-  position: relative;
-  left: 15vh;
+  margin-left: 10vh;
 }
 
 .main-statistics {
   color: white;
   font-size: 1.5vh;
-  margin-left: 30vh;
 }
 
-.el-col {
-  text-align: center;
-  width: 18vh;
+.grid-box {
+  //background-color: yellow;
+  display: grid;
+  grid-column-gap: 1%;
+  grid-template-columns: 74% 25%;
+
 }
 
-.el-statistics {
-  margin-top: 1vh;
-}
-
-.recommend {
+.industry-list {
   background-color: rgba(0, 0, 0, 0.2);
-  width: 51vh;
-  height: 90vh;
-  position: relative;
-  left: 85%;
-  transform: translateX(-50%);
-  top: 5vh;
-  border-radius: 20px;
+  margin-left: 1vh;
+  display: grid;
+  grid-template-columns: 32% 32% 32%;
+  grid-column-gap: 1%;
+  border-radius: 12px;
 }
 
+.up-chain-label, .mid-chain-label, .down-chain-label {
+  margin-left: 2vh;
+  margin-top: 1vh;
+  height: 74vh;
+  border-radius: 12px 12px 0px 0px;
+  display: grid;
+  grid-template-rows: 10vh 64vh;
+}
+
+.chain-label-text {
+  background-color: rgba(2, 101, 203, 0.8);
+  border-radius: 12px 12px 0px 0px;
+  font-size: 2.5vh;
+  color: white;
+  text-align: center;
+  display: flex;
+  align-items: center; /* 垂直居中 */
+  justify-content: center; /*水平居中*/
+}
+
+.all-chain-list {
+  margin-left: 1vh;
+  margin-top: 1vh;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  align-content: flex-start;
+  max-height: 62vh; /* 设置最大高度 */
+  overflow: auto;
+}
+
+/* 自定义滚动条的样式 */
+.all-chain-list::-webkit-scrollbar {
+  width: 0.8vh;
+}
+
+.all-chain-list::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 5px;
+}
+
+.all-chain-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.chain-list-button {
+  margin-right: 1vh;
+  margin-left: 1vh;
+  margin-top: 1.5vh;
+}
 
 .el-table {
   --el-table-border-color: transparent;
@@ -328,42 +336,7 @@ const tableRowClassName = ({row, rowIndex}) => {
   --el-table-header-bg-color: transparent;
   --el-table-bg-color: transparent;
   --el-table-tr-bg-color: rgba(0, 0, 0, 0);
-  //--el-table-expanded-cell-bg-color: transparent;
-}
-
-.recommend-title {
-  position: absolute;
-  top: 1vh;
-  left: 35%;
-  transform: translateX(-50%);
-  font-size: 2vh;
-  color: rgba(255, 255, 255, 0.8);
-  font-weight: bold;
-}
-
-.recommend-table {
-  position: absolute;
-  //background-color: red;
-  left: 50%;
-  transform: translateX(-50%);
-  top: 4vh;
-}
-
-.recommend-rank-title {
-  position: absolute;
-  top: 48vh;
-  left: 35%;
-  transform: translateX(-50%);
-  font-size: 2vh;
-  color: rgba(255, 255, 255, 0.8);
-  font-weight: bold;
-}
-
-.recommend-rank-table {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 0;
+  --el-table-expanded-cell-bg-color: transparent;
 }
 
 /* // 表格斑马自定义颜色 */
@@ -371,13 +344,33 @@ const tableRowClassName = ({row, rowIndex}) => {
   background: rgba(19, 56, 100, 0.8);
 }
 
-.industryChainRecommend {
-  position: absolute;
-  width: 123vh;
-  height: 75%;
-  background-color: red;
-  top: 52%;
-  transform: translateY(-40%);
+.recommend {
+  display: grid;
+  /*对应表单大小*/
+  grid-template-rows: 5vh 32vh 6vh 32vh;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  margin-right: 1vh;
+}
+
+.recommend-title, .recommend-rank-title {
+  margin-left: 6vh;
+  font-size: 2vh;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: bold;
+}
+
+.recommend-title {
+  margin-top: 2vh;
+}
+
+.recommend-rank-title {
+  margin-top: 3vh;
+}
+
+.recommend-table, .recommend-rank-table {
+  width: 40vh;
+  margin: 0vh auto;
 }
 
 </style>

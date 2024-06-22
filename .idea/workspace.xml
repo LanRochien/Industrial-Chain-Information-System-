@@ -4,9 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="eba4a4db-639a-4d33-a7a2-5a0d17ee81b4" name="更改" comment="登录修改">
+    <list default="true" id="eba4a4db-639a-4d33-a7a2-5a0d17ee81b4" name="更改" comment="产业链图谱1">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ICS-web/src/components/login/login.vue" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/components/login/login.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICS-web/src/components/industrymap/industrymap.vue" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/components/industrymap/industrymap.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ICS-web/src/router/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/router/index.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -17,8 +17,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Vue Composition API Component" />
         <option value="JavaScript File" />
+        <option value="Vue Composition API Component" />
       </list>
     </option>
   </component>
@@ -78,6 +78,7 @@
   </component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\Code\WSWorkSpace\industrychain\ICS-web\src\components\industrymap" />
       <recent name="D:\Code\WSWorkSpace\industrychain\ICS-web\src\assets" />
       <recent name="D:\Code\WSWorkSpace\industrychain\src\components\login" />
     </key>
@@ -124,6 +125,7 @@
       <workItem from="1718767581582" duration="20750000" />
       <workItem from="1718802077179" duration="7971000" />
       <workItem from="1718852303186" duration="13837000" />
+      <workItem from="1719025990088" duration="10982000" />
     </task>
     <task id="LOCAL-00001" summary="第一次提交">
       <option name="closed" value="true" />
@@ -210,7 +212,15 @@
       <option name="project" value="LOCAL" />
       <updated>1718880938663</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="产业链图谱1">
+      <option name="closed" value="true" />
+      <created>1718941864781</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1718941864781</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -246,6 +256,7 @@
     <MESSAGE value="axios配置" />
     <MESSAGE value="首页样式" />
     <MESSAGE value="登录修改" />
-    <option name="LAST_COMMIT_MESSAGE" value="登录修改" />
+    <MESSAGE value="产业链图谱1" />
+    <option name="LAST_COMMIT_MESSAGE" value="产业链图谱1" />
   </component>
 </project>

@@ -27,7 +27,7 @@ const constantRoutes = [
     {
         path:'/industry_analysis',
         component: Industryanalysis
-    }
+    },
 ];
 
 const index=createRouter({
