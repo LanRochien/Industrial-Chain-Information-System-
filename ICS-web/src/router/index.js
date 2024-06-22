@@ -3,9 +3,10 @@ import { createRouter, createWebHashHistory } from 'vue-router';
 // 引入登录页面
 import Login from '../components/login/login.vue'
 import Index from '../components/index/index.vue'
+import Management from '../components/management/management.vue'
 import IndustryMap from '../components/industrymap/industrymap.vue'
 import Industryanalysis from "../components/industryanalysis/industryanalysis.vue";
-// 本地静态路由
+
 const constantRoutes = [
 
     {
@@ -27,6 +28,10 @@ const constantRoutes = [
     {
         path:'/industry_analysis',
         component: Industryanalysis
+    },
+    {
+        path:'/management',
+        component: Management
     },
 ];
 

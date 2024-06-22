@@ -131,12 +131,15 @@ const downButtonNames = ref([
 function chainChange(chain){
   console.log(chain)
 }
+function getEnterprise(enterprise){
+  console.log(enterprise)
+}
 </script>
 
 
 <template>
   <div class="full-screen-background">
-    <Header>
+    <Header :visible="true">
       产业图谱展示
     </Header>
     <div class="layout">
@@ -213,7 +216,8 @@ function chainChange(chain){
           </div>
           <div class="recommend-table">
             <el-table size="small" height="32vh" :data="leadingEnterprisesTableData"
-                      :row-class-name="tableRowClassName">
+                      :row-class-name="tableRowClassName"
+                      @rowClick="getEnterprise">
               <el-table-column width="40vh" prop="rank" label="排名" />
               <el-table-column width="100vh" prop="name" label="企业名"/>
               <el-table-column width="130vh" prop="industry" label="相关产业"/>

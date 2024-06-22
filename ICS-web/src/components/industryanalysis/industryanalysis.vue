@@ -1,6 +1,5 @@
 <script setup>
   import Header from '../header/header.vue'
-  // import Chainselector from "../chainselector/chainselector.vue";
   function getIndustry(chain){
     console.log(chain)
 
@@ -11,7 +10,7 @@
 
   <div class="analysis-container">
 
-    <Header >
+    <Header :visible="true">
       产业链智能分析
     </Header>
     <div class="analysis-docker">
