@@ -29,7 +29,7 @@
               v-model="res_chain"
               placehoder="Default"
               size="large"
-              style="width:240px"
+              style="width:200px"
               @change="$emit('chain-change',res_chain)">
       <el-option v-for="data in chain"
                   :key="data.value"
@@ -44,8 +44,8 @@
 <style scoped>
 .chain-selector{
   position: absolute;
-  top: 8vh;
-  left: 40vh;
+  bottom: 0;
+  left: 20%;
   height: fit-content;
 }
 </style>

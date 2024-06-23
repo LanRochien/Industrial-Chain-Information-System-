@@ -35,6 +35,7 @@ onUnmounted(()=>{
     <div class="time-block">
       {{currentTimes}}
     </div>
+
     <div class="header-title">
       <slot/>
     </div>
@@ -57,6 +58,7 @@ onUnmounted(()=>{
   width: 100%;
   height: 12vh;
   overflow: hidden;
+  position: relative;
 }
 .time-block{
   color: white;
@@ -77,7 +79,7 @@ onUnmounted(()=>{
 .back-block{
   width: fit-content;
   position: absolute;
-  top: 8vh;
+  bottom: 0;
   right: 10vh;
 
 }
@@ -91,4 +93,5 @@ onUnmounted(()=>{
   color: white;
   margin: 1vh auto;
 }
+
 </style>
