@@ -2,7 +2,8 @@ package com.team.chain.mapper;
 
 import com.team.chain.domain.Industry;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.team.chain.domain.IndustryChainTotal;
+import com.team.chain.domain.result.IndustryChainResult;
+import com.team.chain.domain.result.IndustryESResult;
 import org.apache.ibatis.annotations.MapKey;
 
 import java.util.List;
@@ -19,7 +20,10 @@ public interface IndustryMapper extends BaseMapper<Industry> {
 
      List<Industry> GetIndustryStatistic(String industrychainName, String industrychainDivision);
 
-    IndustryChainTotal GetIndustryChainStatistic(String industrychainName);
+     IndustryChainResult GetIndustryChainStatistic(String industrychainName);
+
+     List<IndustryESResult> GetEnterpriseStatistics(String industrychainName);
+
 }
 
 

@@ -31,8 +31,8 @@ public class UserDetailServiceImpl implements UserDetailsService {
         //查询用户信息
         LambdaQueryWrapper<User> queryWrapper1 = new LambdaQueryWrapper<>();
         queryWrapper1.eq(User::getUserName,username);//根据User::getUserName为column，username作为变量值
+        System.out.println("dadd......");
         User user = userMapper.selectOne(queryWrapper1);
-
         System.out.println("user:" + user);
         //查询管理员信息
         LambdaQueryWrapper<Admin> queryWrapper = new LambdaQueryWrapper<>();
@@ -42,7 +42,6 @@ public class UserDetailServiceImpl implements UserDetailsService {
         if(Objects.isNull(admin) && Objects.isNull(user)){
             throw new RuntimeException("用户名或者密码错误");
         }
-
         //假设这是一个给定的权限
         List<String> list = new ArrayList<>(Arrays.asList("test"));
         if(Objects.isNull(admin)){ //如果是admin表里没有数据

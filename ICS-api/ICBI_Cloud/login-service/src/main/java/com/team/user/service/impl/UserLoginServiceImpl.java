@@ -1,11 +1,9 @@
 package com.team.user.service.impl;
 
-
 import com.team.domain.Loginer;
 import com.team.user.service.User_LoginService;
 import com.team.domain.ResponseResult;
 import com.team.domain.User;
-
 import com.team.utils.JwtUtil;
 import com.team.user.utils.RedisCache;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,6 +35,7 @@ public class UserLoginServiceImpl implements User_LoginService {
         //AuthenticationManager authenticate进行用户认证'
         UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(user.getUserName(),user.getPassword());
         Authentication authenticate = authenticationManager.authenticate(authenticationToken);
+        System.out.println("dadad");
         //如果认证没通过，给出对应的提示
         if(Objects.isNull(authenticate)){
             throw new RuntimeException("登录失败");
@@ -54,10 +53,14 @@ public class UserLoginServiceImpl implements User_LoginService {
         // 使用 SimpleDateFormat 对象格式化日期
         String formattedDate = sdf.format(expiration);
         String jwt = JwtUtil.createJWT(userid);//根据用户id生产jwt
+
+        redisCache.deleteObject("loginuser"+1);
+        redisCache.deleteObject("loginuser"+3);
         //把完整的用户信息存入redis userid作为key
         redisCache.setCacheObject("loginuser:"+userid,loginuser);
         //给注入的redis键值对设置有效时间
-        redisCache.expire("loginadmin:"+userid,20, TimeUnit.MINUTES);
+        redisCache.expire("loginadmin:"+userid,1,TimeUnit.DAYS);
+
         return new ResponseResult(userid,username,formattedDate,type,jwt);
 
     }

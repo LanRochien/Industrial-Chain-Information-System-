@@ -1,4 +1,4 @@
-package com.team.chain.domain;
+package com.team.chain.domain.result;
 
 
 import com.fasterxml.jackson.annotation.JsonInclude;

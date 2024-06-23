@@ -2,9 +2,10 @@ package com.team.chain.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.team.chain.domain.Industry;
-import com.team.chain.domain.IndustryChainTotal;
-import com.team.chain.domain.IndustryResult;
-import com.team.chain.domain.IndustryTotalResult;
+import com.team.chain.domain.result.IndustryChainResult;
+import com.team.chain.domain.result.IndustryESResult;
+import com.team.chain.domain.result.IndustryResult;
+import com.team.chain.domain.result.IndustryTotalResult;
 import com.team.chain.service.IndustryService;
 import com.team.chain.mapper.IndustryMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,7 +32,7 @@ public class IndustryServiceImpl extends ServiceImpl<IndustryMapper, Industry>
         List<Map<String, Integer>> list1 = new ArrayList<>();
         List<Map<String, Integer>> list2 = new ArrayList<>();
         List<Map<String, Integer>> list3 = new ArrayList<>();
-        //获取数据
+        //获取数据 -- (产业名称,产业数量)
         List<Industry> industryList = industryMapper.getInformation(industrychainName);
         for (Industry industry : industryList) {
             if(industry.getIndustrychainDivision().equals("上游")) {  //划分上中下游
@@ -52,15 +53,8 @@ public class IndustryServiceImpl extends ServiceImpl<IndustryMapper, Industry>
         lists.add(list2);
         lists.add(list3);
 
-        Map<String,List<Map<String,Integer>>> map1 = new HashMap<>();
-        map1.put("message",lists.get(0));
-        Map<String,List<Map<String,Integer>>> map2 = new HashMap<>();
-        map2.put("message",lists.get(1));
-        Map<String,List<Map<String,Integer>>> map3 = new HashMap<>();
-        map3.put("message",lists.get(2));
-        return new IndustryResult(map1,map2,map3);
+        return new IndustryResult(list1,list2,list3);
     }
-
 
 
     @Override
@@ -80,7 +74,7 @@ public class IndustryServiceImpl extends ServiceImpl<IndustryMapper, Industry>
             list1.add(map);
         }
 
-        //获取划分后的产业 -- （产业名,业绩）
+        //获取划分后的产业 -- （产业名,上市公司业绩）
         for (Industry industry : industryList) {
             Map<String,Integer> map = new HashMap<>();
             map.put(industry.getIndustryName(),industry.getIndustryPerformance());
@@ -99,16 +93,28 @@ public class IndustryServiceImpl extends ServiceImpl<IndustryMapper, Industry>
         return new IndustryTotalResult(lists.get(0),lists.get(1),lists.get(2));
     }
 
+
     @Override
-    public IndustryTotalResult GetIndustryChainStatistic(String industrychainName) {
-        IndustryChainTotal industryChainTotal = industryMapper.GetIndustryChainStatistic(industrychainName);
+    public IndustryChainResult GetIndustryChainStatistic(String industrychainName) {
 
+        //获取industry表中的industrychainName产业链的企业总量、产业总量、专利总数
+        IndustryChainResult industryChainTotal = industryMapper.GetIndustryChainStatistic(industrychainName);
         System.out.println(industryChainTotal);
-        return new IndustryTotalResult<>(industryChainTotal.getEnterprisetotals(),industryChainTotal.getPerformances()
-                ,industryChainTotal.getPatents());
+        return new IndustryChainResult(industryChainTotal.getEnterprisetotal(),industryChainTotal.getOutputtotal()
+                ,industryChainTotal.getPatenttotal());
     }
-}
 
+    @Override
+    public List<IndustryESResult> GetEnterpriseStatistics(String industrychainName) {
+
+        //获取企业统计 -- (产业名,企业数,企业市值)
+        List<IndustryESResult> industryESResult = industryMapper.GetEnterpriseStatistics(industrychainName);
+        System.out.println(industryESResult);
+        return industryESResult;
+    }
+
+
+}
 
 
 

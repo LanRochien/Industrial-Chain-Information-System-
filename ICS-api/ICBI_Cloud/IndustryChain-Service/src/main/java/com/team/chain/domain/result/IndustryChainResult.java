@@ -1,4 +1,4 @@
-package com.team.chain.domain;
+package com.team.chain.domain.result;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Data;
 
@@ -6,9 +6,11 @@ import lombok.Data;
 @Data
 public class IndustryChainResult<T>{
 
-    private Integer enterprisetotal;
-    private Integer outputtotal;
-    private Integer patenttotal;
+    private Integer enterprisetotal;//企业总量
+
+    private Integer outputtotal; //产业总量
+
+    private Integer patenttotal; //专利总数
 
     public IndustryChainResult(Integer enterprisetotal, Integer outputtotal, Integer patenttotal) {
         this.enterprisetotal = enterprisetotal;

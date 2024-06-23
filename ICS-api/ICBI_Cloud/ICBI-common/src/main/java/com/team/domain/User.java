@@ -16,7 +16,7 @@ import java.util.Date;
 public class User implements Serializable {
 
     //标识主键
-    @TableId(value = "userId",type = IdType.AUTO)
+    @TableId(value = "user_id",type = IdType.AUTO)
     private Integer userId;
 
     //用户名
