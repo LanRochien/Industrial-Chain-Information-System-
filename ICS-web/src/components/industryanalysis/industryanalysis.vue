@@ -126,18 +126,16 @@
     console.log(chain)
 
   }
-
 </script>
 
 <template>
 
   <div class="analysis-container">
 
-    <Header >
+    <Header :visible="true" >
       <ChainSelector @chain-change="getIndustry">
       </ChainSelector>
       产业链智能分析
-
     </Header>
     <div class="analysis-docker">
       <div class="analysis-left">

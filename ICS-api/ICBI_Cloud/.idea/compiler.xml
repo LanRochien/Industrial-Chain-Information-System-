@@ -2,22 +2,29 @@
 <project version="4">
   <component name="CompilerConfiguration">
     <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
       <profile name="Maven default annotation processors profile" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="login-service" />
+        <module name="IndustryChain-Service" />
         <module name="Industry-spring-cloud-test" />
+        <module name="ICBI-common" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
       <module name="ICBC_Cloud" target="17" />
+      <module name="ICBI-common" target="17" />
       <module name="ICBI_Cloud" target="17" />
+      <module name="IndustryChain-Service" target="17" />
       <module name="login-service" target="17" />
     </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="ICBI-common" options="-parameters" />
+      <module name="IndustryChain-Service" options="-parameters" />
       <module name="login-service" options="-parameters" />
     </option>
   </component>

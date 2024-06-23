@@ -42,36 +42,6 @@ const leadingEnterprisesTableData = [
     industry: '5555555',
     value: '55',
   },
-  {
-    rank: '1',
-    name: '企业市值test1',
-    industry: '1111',
-    value: '11',
-  },
-  {
-    rank: '2',
-    name: '企业市值test2',
-    industry: '2222222',
-    value: '22',
-  },
-  {
-    rank: '3',
-    name: '企业市值test3',
-    industry: '3333333',
-    value: '33',
-  },
-  {
-    rank: '4',
-    name: '企业市值test4',
-    industry: '4444444',
-    value: '44',
-  },
-  {
-    rank: '5',
-    name: '企业市值test5',
-    industry: '5555555',
-    value: '55',
-  },
 ];
 
 // 按排名排序,用的elementplus的函数
@@ -85,36 +55,6 @@ console.log(leadingEnterprisesTableData);
 
 // 龙头企业表格
 const valueRankTableData = [
-  {
-    rank: '1',
-    name: '企业市值test1',
-    industry: '1111',
-    value: '11',
-  },
-  {
-    rank: '2',
-    name: '企业市值test2',
-    industry: '2222222',
-    value: '22',
-  },
-  {
-    rank: '3',
-    name: '企业市值test3',
-    industry: '3333333',
-    value: '33',
-  },
-  {
-    rank: '4',
-    name: '企业市值test4',
-    industry: '4444444',
-    value: '44',
-  },
-  {
-    rank: '5',
-    name: '企业市值test5',
-    industry: '5555555',
-    value: '55',
-  },
   {
     rank: '1',
     name: '企业市值test1',
@@ -174,37 +114,6 @@ const upButtonNames = ref([
   {id: 5, name: '医疗设备'},
   {id: 6, name: '体外诊断'},
   {id: 7, name: '医疗耗材'},
-  {id: 1, name: 'xxx上游测试xxx'},
-  {id: 2, name: '生物药'},
-  {id: 3, name: '中医药'},
-  {id: 4, name: '化学原料及制剂'},
-  {id: 5, name: '医疗设备'},
-  {id: 6, name: '体外诊断'},
-  {id: 7, name: '医疗耗材'},    {id: 1, name: 'xxx上游测试xxx'},
-  {id: 2, name: '生物药'},
-  {id: 3, name: '中医药'},
-  {id: 4, name: '化学原料及制剂'},
-  {id: 5, name: '医疗设备'},
-  {id: 6, name: '体外诊断'},
-  {id: 7, name: '医疗耗材'},    {id: 1, name: 'xxx上游测试xxx'},
-  {id: 2, name: '生物药'},
-  {id: 3, name: '中医药'},
-  {id: 4, name: '化学原料及制剂'},
-  {id: 5, name: '医疗设备'},
-  {id: 6, name: '体外诊断'},
-  {id: 7, name: '医疗耗材'},    {id: 1, name: 'xxx上游测试xxx'},
-  {id: 2, name: '生物药'},
-  {id: 3, name: '中医药'},
-  {id: 4, name: '化学原料及制剂'},
-  {id: 5, name: '医疗设备'},
-  {id: 6, name: '体外诊断'},
-  {id: 7, name: '医疗耗材'},    {id: 1, name: 'xxx上游测试xxx'},
-  {id: 2, name: '生物药'},
-  {id: 3, name: '中医药'},
-  {id: 4, name: '化学原料及制剂'},
-  {id: 5, name: '医疗设备'},
-  {id: 6, name: '体外诊断'},
-  {id: 7, name: '医疗耗材'},
 ]);
 
 const midButtonNames = ref([
@@ -222,12 +131,15 @@ const downButtonNames = ref([
 function chainChange(chain){
   console.log(chain)
 }
+function getEnterprise(enterprise){
+  console.log(enterprise)
+}
 </script>
 
 
 <template>
   <div class="full-screen-background">
-    <Header>
+    <Header :visible="true">
       <ChainSelector @chain-change="chainChange">
 
       </ChainSelector>
@@ -236,6 +148,9 @@ function chainChange(chain){
     <div class="layout">
       <div class="main">
         <div class="main-option">
+          <ChainSelector @chain-change="chainChange">
+
+          </ChainSelector>
         </div>
         <div class="total">
           <div class="total-grid">
@@ -269,7 +184,7 @@ function chainChange(chain){
             <div class="chain-label-text">
               <div class="chain-text">上游产业</div>
             </div>
-            <div class="industry-container">
+            <div class="all-chain-list">
               <div class="chain-list-button" v-for="(item, index) in upButtonNames" :key="item.id">
                 <el-button color="#2358b4" size="large">{{ item.name }}</el-button>
               </div>
@@ -279,7 +194,7 @@ function chainChange(chain){
             <div class="chain-label-text">
               <div class="chain-text">中游产业</div>
             </div>
-            <div class="industry-container">
+            <div class="all-chain-list">
               <div class="chain-list-button" v-for="(item, index) in midButtonNames" :key="item.id">
                 <el-button color="#2358b4" size="large">{{ item.name }}</el-button>
               </div>
@@ -289,7 +204,7 @@ function chainChange(chain){
             <div class="chain-label-text">
               <div class="chain-text">下游产业</div>
             </div>
-            <div class="industry-container">
+            <div class="all-chain-list">
               <div class="chain-list-button" v-for="(item, index) in downButtonNames" :key="item.id">
                 <el-button color="#2358b4" size="large">{{ item.name }}</el-button>
               </div>
@@ -304,7 +219,8 @@ function chainChange(chain){
           </div>
           <div class="recommend-table">
             <el-table size="small" height="32vh" :data="leadingEnterprisesTableData"
-                      :row-class-name="tableRowClassName">
+                      :row-class-name="tableRowClassName"
+                      @rowClick="getEnterprise">
               <el-table-column width="40vh" prop="rank" label="排名" />
               <el-table-column width="100vh" prop="name" label="企业名"/>
               <el-table-column width="130vh" prop="industry" label="相关产业"/>
@@ -435,7 +351,7 @@ function chainChange(chain){
   justify-content: center; /*水平居中*/
 }
 
-.industry-container {
+.all-chain-list {
   margin-left: 1vh;
   margin-top: 1vh;
   display: flex;
@@ -447,16 +363,16 @@ function chainChange(chain){
 }
 
 /* 自定义滚动条的样式 */
-.industry-container::-webkit-scrollbar {
+.all-chain-list::-webkit-scrollbar {
   width: 0.8vh;
 }
 
-.industry-container::-webkit-scrollbar-thumb {
+.all-chain-list::-webkit-scrollbar-thumb {
   background: #888;
   border-radius: 5px;
 }
 
-.industry-container::-webkit-scrollbar-thumb:hover {
+.all-chain-list::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.6);
 }
 

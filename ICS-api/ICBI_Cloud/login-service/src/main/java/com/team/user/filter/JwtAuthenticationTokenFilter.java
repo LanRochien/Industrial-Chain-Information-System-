@@ -1,10 +1,9 @@
 package com.team.user.filter;
 
+import com.team.domain.Loginer;
 
-import com.team.user.domain.Loginer;
-import com.team.user.utils.JwtUtil;
+import com.team.utils.JwtUtil;
 import com.team.user.utils.RedisCache;
-
 import io.jsonwebtoken.Claims;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
