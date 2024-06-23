@@ -4,12 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="77e68adb-5d9d-4472-8d26-510e8961c244" name="变更" comment="依赖修改，确定mave打包方式">
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+    <list default="true" id="77e68adb-5d9d-4472-8d26-510e8961c244" name="变更" comment="后台管理，用户的增删查实现，修改待实现">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICBI-common/src/main/java/com/team/domain/ResponseResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/ICBI-common/src/main/java/com/team/domain/ResponseResult.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/UserManageService.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/UserManageService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/UserManagementServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/UserManagementServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/impl/UserManagementServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/impl/UserManagementServiceImpl.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -103,7 +103,7 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.TokenApplication">
+  <component name="RunManager" selected="Spring Boot.ManagementApplication">
     <configuration default="true" type="JetRunConfigurationType">
       <module name="Industry-spring-cloud-test" />
       <method v="2">
@@ -220,7 +220,14 @@
       <option name="project" value="LOCAL" />
       <updated>1719131836855</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="后台管理，用户的增删查实现，修改待实现">
+      <created>1719135156671</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1719135156671</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -253,7 +260,8 @@
     <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
     <MESSAGE value="微服务结构搭建" />
     <MESSAGE value="依赖修改，确定mave打包方式" />
-    <option name="LAST_COMMIT_MESSAGE" value="依赖修改，确定mave打包方式" />
+    <MESSAGE value="后台管理，用户的增删查实现，修改待实现" />
+    <option name="LAST_COMMIT_MESSAGE" value="后台管理，用户的增删查实现，修改待实现" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -292,6 +300,21 @@
           <url>file://$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/AdminLoginServiceImpl.java</url>
           <line>47</line>
           <option name="timeStamp" value="11" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/management-service/src/main/java/com/team/management/filter/JwtAuthenticationTokenFilter.java</url>
+          <line>32</line>
+          <option name="timeStamp" value="13" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/management-service/src/main/java/com/team/management/filter/JwtAuthenticationTokenFilter.java</url>
+          <line>39</line>
+          <option name="timeStamp" value="14" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/management-service/src/main/java/com/team/management/filter/JwtAuthenticationTokenFilter.java</url>
+          <line>41</line>
+          <option name="timeStamp" value="15" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

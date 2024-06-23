@@ -15,6 +15,7 @@ import com.team.domain.User;
 public interface UserManageService extends IService<User> {
     // 这里不需要定义任何方法，因为IService已经提供了获取所有用户信息的方法
 
+
     // 添加用户
     boolean addUser(User user);
 
