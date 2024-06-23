@@ -4,12 +4,89 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="77e68adb-5d9d-4472-8d26-510e8961c244" name="变更" comment="依赖修改，确定mave打包方式">
+    <list default="true" id="77e68adb-5d9d-4472-8d26-510e8961c244" name="变更" comment="产业链服务接口">
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__com_alibaba_cloud_spring_cloud_alibaba_commons_2021_0_4_0.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__com_alibaba_cloud_spring_cloud_starter_alibaba_nacos_discovery_2021_0_4_0.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__com_alibaba_nacos_nacos_client_2_0_4.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__com_alibaba_spring_spring_context_support_1_0_11.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__com_fasterxml_classmate_1_5_1.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__com_google_guava_guava_20_0.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__com_stoyanr_evictor_1_0_0.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__commons_codec_commons_codec_1_15.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__io_netty_netty_codec_dns_4_1_94_Final.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__io_netty_netty_codec_http2_4_1_94_Final.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__io_netty_netty_codec_http_4_1_94_Final.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__io_netty_netty_codec_socks_4_1_94_Final.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__io_netty_netty_handler_proxy_4_1_94_Final.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__io_netty_netty_resolver_dns_4_1_94_Final.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__io_netty_netty_resolver_dns_classes_macos_4_1_94_Final.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__io_netty_netty_resolver_dns_native_macos_osx_x86_64_4_1_94_Final.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__io_netty_netty_transport_classes_epoll_4_1_94_Final.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__io_netty_netty_transport_native_epoll_linux_x86_64_4_1_94_Final.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__io_projectreactor_addons_reactor_extra_3_4_10.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__io_projectreactor_netty_reactor_netty_core_1_0_33.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__io_projectreactor_netty_reactor_netty_http_1_0_33.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__io_prometheus_simpleclient_0_15_0.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__io_prometheus_simpleclient_tracer_common_0_15_0.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__io_prometheus_simpleclient_tracer_otel_0_15_0.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__io_prometheus_simpleclient_tracer_otel_agent_0_15_0.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__jakarta_validation_jakarta_validation_api_2_0_2.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_apache_httpcomponents_httpasyncclient_4_1_5.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_apache_httpcomponents_httpclient_4_5_14.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_apache_httpcomponents_httpcore_4_4_16.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_apache_httpcomponents_httpcore_nio_4_4_16.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_bouncycastle_bcpkix_jdk15on_1_68.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_bouncycastle_bcprov_jdk15on_1_68.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_hibernate_validator_hibernate_validator_6_2_5_Final.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_javassist_javassist_3_21_0_GA.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_jboss_logging_jboss_logging_3_4_3_Final.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_reflections_reflections_0_9_11.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_springframework_boot_spring_boot_starter_cache_2_7_13.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_springframework_boot_spring_boot_starter_reactor_netty_2_7_13.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_springframework_boot_spring_boot_starter_validation_2_7_13.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_springframework_boot_spring_boot_starter_webflux_2_7_13.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_springframework_cloud_spring_cloud_commons_3_1_3.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_springframework_cloud_spring_cloud_context_3_1_3.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_springframework_cloud_spring_cloud_gateway_server_3_1_3.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_springframework_cloud_spring_cloud_loadbalancer_3_1_3.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_springframework_cloud_spring_cloud_starter_3_1_3.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_springframework_cloud_spring_cloud_starter_gateway_3_1_3.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_springframework_cloud_spring_cloud_starter_loadbalancer_3_1_3.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_springframework_security_spring_security_rsa_1_0_10_RELEASE.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_springframework_spring_webflux_5_3_28.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/icbi-getway/icbi-getway.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/icbi-getway/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/icbi-getway/src/main/java/com/team/GatewayApplication.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/icbi-getway/src/main/resources/application.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICBI-common/src/main/java/com/team/domain/Admin.java" beforeDir="false" afterPath="$PROJECT_DIR$/ICBI-common/src/main/java/com/team/domain/Admin.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICBI-common/src/main/java/com/team/domain/Loginer.java" beforeDir="false" afterPath="$PROJECT_DIR$/ICBI-common/src/main/java/com/team/domain/Loginer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICBI-common/target/classes/com/team/domain/Admin.class" beforeDir="false" afterPath="$PROJECT_DIR$/ICBI-common/target/classes/com/team/domain/Admin.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICBI-common/target/classes/com/team/domain/Loginer.class" beforeDir="false" afterPath="$PROJECT_DIR$/ICBI-common/target/classes/com/team/domain/Loginer.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/IndustryChain-Service.iml" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/IndustryChain-Service.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/ChainApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/ChainApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/target/classes/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/target/classes/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/target/classes/com/team/chain/ChainApplication.class" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/target/classes/com/team/chain/ChainApplication.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/login-service.iml" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/login-service.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/TokenApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/TokenApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/domain/ResponseResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/domain/ResponseResult.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/AdminLoginServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/AdminLoginServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/UserDetailServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/UserDetailServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/UserLoginServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/UserLoginServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/target/classes/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/classes/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/TokenApplication.class" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/classes/com/team/user/TokenApplication.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/service/impl/AdminLoginServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/classes/com/team/user/service/impl/AdminLoginServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/service/impl/UserDetailServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/classes/com/team/user/service/impl/UserDetailServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/service/impl/UserLoginServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/classes/com/team/user/service/impl/UserLoginServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/management-service.iml" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/management-service.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -19,10 +96,13 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="spring-beans.schema" />
         <option value="Class" />
+        <option value="spring-beans.schema" />
       </list>
     </option>
+  </component>
+  <component name="Git.Merge.Settings">
+    <option name="BRANCH" value="origin/industryanalysis" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
@@ -64,7 +144,7 @@
     <property name="SHARE_PROJECT_CONFIGURATION_FILES" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
     <property name="jdk.selected.JAVA_MODULE" value="17" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/../../../management-service" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/icbi-getway/src/main/resources" />
     <property name="node.js.detected.package.eslint" value="true" />
     <property name="node.js.detected.package.tslint" value="true" />
     <property name="node.js.selected.package.eslint" value="(autodetect)" />
@@ -72,18 +152,18 @@
     <property name="project.structure.last.edited" value="模块" />
     <property name="project.structure.proportion" value="0.17338331" />
     <property name="project.structure.side.proportion" value="0.2" />
-    <property name="settings.editor.selected.configurable" value="preferences.pluginManager" />
+    <property name="settings.editor.selected.configurable" value="MavenSettings" />
   </component>
   <component name="ReactorSettings">
     <option name="notificationShown" value="true" />
   </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\A-大学\大三\小学期\Code\industrial-chain-based-intelligent-accurate-attract-investment-system\ICS-api\ICBI_Cloud\icbi-getway\src\main\resources" />
       <recent name="D:\A-大学\大三\小学期\Code\industrial-chain-based-intelligent-accurate-attract-investment-system\ICS-api\ICBI_Cloud\login-service\src\main\java" />
       <recent name="D:\A-大学\大三\小学期\Code\industrial-chain-based-intelligent-accurate-attract-investment-system\ICS-api\ICBI_Cloud\ICBI-common\src\main\java\com\team" />
       <recent name="D:\A-大学\大三\小学期\Code\industrial-chain-based-intelligent-accurate-attract-investment-system\ICS-api\ICBI_Cloud\IndustryChain-Service\src\main\resources" />
       <recent name="D:\A-大学\大三\小学期\Code\industrial-chain-based-intelligent-accurate-attract-investment-system\ICS-api\ICBI_Cloud\IndustryChain-Service\src\main\java\com\team\chain" />
-      <recent name="K:\项目\三短-产业链招商\项目文件\Industry-spring-cloud-test\user-service\src\main\resources" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="K:\项目\三短-产业链招商\项目文件\industrial-chain-based-intelligent-accurate-attract-investment-system\ICS-api\ICBI_Cloud" />
@@ -103,7 +183,7 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.TokenApplication">
+  <component name="RunManager" selected="Spring Boot.GatewayApplication">
     <configuration default="true" type="JetRunConfigurationType">
       <module name="Industry-spring-cloud-test" />
       <method v="2">
@@ -130,6 +210,19 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="GatewayApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
+      <module name="icbi-getway" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.team.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.team.GatewayApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="ManagementApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
       <module name="management-service" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="com.team.management.ManagementApplication" />
@@ -152,8 +245,9 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Spring Boot.TokenApplication" />
+        <item itemvalue="Spring Boot.GatewayApplication" />
         <item itemvalue="Spring Boot.ChainApplication" />
+        <item itemvalue="Spring Boot.TokenApplication" />
       </list>
     </recent_temporary>
   </component>
@@ -177,6 +271,7 @@
       <workItem from="1719069363310" duration="816000" />
       <workItem from="1719070204702" duration="9506000" />
       <workItem from="1719111924806" duration="8731000" />
+      <workItem from="1719137411836" duration="9748000" />
     </task>
     <task id="LOCAL-00001" summary="微服务结构搭建">
       <created>1719041335225</created>
@@ -267,31 +362,6 @@
           <url>file://$PROJECT_DIR$/management-service/src/main/java/com/team/management/filter/JwtAuthenticationTokenFilter.java</url>
           <line>31</line>
           <option name="timeStamp" value="5" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/UserLoginServiceImpl.java</url>
-          <line>64</line>
-          <option name="timeStamp" value="7" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/UserLoginServiceImpl.java</url>
-          <line>62</line>
-          <option name="timeStamp" value="8" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/UserDetailServiceImpl.java</url>
-          <line>34</line>
-          <option name="timeStamp" value="9" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/UserDetailServiceImpl.java</url>
-          <line>40</line>
-          <option name="timeStamp" value="10" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/AdminLoginServiceImpl.java</url>
-          <line>47</line>
-          <option name="timeStamp" value="11" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

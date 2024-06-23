@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -33,10 +34,12 @@ public class AdminLoginServiceImpl implements Admin_LoginService {
     public ResponseResult login(Admin admin) {
         //AuthenticationManager authenticate进行用户认证
         UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(admin.getAdminName(),admin.getPassword());
-        Authentication authenticate = authenticationManager.authenticate(authenticationToken);
-        //如果认证没通过，给出对应的提示
-        if(Objects.isNull(authenticate)){
-            throw new RuntimeException("登录失败");
+        //如果认证失败 -- 账号错误或者密码错误
+        Authentication authenticate;
+        try {
+            authenticate = authenticationManager.authenticate(authenticationToken);
+        } catch (AuthenticationException ex) {
+            return new ResponseResult(-1,"账号或者密码错误");
         }
 
         //如果认证通过了，使用id生成一个jwt jwt存入ResponseResult返回

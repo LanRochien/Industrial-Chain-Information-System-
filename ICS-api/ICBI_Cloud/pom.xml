@@ -12,6 +12,7 @@
         <module>login-service</module>
         <module>IndustryChain-Service</module>
         <module>ICBI-common</module>
+        <module>icbi-getway</module>
     </modules>
 
     <parent>

@@ -41,9 +41,11 @@ public class UserDetailServiceImpl implements UserDetailsService {
         LambdaQueryWrapper<Admin> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(Admin::getAdminName,username);
         Admin admin = adminMapper.selectOne(queryWrapper);
+
         //用户表和管理员表都没有信息就抛出异常
         if(Objects.isNull(admin) && Objects.isNull(user)){
-            throw new RuntimeException("用户名或者密码错误");
+            //返回一个空的Loginer
+            return new Loginer(user);
         }
         //假设这是一个给定的权限
         List<String> list = new ArrayList<>(Arrays.asList("test"));

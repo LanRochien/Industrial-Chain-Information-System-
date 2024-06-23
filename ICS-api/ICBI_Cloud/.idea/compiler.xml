@@ -12,11 +12,13 @@
         <module name="management-service" />
         <module name="Industry-spring-cloud-test" />
         <module name="ICBI-common" />
+        <module name="icbi-getway" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
       <module name="ICBC_Cloud" target="17" />
       <module name="ICBI-common" target="17" />
+      <module name="icbi-getway" target="17" />
       <module name="ICBI_Cloud" target="17" />
       <module name="IndustryChain-Service" target="17" />
       <module name="login-service" target="17" />
@@ -27,6 +29,7 @@
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="ICBI-common" options="-parameters" />
       <module name="IndustryChain-Service" options="-parameters" />
+      <module name="icbi-getway" options="-parameters" />
       <module name="login-service" options="-parameters" />
       <module name="management-service" options="-parameters" />
     </option>
