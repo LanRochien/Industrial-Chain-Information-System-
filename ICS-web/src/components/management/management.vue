@@ -121,7 +121,7 @@ const handleDelete = (index, row) => {
     <Header :visible=false>
       后台管理
     </Header>
-    <el-row class="tac">
+    <el-row style="margin-top: 5vh" class="tac">
       <el-col :span="5" class="content">
         <el-menu class="el-menu-vertical-demo">
           <div class="menu-config">
@@ -145,7 +145,7 @@ const handleDelete = (index, row) => {
         <div v-if="activeContent === '用户管理'">
           <div class="right-content">
             <div class="table-background">
-              <el-table :data="filterTableData" size="large" style="width:98%;height:80vh">
+              <el-table :data="filterTableData" size="large" style="margin-left: 2vh; width:98%;height:72vh">
                 <el-table-column width="200%" label="用户ID" prop="date"/>
                 <el-table-column width="auto" label="用户名" prop="name"/>
                 <el-table-column label="手机号" prop="name"/>
@@ -175,7 +175,8 @@ const handleDelete = (index, row) => {
               </el-table>
             </div>
             <div class="pagination">
-              1111
+              <el-pagination layout="prev, pager, next"  :total="1000"/>
+
             </div>
           </div>
         </div>
@@ -201,13 +202,9 @@ const handleDelete = (index, row) => {
   justify-content: center;
 }
 
-
-.tac {
-  //background-color: blue;
-}
-
 .content {
-  height: 88vh;
+  background-color: #888888;
+  height: 80vh;
 }
 
 .el-menu-vertical-demo {
@@ -219,7 +216,7 @@ const handleDelete = (index, row) => {
 
 .right-content {
   margin-right: 1vh;
-  height: 88vh;
+  height: 75vh;
   //background-color: red;
   //background-color: rgba(255, 255, 255, 0.2);
 
@@ -238,7 +235,12 @@ const handleDelete = (index, row) => {
   //--el-table-expanded-cell-bg-color: transparent;
 }
 
-.table-background{
+.table-background {
   background-color: rgba(0, 0, 0, 0.2);
+}
+
+.pagination {
+  height: 5vh;
+  background-color: red;
 }
 </style>

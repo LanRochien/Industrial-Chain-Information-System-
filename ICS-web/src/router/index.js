@@ -8,7 +8,6 @@ import IndustryMap from '../components/industrymap/industrymap.vue'
 import Industryanalysis from "../components/industryanalysis/industryanalysis.vue";
 
 const constantRoutes = [
-
     {
         path:'/',
         component: Login
