@@ -12,12 +12,14 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
+@Transactional
 @Service
 public class UserLoginServiceImpl implements User_LoginService {
 
@@ -29,6 +31,7 @@ public class UserLoginServiceImpl implements User_LoginService {
     private RedisCache redisCache;
 
 
+    @Transactional
     //用户登录
     @Override
     public ResponseResult login(User user) {
@@ -66,6 +69,7 @@ public class UserLoginServiceImpl implements User_LoginService {
     }
 
 
+    @Transactional
     //用户退出
     @Override
     public ResponseResult logout() {

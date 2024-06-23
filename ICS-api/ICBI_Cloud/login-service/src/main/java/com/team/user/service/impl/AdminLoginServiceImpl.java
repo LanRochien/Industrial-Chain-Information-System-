@@ -13,9 +13,11 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
+
 
 @Service
 public class AdminLoginServiceImpl implements Admin_LoginService {
@@ -26,6 +28,7 @@ public class AdminLoginServiceImpl implements Admin_LoginService {
     @Autowired
     private RedisCache redisCache;
 
+    @Transactional
     @Override
     public ResponseResult login(Admin admin) {
         //AuthenticationManager authenticate进行用户认证
@@ -48,6 +51,7 @@ public class AdminLoginServiceImpl implements Admin_LoginService {
         return new ResponseResult(adminid,adminname,jwt);
     }
 
+    @Transactional
     @Override
     public ResponseResult logout() {
 

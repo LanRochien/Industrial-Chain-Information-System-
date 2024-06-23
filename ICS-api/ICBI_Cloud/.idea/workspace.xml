@@ -4,20 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="77e68adb-5d9d-4472-8d26-510e8961c244" name="变更" comment="产业链统计服务">
+    <list default="true" id="77e68adb-5d9d-4472-8d26-510e8961c244" name="变更" comment="依赖修改，确定mave打包方式">
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ICBI-common/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/ICBI-common/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/login-service.iml" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/login-service.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/domain/Admin.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/domain/Loginer.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/domain/User.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/domain/Admin.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/domain/Loginer.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/domain/User.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -72,7 +64,7 @@
     <property name="SHARE_PROJECT_CONFIGURATION_FILES" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
     <property name="jdk.selected.JAVA_MODULE" value="17" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/login-service/src/main/java" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/../../../management-service" />
     <property name="node.js.detected.package.eslint" value="true" />
     <property name="node.js.detected.package.tslint" value="true" />
     <property name="node.js.selected.package.eslint" value="(autodetect)" />
@@ -92,6 +84,9 @@
       <recent name="D:\A-大学\大三\小学期\Code\industrial-chain-based-intelligent-accurate-attract-investment-system\ICS-api\ICBI_Cloud\IndustryChain-Service\src\main\resources" />
       <recent name="D:\A-大学\大三\小学期\Code\industrial-chain-based-intelligent-accurate-attract-investment-system\ICS-api\ICBI_Cloud\IndustryChain-Service\src\main\java\com\team\chain" />
       <recent name="K:\项目\三短-产业链招商\项目文件\Industry-spring-cloud-test\user-service\src\main\resources" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="K:\项目\三短-产业链招商\项目文件\industrial-chain-based-intelligent-accurate-attract-investment-system\ICS-api\ICBI_Cloud" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
       <recent name="com.team.chain" />
@@ -135,6 +130,13 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="ManagementApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+      <module name="management-service" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.team.management.ManagementApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="TokenApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
       <module name="login-service" />
       <extension name="coverage">
@@ -174,9 +176,7 @@
       <workItem from="1719069105269" duration="230000" />
       <workItem from="1719069363310" duration="816000" />
       <workItem from="1719070204702" duration="9506000" />
-      <workItem from="1719111924806" duration="14541000" />
-      <workItem from="1719128829266" duration="5139000" />
-      <workItem from="1719134885239" duration="1017000" />
+      <workItem from="1719111924806" duration="8731000" />
     </task>
     <task id="LOCAL-00001" summary="微服务结构搭建">
       <created>1719041335225</created>
@@ -213,21 +213,14 @@
       <option name="project" value="LOCAL" />
       <updated>1719120748727</updated>
     </task>
-    <task id="LOCAL-00006" summary="微服务结构搭建">
-      <created>1719130335597</created>
+    <task id="LOCAL-00006" summary="依赖修改，确定mave打包方式">
+      <created>1719131836855</created>
       <option name="number" value="00006" />
       <option name="presentableId" value="LOCAL-00006" />
       <option name="project" value="LOCAL" />
-      <updated>1719130335597</updated>
+      <updated>1719131836855</updated>
     </task>
-    <task id="LOCAL-00007" summary="产业链统计服务">
-      <created>1719130403688</created>
-      <option name="number" value="00007" />
-      <option name="presentableId" value="LOCAL-00007" />
-      <option name="project" value="LOCAL" />
-      <updated>1719130403688</updated>
-    </task>
-    <option name="localTasksCounter" value="8" />
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -244,7 +237,7 @@
                   <entry key="branch">
                     <value>
                       <list>
-                        <option value="login" />
+                        <option value="origin/industryanalysis" />
                       </list>
                     </value>
                   </entry>
@@ -259,14 +252,57 @@
   <component name="VcsManagerConfiguration">
     <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
     <MESSAGE value="微服务结构搭建" />
-    <MESSAGE value="产业链统计服务" />
-    <option name="LAST_COMMIT_MESSAGE" value="产业链统计服务" />
+    <MESSAGE value="依赖修改，确定mave打包方式" />
+    <option name="LAST_COMMIT_MESSAGE" value="依赖修改，确定mave打包方式" />
   </component>
   <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/management-service/src/main/java/com/team/management/controller/UsersController.java</url>
+          <line>31</line>
+          <option name="timeStamp" value="3" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/management-service/src/main/java/com/team/management/filter/JwtAuthenticationTokenFilter.java</url>
+          <line>31</line>
+          <option name="timeStamp" value="5" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/UserLoginServiceImpl.java</url>
+          <line>64</line>
+          <option name="timeStamp" value="7" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/UserLoginServiceImpl.java</url>
+          <line>62</line>
+          <option name="timeStamp" value="8" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/UserDetailServiceImpl.java</url>
+          <line>34</line>
+          <option name="timeStamp" value="9" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/UserDetailServiceImpl.java</url>
+          <line>40</line>
+          <option name="timeStamp" value="10" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/AdminLoginServiceImpl.java</url>
+          <line>47</line>
+          <option name="timeStamp" value="11" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
     <pin-to-top-manager>
       <pinned-members>
         <PinnedItemInfo parentTag="java.lang.String" memberName="value" />
       </pinned-members>
     </pin-to-top-manager>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>
