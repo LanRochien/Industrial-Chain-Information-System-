@@ -57,7 +57,7 @@ public class UserLoginServiceImpl implements User_LoginService {
         //把完整的用户信息存入redis userid作为key
         redisCache.setCacheObject("loginuser:"+userid,loginuser);
         //给注入的redis键值对设置有效时间
-        redisCache.expire("loginadmin:"+userid,3, TimeUnit.MINUTES);
+        redisCache.expire("loginadmin:"+userid,20, TimeUnit.MINUTES);
         return new ResponseResult(userid,username,formattedDate,type,jwt);
 
     }

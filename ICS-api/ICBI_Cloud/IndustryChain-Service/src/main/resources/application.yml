@@ -25,4 +25,3 @@ mybatis-plus: #配置打印Mybatis日志
   configuration:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
     map-underscore-to-camel-case: true #配置驼峰自动转换
-

@@ -1,5 +1,6 @@
 package com.team.domain;
 
+import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
@@ -15,7 +16,7 @@ import java.util.Date;
 public class User implements Serializable {
 
     //标识主键
-    @TableId
+    @TableId(value = "userId",type = IdType.AUTO)
     private Integer userId;
 
     //用户名

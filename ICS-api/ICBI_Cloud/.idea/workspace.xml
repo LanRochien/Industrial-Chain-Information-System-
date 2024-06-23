@@ -5,12 +5,18 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="77e68adb-5d9d-4472-8d26-510e8961c244" name="变更" comment="微服务结构搭建">
-      <change beforePath="$PROJECT_DIR$/../../.idea/shelf/_2024_6_19_11_07____.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../.idea/shelf/_2024_6_19_11_07____.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../.idea/shelf/_2024_6_19_11_13____.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../.idea/shelf/_2024_6_19_11_13____.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/jarRepositories.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/mybatisx/templates.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/controller/ChainController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/domain/Industry.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/domain/IndustryChainResult.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/domain/IndustryChainTotal.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/domain/IndustryResult.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/domain/IndustryTotalResult.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/domain/Industrychain.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/mapper/IndustryMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/service/IndustryService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/service/impl/IndustryServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/IndustryChain-Service/src/main/resources/mapper/IndustryMapper.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/libraries/Maven__ch_qos_logback_logback_classic_1_2_12.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/libraries/Maven__ch_qos_logback_logback_classic_1_2_12.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/libraries/Maven__ch_qos_logback_logback_core_1_2_12.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/libraries/Maven__ch_qos_logback_logback_core_1_2_12.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/libraries/Maven__com_alibaba_fastjson_1_2_33.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/libraries/Maven__com_alibaba_fastjson_1_2_33.xml" afterDir="false" />
@@ -109,34 +115,21 @@
       <change beforePath="$PROJECT_DIR$/.idea/libraries/Maven__org_springframework_spring_webmvc_5_3_28.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_springframework_spring_webmvc_5_3_28.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/libraries/Maven__org_xmlunit_xmlunit_core_2_9_1.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_xmlunit_xmlunit_core_2_9_1.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/libraries/Maven__org_yaml_snakeyaml_1_30.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_yaml_snakeyaml_1_30.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/login-service.iml" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/login-service.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/config/RedisConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/config/RedisConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/controller/Admin_LoginController.java" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/controller/Admin_LoginController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/controller/User_LoginController.java" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/controller/User_LoginController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/filter/JwtAuthenticationTokenFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/filter/JwtAuthenticationTokenFilter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/mapper/AdminMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/mapper/AdminMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/mapper/UserMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/mapper/UserMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/Admin_LoginService.java" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/Admin_LoginService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/User_LoginService.java" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/User_LoginService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICBI-common/src/main/java/com/team/domain/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/ICBI-common/src/main/java/com/team/domain/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICBI-common/target/classes/com/team/domain/User.class" beforeDir="false" afterPath="$PROJECT_DIR$/ICBI-common/target/classes/com/team/domain/User.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/ChainApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/ChainApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/target/classes/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/target/classes/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/target/classes/com/team/chain/ChainApplication.class" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/target/classes/com/team/chain/ChainApplication.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/AdminLoginServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/AdminLoginServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/UserDetailServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/UserDetailServiceImpl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/UserLoginServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/UserLoginServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/config/RedisConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/classes/com/team/user/config/RedisConfig.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/controller/Admin_LoginController.class" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/classes/com/team/user/controller/Admin_LoginController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/controller/User_LoginController.class" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/classes/com/team/user/controller/User_LoginController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/filter/JwtAuthenticationTokenFilter.class" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/classes/com/team/user/filter/JwtAuthenticationTokenFilter.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/mapper/AdminMapper.class" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/classes/com/team/user/mapper/AdminMapper.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/mapper/UserMapper.class" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/classes/com/team/user/mapper/UserMapper.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/service/Admin_LoginService.class" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/classes/com/team/user/service/Admin_LoginService.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/service/User_LoginService.class" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/classes/com/team/user/service/User_LoginService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/src/test/java/com.team.user/MapperTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/src/test/java/com/team/user/MapperTest.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/service/impl/AdminLoginServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/classes/com/team/user/service/impl/AdminLoginServiceImpl.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/service/impl/UserDetailServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/classes/com/team/user/service/impl/UserDetailServiceImpl.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/service/impl/UserLoginServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/classes/com/team/user/service/impl/UserLoginServiceImpl.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/target/test-classes/com/team/user/MapperTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/test-classes/com/team/user/MapperTest.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/target/test-classes/com/team/user/MapperTest.class" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -146,6 +139,7 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="spring-beans.schema" />
         <option value="Class" />
       </list>
     </option>
@@ -179,6 +173,7 @@
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent">
+    <property name="ASKED_ADD_EXTERNAL_FILES" value="true" />
     <property name="DatabaseDriversLRU" value="mysql" />
     <property name="RequestMappingsPanelOrder0" value="0" />
     <property name="RequestMappingsPanelOrder1" value="1" />
@@ -197,7 +192,7 @@
     <property name="project.structure.last.edited" value="模块" />
     <property name="project.structure.proportion" value="0.17338331" />
     <property name="project.structure.side.proportion" value="0.2" />
-    <property name="settings.editor.selected.configurable" value="MavenSettings" />
+    <property name="settings.editor.selected.configurable" value="preferences.pluginManager" />
   </component>
   <component name="ReactorSettings">
     <option name="notificationShown" value="true" />
@@ -287,7 +282,11 @@
       <workItem from="1719044446158" duration="4055000" />
       <workItem from="1719058788171" duration="1659000" />
       <workItem from="1719060480489" duration="6217000" />
-      <workItem from="1719066785526" duration="724000" />
+      <workItem from="1719066785526" duration="2277000" />
+      <workItem from="1719069105269" duration="230000" />
+      <workItem from="1719069363310" duration="816000" />
+      <workItem from="1719070204702" duration="9506000" />
+      <workItem from="1719111924806" duration="8731000" />
     </task>
     <task id="LOCAL-00001" summary="微服务结构搭建">
       <created>1719041335225</created>
@@ -303,7 +302,21 @@
       <option name="project" value="LOCAL" />
       <updated>1719060261436</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="微服务结构搭建">
+      <created>1719067542572</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1719067542572</updated>
+    </task>
+    <task id="LOCAL-00004" summary="微服务结构搭建">
+      <created>1719067594425</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1719067594425</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -320,7 +333,7 @@
                   <entry key="branch">
                     <value>
                       <list>
-                        <option value="login" />
+                        <option value="origin/industryanalysis" />
                       </list>
                     </value>
                   </entry>
@@ -333,6 +346,7 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
+    <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
     <MESSAGE value="微服务结构搭建" />
     <option name="LAST_COMMIT_MESSAGE" value="微服务结构搭建" />
   </component>
