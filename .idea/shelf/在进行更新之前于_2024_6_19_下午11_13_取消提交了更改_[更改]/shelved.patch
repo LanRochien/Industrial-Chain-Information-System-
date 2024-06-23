@@ -1,0 +1,344 @@
+Index: ICS-web/src/main.js
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>import { createApp } from 'vue'\r\nimport './style.css'\r\nimport App from './App.vue'\r\nimport router from './router/index.js';\r\n// 创建应用实例，不立即挂载\r\nconst app = createApp(App);\r\n\r\n// 在app中应用路由\r\napp.use(router);\r\n\r\napp.mount('#app');
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ICS-web/src/main.js b/ICS-web/src/main.js
+--- a/ICS-web/src/main.js	(revision b5e2deeebc5806512e025f3fd0e527a229892779)
++++ b/ICS-web/src/main.js	(date 1718809649252)
+@@ -1,5 +1,5 @@
+ import { createApp } from 'vue'
+-import './style.css'
++// import './style.css'
+ import App from './App.vue'
+ import router from './router/index.js';
+ // 创建应用实例，不立即挂载
+Index: ICS-web/src/components/login/index.vue
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><script setup>\r\n// import {reactive} from 'vue'\r\n\r\nconst form = reactive({\r\n  name: '',\r\n  password: '',\r\n})\r\n\r\nconst onSubmit = () => {\r\n  console.log('submit!')\r\n}\r\n\r\nimport { reactive, ref } from 'vue'\r\n\r\nconst ruleFormRef = ref()\r\n\r\nconst checkAge = (rule, value, callback) => {\r\n  if (!value) {\r\n    return callback(new Error('请输入验证码'))\r\n  }\r\n  setTimeout(() => {\r\n    if (!Number.isInteger(value)) {\r\n      callback(new Error('Please input digits'))\r\n    } else {\r\n      if (value < 18) {\r\n        callback(new Error('Age must be greater than 18'))\r\n      } else {\r\n        callback()\r\n      }\r\n    }\r\n  }, 1000)\r\n}\r\n\r\n// 判断密码输入\r\nconst validatePass = (rule, value, callback) => {\r\n  if (value === '') {\r\n    callback(new Error('请输入密码'))\r\n  }\r\n}\r\n\r\n// 判断验证码输入\r\nconst validateCode = (rule, value, callback) => {\r\n  if (value === '') {\r\n    callback(new Error('Please input the password'))\r\n  } else {\r\n    if (ruleForm.checkPass !== '') {\r\n      if (!ruleFormRef.value) return\r\n      ruleFormRef.value.validateField('checkPass')\r\n    }\r\n    callback()\r\n  }\r\n}\r\n\r\nconst ruleForm = reactive({\r\n  pass: '',\r\n  code:''\r\n})\r\n\r\nconst rules = reactive({\r\n  pass: [{ validator: validatePass, trigger: 'blur' }],\r\n  age: [{ validator: checkAge, trigger: 'blur' }],\r\n})\r\n\r\nconst submitForm = (formEl) => {\r\n  if (!formEl) return\r\n  formEl.validate((valid) => {\r\n    if (valid) {\r\n      console.log('submit!')\r\n    } else {\r\n      console.log('error submit!')\r\n    }\r\n  })\r\n}\r\n</script>\r\n\r\n<template>\r\n  <div class=\"full-screen-background\">\r\n    <div class=\"form-container\">\r\n      <h2>产业链智能推荐系统</h2>\r\n      <el-form\r\n          ref=\"ruleFormRef\"\r\n          style=\"max-width: 600px\"\r\n          :model=\"ruleForm\"\r\n          status-icon\r\n          :rules=\"rules\"\r\n          label-width=\"auto\"\r\n          class=\"login-ruleForm\"\r\n      >\r\n        <el-form-item label=\"用户名\">\r\n          <el-input v-model=\"form.name\"\r\n                    placeholder=\"请输入用户名\"\r\n                    clearable/>\r\n        </el-form-item>\r\n        <el-form-item label=\"密码\" prop=\"pass\">\r\n          <el-input v-model=\"ruleForm.pass\" type=\"password\" autocomplete=\"off\" />\r\n        </el-form-item>\r\n        <el-form-item>\r\n          <el-button type=\"primary\" @click=\"submitForm(ruleFormRef)\">\r\n            Submit\r\n          </el-button>\r\n\r\n        </el-form-item>\r\n      </el-form>\r\n    </div>\r\n  </div>\r\n\r\n</template>\r\n\r\n<style scoped>\r\n\r\n.full-screen-background {\r\n  background-image: url('../../assets/index0.jpg'); /* 替换为你的背景图片路径 */\r\n  background-size: cover;\r\n  background-position: center;\r\n  width: 100vw;\r\n  height: 100vh;\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n}\r\n\r\n/* 设置盒子容器的样式 */\r\n.form-container {\r\n  background-color: rgba(0, 128, 0, 0.3); /* 半透明背景 */\r\n  padding: 20px;\r\n  box-shadow: 0 2px 4px rgba(0,0,0,0.1);\r\n  width: 350px;\r\n  height: 450px;\r\n}\r\n\r\n.el-form-item {\r\n  margin-bottom: 15px;\r\n}\r\n\r\n.el-button--primary {\r\n  width: 100%;\r\n  margin-top: 10px;\r\n}\r\n\r\n.el-input__inner {\r\n  height: 40px;\r\n}\r\n\r\nh2 {\r\n  text-align: center;\r\n  margin-bottom: 20px;\r\n}\r\n\r\n</style>\r\n\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/ICS-web/src/components/login/index.vue b/ICS-web/src/components/login/index.vue
+--- a/ICS-web/src/components/login/index.vue	(revision b5e2deeebc5806512e025f3fd0e527a229892779)
++++ b/ICS-web/src/components/login/index.vue	(date 1718809649257)
+@@ -1,76 +1,57 @@
+ <script setup>
+-// import {reactive} from 'vue'
+-
+-const form = reactive({
+-  name: '',
+-  password: '',
+-})
+-
+-const onSubmit = () => {
+-  console.log('submit!')
+-}
+-
+-import { reactive, ref } from 'vue'
++import {reactive, ref} from 'vue'
+ 
+ const ruleFormRef = ref()
+ 
+-const checkAge = (rule, value, callback) => {
+-  if (!value) {
+-    return callback(new Error('请输入验证码'))
+-  }
+-  setTimeout(() => {
+-    if (!Number.isInteger(value)) {
+-      callback(new Error('Please input digits'))
+-    } else {
+-      if (value < 18) {
+-        callback(new Error('Age must be greater than 18'))
+-      } else {
+-        callback()
+-      }
+-    }
+-  }, 1000)
+-}
++// 验证用户名
++const validateName = (rule, value, callback) => {
++  if (value === '') {
++    callback(new Error('请输入用户名称'));
++  } else if (value.length < 3 || value.length > 20) {
++    callback(new Error('用户名长度应在3到20个字符之间'));
++  } else if (!/^\w+$/.test(value)) {
++    callback(new Error('用户名只能包含字母、数字和下划线'));
++  } else {
++    callback();
++  }
++};
+ 
+-// 判断密码输入
++// 验证密码
+ const validatePass = (rule, value, callback) => {
+   if (value === '') {
+-    callback(new Error('请输入密码'))
+-  }
+-}
+-
+-// 判断验证码输入
+-const validateCode = (rule, value, callback) => {
+-  if (value === '') {
+-    callback(new Error('Please input the password'))
++    callback(new Error('请输入登录密码'));
++  } else if (value.length < 6 || value.length > 20) {
++    callback(new Error('密码长度应在6到20个字符之间'));
++  } else if (!/(?=.*[a-zA-Z])(?=.*\d)/.test(value)) {
++    callback(new Error('密码应包含至少一个字母和一个数字'));
+   } else {
+-    if (ruleForm.checkPass !== '') {
+-      if (!ruleFormRef.value) return
+-      ruleFormRef.value.validateField('checkPass')
+-    }
+-    callback()
++    callback();
+   }
+-}
++};
+ 
+ const ruleForm = reactive({
+-  pass: '',
+-  code:''
++  name: '',
++  pass: ''
+ })
+ 
++// 定义数据的验证规则，响应式
++//trigger: 'blur' -> 验证逻辑的触发方式:字段失去焦点时
+ const rules = reactive({
+-  pass: [{ validator: validatePass, trigger: 'blur' }],
+-  age: [{ validator: checkAge, trigger: 'blur' }],
++  name: [{validator: validateName, trigger: 'blur'}],
++  pass: [{validator: validatePass, trigger: 'blur'}],
+ })
+ 
++//API: validate	任一表单项被校验后触发
+ const submitForm = (formEl) => {
+-  if (!formEl) return
++  if (!formEl) return;
+   formEl.validate((valid) => {
+     if (valid) {
+-      console.log('submit!')
++      console.log('submit!');
+     } else {
+-      console.log('error submit!')
++      console.log('error submit!');
+     }
+-  })
+-}
++  });
++};
+ </script>
+ 
+ <template>
+@@ -86,24 +67,21 @@
+           label-width="auto"
+           class="login-ruleForm"
+       >
+-        <el-form-item label="用户名">
+-          <el-input v-model="form.name"
+-                    placeholder="请输入用户名"
+-                    clearable/>
++        <el-form-item label="用户名" prop="name">
++          <el-input v-model="ruleForm.name" type="text" placeholder="请输入用户名" autocomplete="off"/>
+         </el-form-item>
+         <el-form-item label="密码" prop="pass">
+-          <el-input v-model="ruleForm.pass" type="password" autocomplete="off" />
++          <el-input v-model="ruleForm.pass" type="password" placeholder="请输入密码" autocomplete="off"/>
+         </el-form-item>
++
+         <el-form-item>
+           <el-button type="primary" @click="submitForm(ruleFormRef)">
+-            Submit
++            登录
+           </el-button>
+-
+         </el-form-item>
+       </el-form>
+     </div>
+   </div>
+-
+ </template>
+ 
+ <style scoped>
+@@ -121,25 +99,13 @@
+ 
+ /* 设置盒子容器的样式 */
+ .form-container {
+-  background-color: rgba(0, 128, 0, 0.3); /* 半透明背景 */
++  background-color: white;
+   padding: 20px;
+-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
++  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+   width: 350px;
+   height: 450px;
+ }
+ 
+-.el-form-item {
+-  margin-bottom: 15px;
+-}
+-
+-.el-button--primary {
+-  width: 100%;
+-  margin-top: 10px;
+-}
+-
+-.el-input__inner {
+-  height: 40px;
+-}
+ 
+ h2 {
+   text-align: center;
+Index: node_modules/.vite/deps/_metadata.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>{\r\n  \"hash\": \"a8c58d8d\",\r\n  \"configHash\": \"05e0f1c8\",\r\n  \"lockfileHash\": \"82565dac\",\r\n  \"browserHash\": \"7c1fddc6\",\r\n  \"optimized\": {},\r\n  \"chunks\": {}\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/node_modules/.vite/deps/_metadata.json b/node_modules/.vite/deps/_metadata.json
+--- a/node_modules/.vite/deps/_metadata.json	(revision b5e2deeebc5806512e025f3fd0e527a229892779)
++++ b/node_modules/.vite/deps/_metadata.json	(date 1718809649261)
+@@ -2,7 +2,24 @@
+   "hash": "a8c58d8d",
+   "configHash": "05e0f1c8",
+   "lockfileHash": "82565dac",
+-  "browserHash": "7c1fddc6",
+-  "optimized": {},
+-  "chunks": {}
++  "browserHash": "9dc4e4ab",
++  "optimized": {
++    "vue": {
++      "src": "../../../ICS-web/node_modules/vue/dist/vue.runtime.esm-bundler.js",
++      "file": "vue.js",
++      "fileHash": "5b92884d",
++      "needsInterop": false
++    },
++    "vue-router": {
++      "src": "../../../ICS-web/node_modules/vue-router/dist/vue-router.mjs",
++      "file": "vue-router.js",
++      "fileHash": "43a808ee",
++      "needsInterop": false
++    }
++  },
++  "chunks": {
++    "chunk-YVG6ZOVX": {
++      "file": "chunk-YVG6ZOVX.js"
++    }
++  }
+ }
+\ No newline at end of file
+Index: .idea/workspace.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"AutoImportSettings\">\r\n    <option name=\"autoReloadType\" value=\"SELECTIVE\" />\r\n  </component>\r\n  <component name=\"ChangeListManager\">\r\n    <list default=\"true\" id=\"eba4a4db-639a-4d33-a7a2-5a0d17ee81b4\" name=\"更改\" comment=\"第一次提交\">\r\n      <change beforePath=\"$PROJECT_DIR$/ICS-web/src/components/login/index.vue\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/ICS-web/src/components/login/index.vue\" afterDir=\"false\" />\r\n    </list>\r\n    <option name=\"SHOW_DIALOG\" value=\"false\" />\r\n    <option name=\"HIGHLIGHT_CONFLICTS\" value=\"true\" />\r\n    <option name=\"HIGHLIGHT_NON_ACTIVE_CHANGELIST\" value=\"false\" />\r\n    <option name=\"LAST_RESOLUTION\" value=\"IGNORE\" />\r\n  </component>\r\n  <component name=\"FileTemplateManagerImpl\">\r\n    <option name=\"RECENT_TEMPLATES\">\r\n      <list>\r\n        <option value=\"Vue Composition API Component\" />\r\n        <option value=\"JavaScript File\" />\r\n      </list>\r\n    </option>\r\n  </component>\r\n  <component name=\"Git.Settings\">\r\n    <option name=\"RECENT_BRANCH_BY_REPOSITORY\">\r\n      <map>\r\n        <entry key=\"$PROJECT_DIR$\" value=\"master\" />\r\n      </map>\r\n    </option>\r\n    <option name=\"RECENT_GIT_ROOT_PATH\" value=\"$PROJECT_DIR$\" />\r\n    <option name=\"UPDATE_TYPE\" value=\"REBASE\" />\r\n  </component>\r\n  <component name=\"ProblemsViewState\">\r\n    <option name=\"selectedTabId\" value=\"CurrentFile\" />\r\n  </component>\r\n  <component name=\"ProjectColorInfo\">{\r\n  &quot;associatedIndex&quot;: 8\r\n}</component>\r\n  <component name=\"ProjectId\" id=\"2i55QRvJvKgYeeAyrzMpddDFtmS\" />\r\n  <component name=\"ProjectLevelVcsManager\" settingsEditedManually=\"true\" />\r\n  <component name=\"ProjectViewState\">\r\n    <option name=\"hideEmptyMiddlePackages\" value=\"true\" />\r\n    <option name=\"showLibraryContents\" value=\"true\" />\r\n  </component>\r\n  <component name=\"PropertiesComponent\">{\r\n  &quot;keyToString&quot;: {\r\n    &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,\r\n    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,\r\n    &quot;git-widget-placeholder&quot;: &quot;login&quot;,\r\n    &quot;last_opened_file_path&quot;: &quot;D:/Code/WSWorkSpace/industrychain&quot;,\r\n    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,\r\n    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,\r\n    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,\r\n    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,\r\n    &quot;nodejs_interpreter_path&quot;: &quot;node&quot;,\r\n    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,\r\n    &quot;npm.npm dev.executor&quot;: &quot;Run&quot;,\r\n    &quot;settings.editor.selected.configurable&quot;: &quot;vcs.Git&quot;,\r\n    &quot;ts.external.directory.path&quot;: &quot;D:\\\\Program Files\\\\JetBrains\\\\WebStorm 2024.1.4\\\\plugins\\\\javascript-plugin\\\\jsLanguageServicesImpl\\\\external&quot;,\r\n    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;\r\n  },\r\n  &quot;keyToStringList&quot;: {\r\n    &quot;vue.recent.templates&quot;: [\r\n      &quot;Vue Composition API Component&quot;\r\n    ]\r\n  }\r\n}</component>\r\n  <component name=\"RecentsManager\">\r\n    <key name=\"MoveFile.RECENT_KEYS\">\r\n      <recent name=\"D:\\Code\\WSWorkSpace\\industrychain\\ICS-web\\src\\assets\" />\r\n      <recent name=\"D:\\Code\\WSWorkSpace\\industrychain\\src\\components\\login\" />\r\n    </key>\r\n  </component>\r\n  <component name=\"RunAnythingCache\">\r\n    <myKeys>\r\n      <visibility group=\"Grunt\" flag=\"true\" />\r\n      <visibility group=\"Gulp\" flag=\"true\" />\r\n      <visibility group=\"HTTP 请求\" flag=\"true\" />\r\n      <visibility group=\"Node.js\" flag=\"true\" />\r\n      <visibility group=\"npm\" flag=\"true\" />\r\n      <visibility group=\"yarn\" flag=\"true\" />\r\n      <visibility group=\"最近的项目\" flag=\"true\" />\r\n      <visibility group=\"运行配置\" flag=\"true\" />\r\n    </myKeys>\r\n  </component>\r\n  <component name=\"RunManager\">\r\n    <configuration name=\"npm dev\" type=\"js.build_tools.npm\">\r\n      <package-json value=\"$PROJECT_DIR$/package.json\" />\r\n      <command value=\"run\" />\r\n      <scripts>\r\n        <script value=\"dev\" />\r\n      </scripts>\r\n      <node-interpreter value=\"project\" />\r\n      <envs />\r\n      <method v=\"2\" />\r\n    </configuration>\r\n  </component>\r\n  <component name=\"SharedIndexes\">\r\n    <attachedChunks>\r\n      <set>\r\n        <option value=\"bundled-js-predefined-1d06a55b98c1-0b3e54e931b4-JavaScript-WS-241.17890.13\" />\r\n      </set>\r\n    </attachedChunks>\r\n  </component>\r\n  <component name=\"SpellCheckerSettings\" RuntimeDictionaries=\"0\" Folders=\"0\" CustomDictionaries=\"0\" DefaultDictionary=\"应用程序级\" UseSingleDictionary=\"true\" transferred=\"true\" />\r\n  <component name=\"TaskManager\">\r\n    <task active=\"true\" id=\"Default\" summary=\"默认任务\">\r\n      <changelist id=\"eba4a4db-639a-4d33-a7a2-5a0d17ee81b4\" name=\"更改\" comment=\"\" />\r\n      <created>1718767580534</created>\r\n      <option name=\"number\" value=\"Default\" />\r\n      <option name=\"presentableId\" value=\"Default\" />\r\n      <updated>1718767580534</updated>\r\n      <workItem from=\"1718767581582\" duration=\"20236000\" />\r\n    </task>\r\n    <task id=\"LOCAL-00001\" summary=\"第一次提交\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1718791554343</created>\r\n      <option name=\"number\" value=\"00001\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00001\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1718791554343</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00002\" summary=\"第一次提交\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1718793016274</created>\r\n      <option name=\"number\" value=\"00002\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00002\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1718793016274</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00003\" summary=\"第一次提交\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1718793030480</created>\r\n      <option name=\"number\" value=\"00003\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00003\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1718793030480</updated>\r\n    </task>\r\n    <option name=\"localTasksCounter\" value=\"4\" />\r\n    <servers />\r\n  </component>\r\n  <component name=\"TypeScriptGeneratedFilesManager\">\r\n    <option name=\"version\" value=\"3\" />\r\n  </component>\r\n  <component name=\"Vcs.Log.Tabs.Properties\">\r\n    <option name=\"TAB_STATES\">\r\n      <map>\r\n        <entry key=\"MAIN\">\r\n          <value>\r\n            <State>\r\n              <option name=\"FILTERS\">\r\n                <map>\r\n                  <entry key=\"branch\">\r\n                    <value>\r\n                      <list>\r\n                        <option value=\"login\" />\r\n                      </list>\r\n                    </value>\r\n                  </entry>\r\n                </map>\r\n              </option>\r\n            </State>\r\n          </value>\r\n        </entry>\r\n      </map>\r\n    </option>\r\n  </component>\r\n  <component name=\"VcsManagerConfiguration\">\r\n    <MESSAGE value=\"第一次提交\" />\r\n    <option name=\"LAST_COMMIT_MESSAGE\" value=\"第一次提交\" />\r\n  </component>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+--- a/.idea/workspace.xml	(revision b5e2deeebc5806512e025f3fd0e527a229892779)
++++ b/.idea/workspace.xml	(date 1718809792096)
+@@ -4,8 +4,11 @@
+     <option name="autoReloadType" value="SELECTIVE" />
+   </component>
+   <component name="ChangeListManager">
+-    <list default="true" id="eba4a4db-639a-4d33-a7a2-5a0d17ee81b4" name="更改" comment="第一次提交">
++    <list default="true" id="eba4a4db-639a-4d33-a7a2-5a0d17ee81b4" name="更改" comment="第2次提交">
++      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+       <change beforePath="$PROJECT_DIR$/ICS-web/src/components/login/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/components/login/index.vue" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/ICS-web/src/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/main.js" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/node_modules/.vite/deps/_metadata.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.vite/deps/_metadata.json" afterDir="false" />
+     </list>
+     <option name="SHOW_DIALOG" value="false" />
+     <option name="HIGHLIGHT_CONFLICTS" value="true" />
+@@ -27,7 +30,6 @@
+       </map>
+     </option>
+     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+-    <option name="UPDATE_TYPE" value="REBASE" />
+   </component>
+   <component name="ProblemsViewState">
+     <option name="selectedTabId" value="CurrentFile" />
+@@ -46,7 +48,7 @@
+     &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
+     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+     &quot;git-widget-placeholder&quot;: &quot;login&quot;,
+-    &quot;last_opened_file_path&quot;: &quot;D:/Code/WSWorkSpace/industrychain&quot;,
++    &quot;last_opened_file_path&quot;: &quot;D:/Code/WSWorkSpace/industrychain/ICS-web/package.json&quot;,
+     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+@@ -84,7 +86,7 @@
+   </component>
+   <component name="RunManager">
+     <configuration name="npm dev" type="js.build_tools.npm">
+-      <package-json value="$PROJECT_DIR$/package.json" />
++      <package-json value="$PROJECT_DIR$/ICS-web/package.json" />
+       <command value="run" />
+       <scripts>
+         <script value="dev" />
+@@ -109,7 +111,8 @@
+       <option name="number" value="Default" />
+       <option name="presentableId" value="Default" />
+       <updated>1718767580534</updated>
+-      <workItem from="1718767581582" duration="20236000" />
++      <workItem from="1718767581582" duration="20750000" />
++      <workItem from="1718802077179" duration="7632000" />
+     </task>
+     <task id="LOCAL-00001" summary="第一次提交">
+       <option name="closed" value="true" />
+@@ -135,7 +138,39 @@
+       <option name="project" value="LOCAL" />
+       <updated>1718793030480</updated>
+     </task>
+-    <option name="localTasksCounter" value="4" />
++    <task id="LOCAL-00004" summary="第2次提交">
++      <option name="closed" value="true" />
++      <created>1718801510886</created>
++      <option name="number" value="00004" />
++      <option name="presentableId" value="LOCAL-00004" />
++      <option name="project" value="LOCAL" />
++      <updated>1718801510886</updated>
++    </task>
++    <task id="LOCAL-00005" summary="第2次提交">
++      <option name="closed" value="true" />
++      <created>1718801514342</created>
++      <option name="number" value="00005" />
++      <option name="presentableId" value="LOCAL-00005" />
++      <option name="project" value="LOCAL" />
++      <updated>1718801514342</updated>
++    </task>
++    <task id="LOCAL-00006" summary="第2次提交">
++      <option name="closed" value="true" />
++      <created>1718801727372</created>
++      <option name="number" value="00006" />
++      <option name="presentableId" value="LOCAL-00006" />
++      <option name="project" value="LOCAL" />
++      <updated>1718801727372</updated>
++    </task>
++    <task id="LOCAL-00007" summary="第2次提交">
++      <option name="closed" value="true" />
++      <created>1718801732598</created>
++      <option name="number" value="00007" />
++      <option name="presentableId" value="LOCAL-00007" />
++      <option name="project" value="LOCAL" />
++      <updated>1718801732598</updated>
++    </task>
++    <option name="localTasksCounter" value="8" />
+     <servers />
+   </component>
+   <component name="TypeScriptGeneratedFilesManager">
+@@ -166,6 +201,7 @@
+   </component>
+   <component name="VcsManagerConfiguration">
+     <MESSAGE value="第一次提交" />
+-    <option name="LAST_COMMIT_MESSAGE" value="第一次提交" />
++    <MESSAGE value="第2次提交" />
++    <option name="LAST_COMMIT_MESSAGE" value="第2次提交" />
+   </component>
+ </project>
+\ No newline at end of file

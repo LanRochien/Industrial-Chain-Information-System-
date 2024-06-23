@@ -1,0 +1,14 @@
+*{
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    box-sizing: border-box;
+    list-style-type: none;
+    text-decoration: none;
+    font-family: FZFENGYS;
+}
+
+@font-face {
+    font-family: NUMBER;
+    src: url(../assets/font/Number.ttf);
+}

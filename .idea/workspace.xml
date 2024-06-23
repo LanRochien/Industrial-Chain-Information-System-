@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="eba4a4db-639a-4d33-a7a2-5a0d17ee81b4" name="更改" comment="系统管理界面demo1">
+      <change afterPath="$PROJECT_DIR$/ICS-web/src/components/management/test.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICS-web/src/components/management/management.vue" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/components/management/management.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICS-web/src/router/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/router/index.js" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="JavaScript File" />
+        <option value="Vue Composition API Component" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="master" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 2
+}]]></component>
+  <component name="ProjectId" id="2i55QRvJvKgYeeAyrzMpddDFtmS" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "git-widget-placeholder": "login",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "npm.npm dev.executor": "Run",
+    "ts.external.directory.path": "D:\\Program Files\\JetBrains\\WebStorm 2024.1.4\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external",
+    "vue.rearranger.settings.migration": "true"
+  },
+  "keyToStringList": {
+    "vue.recent.templates": [
+      "Vue Composition API Component"
+    ]
+  }
+}]]></component>
+  <component name="Push.Settings">
+    <option name="SHOW_DETAILS_PANEL" value="false" />
+  </component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\Code\WSWorkSpace\industrychain\ICS-web\src\components\management" />
+      <recent name="D:\Code\WSWorkSpace\industrychain\ICS-web\src\assets\font" />
+      <recent name="D:\Code\WSWorkSpace\industrychain\ICS-web\src\assets\industrymap" />
+      <recent name="D:\Code\WSWorkSpace\industrychain\ICS-web\src\components\industrymap" />
+      <recent name="D:\Code\WSWorkSpace\industrychain\ICS-web\src\assets" />
+    </key>
+  </component>
+  <component name="RunAnythingCache">
+    <myKeys>
+      <visibility group="Grunt" flag="true" />
+      <visibility group="Gulp" flag="true" />
+      <visibility group="HTTP 请求" flag="true" />
+      <visibility group="Node.js" flag="true" />
+      <visibility group="npm" flag="true" />
+      <visibility group="yarn" flag="true" />
+      <visibility group="最近的项目" flag="true" />
+      <visibility group="运行配置" flag="true" />
+    </myKeys>
+  </component>
+  <component name="RunManager">
+    <configuration name="npm dev" type="js.build_tools.npm">
+      <package-json value="$PROJECT_DIR$/ICS-web/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="dev" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-1d06a55b98c1-0b3e54e931b4-JavaScript-WS-241.17890.13" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="应用程序级" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="默认任务">
+      <changelist id="eba4a4db-639a-4d33-a7a2-5a0d17ee81b4" name="更改" comment="" />
+      <created>1718767580534</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1718767580534</updated>
+      <workItem from="1718767581582" duration="20750000" />
+      <workItem from="1718802077179" duration="7971000" />
+      <workItem from="1718852303186" duration="13837000" />
+      <workItem from="1719025990088" duration="24742000" />
+      <workItem from="1719067471527" duration="15000" />
+      <workItem from="1719111759006" duration="4980000" />
+    </task>
+    <task id="LOCAL-00001" summary="第一次提交">
+      <option name="closed" value="true" />
+      <created>1718791554343</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1718791554343</updated>
+    </task>
+    <task id="LOCAL-00002" summary="第一次提交">
+      <option name="closed" value="true" />
+      <created>1718793016274</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1718793016274</updated>
+    </task>
+    <task id="LOCAL-00003" summary="第一次提交">
+      <option name="closed" value="true" />
+      <created>1718793030480</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1718793030480</updated>
+    </task>
+    <task id="LOCAL-00004" summary="第2次提交">
+      <option name="closed" value="true" />
+      <created>1718801510886</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1718801510886</updated>
+    </task>
+    <task id="LOCAL-00005" summary="第2次提交">
+      <option name="closed" value="true" />
+      <created>1718801514342</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1718801514342</updated>
+    </task>
+    <task id="LOCAL-00006" summary="第2次提交">
+      <option name="closed" value="true" />
+      <created>1718801727372</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1718801727372</updated>
+    </task>
+    <task id="LOCAL-00007" summary="第2次提交">
+      <option name="closed" value="true" />
+      <created>1718801732598</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1718801732598</updated>
+    </task>
+    <task id="LOCAL-00008" summary="第x次提交">
+      <option name="closed" value="true" />
+      <created>1718810130672</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1718810130672</updated>
+    </task>
+    <task id="LOCAL-00009" summary="axios配置">
+      <created>1718853512200</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1718853512200</updated>
+    </task>
+    <task id="LOCAL-00010" summary="首页样式">
+      <created>1718879153383</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1718879153383</updated>
+    </task>
+    <task id="LOCAL-00011" summary="登录修改">
+      <created>1718880938663</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1718880938663</updated>
+    </task>
+    <task id="LOCAL-00012" summary="产业链图谱1">
+      <option name="closed" value="true" />
+      <created>1718941864781</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1718941864781</updated>
+    </task>
+    <task id="LOCAL-00013" summary="产业链图谱重改框架">
+      <option name="closed" value="true" />
+      <created>1719040468725</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1719040468725</updated>
+    </task>
+    <task id="LOCAL-00014" summary="产业链图谱:数字统计样式修改">
+      <option name="closed" value="true" />
+      <created>1719049338428</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1719049338428</updated>
+    </task>
+    <task id="LOCAL-00015" summary="系统管理界面demo1">
+      <option name="closed" value="true" />
+      <created>1719083724144</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1719083724144</updated>
+    </task>
+    <option name="localTasksCounter" value="16" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="login" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="第一次提交" />
+    <MESSAGE value="第2次提交" />
+    <MESSAGE value="第x次提交" />
+    <MESSAGE value="axios配置" />
+    <MESSAGE value="首页样式" />
+    <MESSAGE value="登录修改" />
+    <MESSAGE value="产业链图谱1" />
+    <MESSAGE value="产业链图谱重改框架" />
+    <MESSAGE value="产业链图谱:数字统计样式修改" />
+    <MESSAGE value="系统管理界面demo1" />
+    <option name="LAST_COMMIT_MESSAGE" value="系统管理界面demo1" />
+  </component>
+</project>
