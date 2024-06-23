@@ -4,27 +4,20 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="77e68adb-5d9d-4472-8d26-510e8961c244" name="变更" comment="微服务结构搭建">
-      <change afterPath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/domain/result/IndustryESResult.java" afterDir="false" />
+    <list default="true" id="77e68adb-5d9d-4472-8d26-510e8961c244" name="变更" comment="产业链统计服务">
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ICBI-common/src/main/java/com/team/domain/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/ICBI-common/src/main/java/com/team/domain/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ICBI-common/target/classes/com/team/domain/User.class" beforeDir="false" afterPath="$PROJECT_DIR$/ICBI-common/target/classes/com/team/domain/User.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/controller/ChainController.java" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/controller/ChainController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/domain/IndustryChainResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/domain/result/IndustryChainResult.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/domain/IndustryChainTotal.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/domain/IndustryResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/domain/result/IndustryResult.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/domain/IndustryTotalResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/domain/result/IndustryTotalResult.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/mapper/IndustryMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/mapper/IndustryMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/service/IndustryService.java" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/service/IndustryService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/service/impl/IndustryServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/src/main/java/com/team/chain/service/impl/IndustryServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/src/main/resources/mapper/IndustryMapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/src/main/resources/mapper/IndustryMapper.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/domain/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/domain/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/AdminLoginServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/AdminLoginServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/UserDetailServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/UserDetailServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/UserLoginServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/service/impl/UserLoginServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/service/impl/AdminLoginServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/classes/com/team/user/service/impl/AdminLoginServiceImpl.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/service/impl/UserDetailServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/classes/com/team/user/service/impl/UserDetailServiceImpl.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/service/impl/UserLoginServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/classes/com/team/user/service/impl/UserLoginServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICBI-common/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/ICBI-common/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/login-service.iml" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/login-service.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/domain/Admin.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/domain/Loginer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/src/main/java/com/team/user/domain/User.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/domain/Admin.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/domain/Loginer.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/domain/User.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -115,7 +108,7 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.ChainApplication">
+  <component name="RunManager" selected="Spring Boot.TokenApplication">
     <configuration default="true" type="JetRunConfigurationType">
       <module name="Industry-spring-cloud-test" />
       <method v="2">
@@ -157,8 +150,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Spring Boot.ChainApplication" />
         <item itemvalue="Spring Boot.TokenApplication" />
+        <item itemvalue="Spring Boot.ChainApplication" />
       </list>
     </recent_temporary>
   </component>
@@ -182,7 +175,8 @@
       <workItem from="1719069363310" duration="816000" />
       <workItem from="1719070204702" duration="9506000" />
       <workItem from="1719111924806" duration="14541000" />
-      <workItem from="1719128829266" duration="1371000" />
+      <workItem from="1719128829266" duration="5139000" />
+      <workItem from="1719134885239" duration="1017000" />
     </task>
     <task id="LOCAL-00001" summary="微服务结构搭建">
       <created>1719041335225</created>
@@ -219,7 +213,21 @@
       <option name="project" value="LOCAL" />
       <updated>1719120748727</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="微服务结构搭建">
+      <created>1719130335597</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1719130335597</updated>
+    </task>
+    <task id="LOCAL-00007" summary="产业链统计服务">
+      <created>1719130403688</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1719130403688</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -236,7 +244,7 @@
                   <entry key="branch">
                     <value>
                       <list>
-                        <option value="origin/industryanalysis" />
+                        <option value="login" />
                       </list>
                     </value>
                   </entry>
@@ -251,7 +259,8 @@
   <component name="VcsManagerConfiguration">
     <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
     <MESSAGE value="微服务结构搭建" />
-    <option name="LAST_COMMIT_MESSAGE" value="微服务结构搭建" />
+    <MESSAGE value="产业链统计服务" />
+    <option name="LAST_COMMIT_MESSAGE" value="产业链统计服务" />
   </component>
   <component name="XDebuggerManager">
     <pin-to-top-manager>
