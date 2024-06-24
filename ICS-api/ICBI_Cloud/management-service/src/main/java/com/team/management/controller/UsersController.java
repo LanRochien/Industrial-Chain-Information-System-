@@ -20,7 +20,7 @@ import java.util.List;
  */
 
 @RestController
-@RequestMapping("api/admin/manage")
+@RequestMapping("api/manage")
 public class UsersController {
 
     @Autowired

@@ -2,6 +2,7 @@ package com.team.recommend.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.team.domain.EnterpriseBasic;
+import com.team.recommend.domain.EnterpriseResult;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;
@@ -21,9 +22,9 @@ public interface EnterpriseBasicMapper extends BaseMapper<EnterpriseBasic> {
 
     List<EnterpriseBasic> GetEnterpriseKey(String industrychainName, String industryName);
 
-    List<EnterpriseBasic> GetEnterpriseMarkValue(String industrychainName);
+    List<EnterpriseResult> GetEnterpriseMarkValue(String industrychainName);
 
-    List<EnterpriseBasic> GetEnterpriseLeader(String industrychainName);
+    List<EnterpriseResult> GetEnterpriseLeader(String industrychainName);
 }
 
 

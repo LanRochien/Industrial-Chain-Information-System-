@@ -2,6 +2,7 @@ package com.team.recommend.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.team.domain.EnterpriseBasic;
+import com.team.recommend.domain.EnterpriseResult;
 
 import java.util.List;
 
@@ -22,8 +23,8 @@ public interface EnterpriseBasicService extends IService<EnterpriseBasic> {
     List<EnterpriseBasic> GetEnterpriseKey(String industrychainName, String industryName);
 
     //获取企业市值排名
-    List<EnterpriseBasic> GetEnterpriseMarkValue(String industrychainName);
+    List<EnterpriseResult> GetEnterpriseMarkValue(String industrychainName);
 
     //获取龙头企业推荐
-    List<EnterpriseBasic> GetEnterpriseLeader(String industrychainName);
+    List<EnterpriseResult> GetEnterpriseLeader(String industrychainName);
 }

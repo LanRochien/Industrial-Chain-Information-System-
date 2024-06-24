@@ -4,20 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="77e68adb-5d9d-4472-8d26-510e8961c244" name="变更" comment="推荐系统接口完结">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ICBI-common/src/main/java/com/team/domain/EnterpriseBasic.java" beforeDir="false" afterPath="$PROJECT_DIR$/ICBI-common/src/main/java/com/team/domain/EnterpriseBasic.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ICBI-common/target/classes/com/team/domain/EnterpriseBasic.class" beforeDir="false" afterPath="$PROJECT_DIR$/ICBI-common/target/classes/com/team/domain/EnterpriseBasic.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/target/IndustryChain-Service.jar" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/target/IndustryChain-Service.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/target/IndustryChain-Service.jar.original" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/target/IndustryChain-Service.jar.original" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/icbi-getway/target/icbi-getway.jar" beforeDir="false" afterPath="$PROJECT_DIR$/icbi-getway/target/icbi-getway.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/icbi-getway/target/icbi-getway.jar.original" beforeDir="false" afterPath="$PROJECT_DIR$/icbi-getway/target/icbi-getway.jar.original" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/target/login-service.jar" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/login-service.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/target/login-service.jar.original" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/login-service.jar.original" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/recommend-service/src/main/resources/mapper/EnterpriseBasicMapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/src/main/resources/mapper/EnterpriseBasicMapper.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/recommend-service/target/classes/mapper/EnterpriseBasicMapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/target/classes/mapper/EnterpriseBasicMapper.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/recommend-service/target/recommend-service.jar" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/target/recommend-service.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/recommend-service/target/recommend-service.jar.original" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/target/recommend-service.jar.original" afterDir="false" />
+    <list default="true" id="77e68adb-5d9d-4472-8d26-510e8961c244" name="变更" comment="企业详情微服务框架搭建">
+      <change beforePath="$PROJECT_DIR$/icbi-getway/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/icbi-getway/src/main/resources/application.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -29,6 +17,7 @@
       <list>
         <option value="spring-beans.schema" />
         <option value="Class" />
+        <option value="Interface" />
       </list>
     </option>
   </component>
@@ -83,7 +72,7 @@
     <property name="SHARE_PROJECT_CONFIGURATION_FILES" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
     <property name="jdk.selected.JAVA_MODULE" value="17" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise" />
     <property name="node.js.detected.package.eslint" value="true" />
     <property name="node.js.detected.package.tslint" value="true" />
     <property name="node.js.selected.package.eslint" value="(autodetect)" />
@@ -91,28 +80,28 @@
     <property name="project.structure.last.edited" value="模块" />
     <property name="project.structure.proportion" value="0.17338331" />
     <property name="project.structure.side.proportion" value="0.2" />
-    <property name="settings.editor.selected.configurable" value="project.propVCSSupport.DirectoryMappings" />
+    <property name="settings.editor.selected.configurable" value="MavenSettings" />
   </component>
   <component name="ReactorSettings">
     <option name="notificationShown" value="true" />
   </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="K:\项目\三短-产业链招商\项目文件\industrial-chain-based-intelligent-accurate-attract-investment-system\ICS-api\ICBI_Cloud\enterpriseDetails-service\src\main\java\com\team\enterprise" />
+      <recent name="K:\项目\三短-产业链招商\项目文件\industrial-chain-based-intelligent-accurate-attract-investment-system\ICS-api\ICBI_Cloud\enterpriseDetails-service\src\main\resources" />
       <recent name="D:\download\industrial-chain-based-intelligent-accurate-attract-investment-system-industryanalysis\industrial-chain-based-intelligent-accurate-attract-investment-system-industryanalysis\ICS-api\ICBI_Cloud\recommend-service\src\main\resources" />
       <recent name="D:\download\industrial-chain-based-intelligent-accurate-attract-investment-system-industryanalysis\industrial-chain-based-intelligent-accurate-attract-investment-system-industryanalysis\ICS-api\ICBI_Cloud\recommend-service\src\main\java\com\team\recommend" />
       <recent name="D:\A-大学\大三\小学期\Code\industrial-chain-based-intelligent-accurate-attract-investment-system\ICS-api\ICBI_Cloud\login-service\src\main\java" />
-      <recent name="D:\A-大学\大三\小学期\Code\industrial-chain-based-intelligent-accurate-attract-investment-system\ICS-api\ICBI_Cloud\ICBI-common\src\main\java\com\team" />
-      <recent name="D:\A-大学\大三\小学期\Code\industrial-chain-based-intelligent-accurate-attract-investment-system\ICS-api\ICBI_Cloud\IndustryChain-Service\src\main\resources" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="K:\项目\三短-产业链招商\项目文件\industrial-chain-based-intelligent-accurate-attract-investment-system\ICS-api\ICBI_Cloud" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="com.team.enterprise.filter" />
       <recent name="com.team.domain" />
       <recent name="com.team.recommend.utils" />
       <recent name="com.team.recommend.filter" />
       <recent name="com.team.chain" />
-      <recent name="com.team.chain.config" />
     </key>
   </component>
   <component name="RunDashboard">
@@ -145,6 +134,13 @@
         </pattern>
       </extension>
       <option name="SPRING_BOOT_MAIN_CLASS" value="com.team.chain.ChainApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="EnterpriseApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+      <module name="enterpriseDetails-service" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.team.enterprise.EnterpriseApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -197,8 +193,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Spring Boot.GatewayApplication" />
+        <item itemvalue="Spring Boot.TokenApplication" />
         <item itemvalue="Spring Boot.RecommendApplication" />
         <item itemvalue="Spring Boot.TokenApplication" />
+        <item itemvalue="Spring Boot.RecommendApplication" />
         <item itemvalue="Spring Boot.GatewayApplication" />
         <item itemvalue="Spring Boot.ChainApplication" />
       </list>
@@ -233,7 +232,9 @@
       <workItem from="1719218774267" duration="98000" />
       <workItem from="1719218893219" duration="1971000" />
       <workItem from="1719220910878" duration="1182000" />
-      <workItem from="1719223885638" duration="7947000" />
+      <workItem from="1719223885638" duration="8322000" />
+      <workItem from="1719235059934" duration="4330000" />
+      <workItem from="1719241886942" duration="3255000" />
     </task>
     <task id="LOCAL-00001" summary="微服务结构搭建">
       <created>1719041335225</created>
@@ -347,7 +348,35 @@
       <option name="project" value="LOCAL" />
       <updated>1719232964053</updated>
     </task>
-    <option name="localTasksCounter" value="17" />
+    <task id="LOCAL-00017" summary="推荐系统接口完结">
+      <created>1719234587250</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1719234587250</updated>
+    </task>
+    <task id="LOCAL-00018" summary="推荐系统接口完结">
+      <created>1719240493185</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1719240493185</updated>
+    </task>
+    <task id="LOCAL-00019" summary="推荐系统接口完结">
+      <created>1719240766107</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1719240766107</updated>
+    </task>
+    <task id="LOCAL-00020" summary="企业详情微服务框架搭建">
+      <created>1719250021246</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1719250021246</updated>
+    </task>
+    <option name="localTasksCounter" value="21" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -388,7 +417,8 @@
     <MESSAGE value="推荐系统" />
     <MESSAGE value="一次更改" />
     <MESSAGE value="推荐系统接口完结" />
-    <option name="LAST_COMMIT_MESSAGE" value="推荐系统接口完结" />
+    <MESSAGE value="企业详情微服务框架搭建" />
+    <option name="LAST_COMMIT_MESSAGE" value="企业详情微服务框架搭建" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
