@@ -8,6 +8,7 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="login-service" />
+        <module name="enterpriseDetails-service" />
         <module name="IndustryChain-Service" />
         <module name="recommend-service" />
         <module name="Industry-spring-cloud-test" />
@@ -17,6 +18,7 @@
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
+      <module name="enterpriseDetails-service" target="17" />
       <module name="ICBC_Cloud" target="17" />
       <module name="ICBI-common" target="17" />
       <module name="icbi-getway" target="17" />
@@ -31,6 +33,7 @@
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="ICBI-common" options="-parameters" />
       <module name="IndustryChain-Service" options="-parameters" />
+      <module name="enterpriseDetails-service" options="-parameters" />
       <module name="icbi-getway" options="-parameters" />
       <module name="login-service" options="-parameters" />
       <module name="management-service" options="-parameters" />

@@ -25,3 +25,7 @@ spring:
         uri: lb://management-service
         predicates:
           - Path=/api/manage/**
+      - id: management-service
+        uri: lb://management-service
+        predicates:
+          - Path=/api/manage/**
