@@ -20,17 +20,15 @@ public class EnterpriseBasic implements Serializable {
 
     private String enterpriseName;
 
-    private String industryName;
-
     private Integer enterpriseRating;
 
-    private Integer enterprisePatent;
+    private String enterprisePatent;
 
-    private Integer enterpriseOutput;
+    private String enterpriseOutput;
 
     private Integer enterprisePerformance;
 
-    private Integer enterpriseMarketvalue;
+    private String enterpriseMarketvalue;
 
     private String enterprisePhone;
 

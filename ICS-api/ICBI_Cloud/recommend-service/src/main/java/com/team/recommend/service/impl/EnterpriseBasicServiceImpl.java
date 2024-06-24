@@ -2,6 +2,7 @@ package com.team.recommend.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.team.domain.EnterpriseBasic;
+import com.team.recommend.domain.EnterpriseResult;
 import com.team.recommend.service.EnterpriseBasicService;
 import com.team.recommend.mapper.EnterpriseBasicMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,16 +50,16 @@ public class EnterpriseBasicServiceImpl extends ServiceImpl<EnterpriseBasicMappe
 
     //获取企业市值排名
     @Override
-    public List<EnterpriseBasic> GetEnterpriseMarkValue(String industrychainName) {
-        List<EnterpriseBasic> enterpriseBasicList = enterpriseBasicMapper.GetEnterpriseMarkValue(industrychainName);
+    public List<EnterpriseResult> GetEnterpriseMarkValue(String industrychainName) {
+        List<EnterpriseResult> enterpriseBasicList = enterpriseBasicMapper.GetEnterpriseMarkValue(industrychainName);
         return enterpriseBasicList;
 
     }
 
     //获取龙头企业推荐
     @Override
-    public List<EnterpriseBasic> GetEnterpriseLeader(String industrychainName) {
-        List<EnterpriseBasic> enterpriseBasicList = enterpriseBasicMapper.GetEnterpriseLeader(industrychainName);
+    public List<EnterpriseResult> GetEnterpriseLeader(String industrychainName) {
+        List<EnterpriseResult> enterpriseBasicList = enterpriseBasicMapper.GetEnterpriseLeader(industrychainName);
         return enterpriseBasicList;
     }
 }

@@ -2,6 +2,7 @@ package com.team.recommend.controller;
 
 
 import com.team.domain.EnterpriseBasic;
+import com.team.recommend.domain.EnterpriseResult;
 import com.team.recommend.service.EnterpriseBasicService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -43,14 +44,14 @@ public class RecommendController {
 
     //获取企业市值排名
     @GetMapping("enterprise/marketvalue")
-    public List<EnterpriseBasic> GetEnterpriseMarkValue(@RequestParam(name = "industrychainName") String industrychainName){
+    public List<EnterpriseResult> GetEnterpriseMarkValue(@RequestParam(name = "industrychainName") String industrychainName){
         return enterpriseBasicService.GetEnterpriseMarkValue(industrychainName);
     }
 
 
     //获取龙头企业推荐
     @GetMapping("enterprise/leader")
-    public List<EnterpriseBasic> GetEnterpriseLeader(@RequestParam(name = "industrychainName") String industrychainName){
+    public List<EnterpriseResult> GetEnterpriseLeader(@RequestParam(name = "industrychainName") String industrychainName){
          return enterpriseBasicService.GetEnterpriseLeader(industrychainName);
     }
 
