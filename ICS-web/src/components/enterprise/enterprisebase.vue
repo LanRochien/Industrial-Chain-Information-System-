@@ -1,11 +1,212 @@
 <script setup>
+import Header from '../header/header.vue'
+import IndustrySelector from "../industryanalysis/industryselector/industryselector.vue";
+import {ref ,watch} from 'vue'
+import {chainName,part} from "../selector/index.js";
 
+const searchKey=ref()
+const enterpriseNum=ref('123')
+const enterpriseValue=ref('123')
+
+const enterpriseList=ref([
+  { name: '13',
+    industry: '2',
+    person: '33',
+    phone: '33',
+    rate:'dfd'
+  },
+  { name: '9',
+    industry: '2',
+    person: '33',
+    phone: '33',
+    rate:'dfd'
+  },
+])
+const enterpriseTable=ref()
+enterpriseTable.value=enterpriseList.value
+
+watch(searchKey,()=>{
+
+  if (searchKey.value==''){
+  enterpriseTable.value=enterpriseList.value
+  }
+})
+function doSearch(key){
+  let data=enterpriseList.value
+// fliter和正则表达式实现模糊搜索
+  let reg=new RegExp(key)
+  enterpriseTable.value=data.filter(item => reg.test(item.name))
+}
+const getRow=(row)=>{
+  console.log(row.name)
+  return row
+}
+const tableRowClassName = ({row, rowIndex}) => {
+  if (rowIndex % 2 == 0) {
+    return "";
+  } else {
+    return "warning-row";
+  }
+};
+function getIndex(index){
+  return index+1
+}
 </script>
 
 <template>
+  <div class="container">
+    <Header :visible="true">
+        企业数据库
+    </Header>
+    <div class="docker">
+      <div class="industry-selector">
+          <IndustrySelector>
+
+          </IndustrySelector>
+      </div>
+      <div class="base-container">
+        <div class="base-header">
+          <div class="base-searcher">
+            <el-input
+                v-model="searchKey"
+                style="width: 75%;flex-grow: 1;height: 50px"
+                size="large"
+                placeholder="搜索企业"
+            />
+            <el-button color="#2358b4" size="large" style="width: 160px;margin-left: 30px;" v-model="searchKey" @click="doSearch(searchKey)" >
+              搜索
+            </el-button>
+          </div>
+          <div class="base-info">
+           <div class="info-block" >
+              <div class="info-number">
+                {{enterpriseNum}}<span>家</span>
+              </div>
+             <div class="info-label">
+               共有企业
+             </div>
+           </div>
+           <div class="info-block" >
+             <div class="info-number">
+               {{enterpriseValue}}<span>千万</span>
+             </div>
+             <div class="info-label">
+               共有产值
+             </div>
+           </div>
+         </div>
+
+        </div>
+        <div class="base-content">
+          <div class="table-container">
+            <el-table size="small"  height="100%" :data="enterpriseTable"
+                      :row-class-name="tableRowClassName" @row-click="getRow">
+              <el-table-column type="index" label="序号" :index=getIndex />
+              <el-table-column  prop="name" label="企业名"/>
+              <el-table-column  prop="industry" label="相关产业"/>
+              <el-table-column  prop="person" label="联系人"/>
+              <el-table-column  prop="phone" label="联系电话"/>
+              <el-table-column  prop="rate" label="评分"/>
+
+            </el-table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
 </template>
 
 <style scoped>
+.container{
+  background-image: url("../../assets/enterprisebase/bg.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  width: 100%;
+  height: 100vh;
+}
+.docker{
+  height: 88vh;
+  display: flex;
 
+}
+.industry-selector{
+  width: 22%;
+  min-width: 22%;
+  height: inherit;
+  display: grid;
+  grid-template-rows: 33.33% 33.33% 33.33%;
+}
+.base-container{
+  flex-grow: 1;
+  padding: 10px;
+}
+.base-header{
+  height: 15vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+.base-searcher{
+  width: 60%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-left: 10px;
+  margin-right: 20px;
+}
+
+.base-info{
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+.info-block{
+  width: fit-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.info-block span{
+  font-size: 12px;
+}
+.info-number{
+  width: fit-content;
+  font-family: NUMBER ;
+  font-size: 4vh;
+  color: #d30c25;
+  margin-bottom: 5px;
+}
+.info-label{
+  width: fit-content;
+  color: white;
+  font-size: 12px ;
+}
+.base-content{
+
+  width: 100%;
+
+}
+.table-container{
+  margin-left: 10px;
+  margin-right: 10px;
+}
+.el-table {
+  --el-table-border-color: transparent;
+  --el-table-border: none;
+  --el-table-text-color: rgba(255, 255, 255, 0.7);
+  --el-table-header-text-color: rgba(255, 255, 255, 0.8);
+  --el-table-row-hover-bg-color: transparent;
+  --el-table-current-row-bg-color: transparent;
+  --el-table-header-bg-color: transparent;
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: rgba(0, 0, 0, 0);
+  --el-table-expanded-cell-bg-color: transparent;
+}
+/* // 表格斑马自定义颜色 */
+:deep(.el-table__row.warning-row) {
+  background: rgba(19, 56, 100, 0.8);
+}
 </style>
