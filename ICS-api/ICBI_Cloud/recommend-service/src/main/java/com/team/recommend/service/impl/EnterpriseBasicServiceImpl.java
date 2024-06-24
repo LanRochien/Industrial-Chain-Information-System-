@@ -54,6 +54,13 @@ public class EnterpriseBasicServiceImpl extends ServiceImpl<EnterpriseBasicMappe
         return enterpriseBasicList;
 
     }
+
+    //获取龙头企业推荐
+    @Override
+    public List<EnterpriseBasic> GetEnterpriseLeader(String industrychainName) {
+        List<EnterpriseBasic> enterpriseBasicList = enterpriseBasicMapper.GetEnterpriseLeader(industrychainName);
+        return enterpriseBasicList;
+    }
 }
 
 

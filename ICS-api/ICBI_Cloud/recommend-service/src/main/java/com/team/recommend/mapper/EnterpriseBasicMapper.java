@@ -22,6 +22,8 @@ public interface EnterpriseBasicMapper extends BaseMapper<EnterpriseBasic> {
     List<EnterpriseBasic> GetEnterpriseKey(String industrychainName, String industryName);
 
     List<EnterpriseBasic> GetEnterpriseMarkValue(String industrychainName);
+
+    List<EnterpriseBasic> GetEnterpriseLeader(String industrychainName);
 }
 
 

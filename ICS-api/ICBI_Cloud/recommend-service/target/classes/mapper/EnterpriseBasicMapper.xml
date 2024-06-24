@@ -60,4 +60,11 @@
          JOIN enterprise_basic T4 ON T3.enterprise_id = T4.enterprise_id
         WHERE T2.industrychain_name = #{industrychainName} ORDER BY T4.enterprise_marketvalue DESC
     </select>
+    <select id="GetEnterpriseLeader" resultType="com.team.recommend.domain.EnterpriseBasic" parameterType="java.lang.String">
+        SELECT T4.enterprise_name,T1.industry_name,T4.enterprise_performance FROM industry T1
+          JOIN industrychain T2 ON T1.industrychain_id = T2.industrychain_id
+          JOIN industry_enterprise T3 ON T1.industry_id = T3.industry_id
+          JOIN enterprise_basic T4 ON T3.enterprise_id = T4.enterprise_id
+        WHERE T2.industrychain_name = #{industrychainName} ORDER BY T4.enterprise_performance DESC
+    </select>
 </mapper>

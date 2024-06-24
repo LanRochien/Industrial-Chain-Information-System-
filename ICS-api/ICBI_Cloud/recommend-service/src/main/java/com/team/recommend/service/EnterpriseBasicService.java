@@ -23,4 +23,7 @@ public interface EnterpriseBasicService extends IService<EnterpriseBasic> {
 
     //获取企业市值排名
     List<EnterpriseBasic> GetEnterpriseMarkValue(String industrychainName);
+
+    //获取龙头企业推荐
+    List<EnterpriseBasic> GetEnterpriseLeader(String industrychainName);
 }
