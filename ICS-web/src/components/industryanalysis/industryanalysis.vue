@@ -1,8 +1,18 @@
 <script setup>
   import Header from '../header/header.vue'
-  import {ref} from 'vue'
-  import Doughnutcharts from "../../echarts/doughnutcharts.vue";
+  import {ref ,watch} from 'vue'
+  import doughnut from '../../echarts/doughnutcharts.vue'
+  import {chainName,part} from "../selector/index.js";
+  import PartSelector from "../selector/partselector.vue";
+  import regpolar from '../../echarts/regenterprisepolar.vue'
+  import performancebar from '../../echarts/performancebar.vue'
+  import patentbar from '../../echarts/patentbar.vue'
 
+
+
+  const highIndustries=ref(['abc','123','阿里巴巴','abc','123','阿里巴巴','abc','123','阿里巴巴','abc','123','阿里巴巴','abc','123','阿里巴巴','abc','123','阿里巴巴','abc','123','阿里巴巴','abc','123','阿里巴巴','abc','123','阿里巴巴',])
+  const middleIndustries=ref(['abc','123','阿里巴巴',])
+  const lowIndustries=ref()
   // 设置斑马线
   const tableRowClassName = ({row, rowIndex}) => {
     if (rowIndex % 2 == 0) {
@@ -122,9 +132,15 @@
     {id: 6, name: '体外诊断'},
     {id: 7, name: '医疗耗材'},
   ]);
+  watch(chainName,getIndustry)
+  watch(part,getEnterprise)
   function getIndustry(chain){
-    console.log(chain)
+    chainName.value=chain
+    console.log(chainName)
 
+  }
+  function getEnterprise(part){
+    console.log(part)
   }
 </script>
 
@@ -133,7 +149,7 @@
   <div class="analysis-container">
 
     <Header :visible="true" >
-      <ChainSelector @chain-change="getIndustry">
+      <ChainSelector >
       </ChainSelector>
       产业链智能分析
     </Header>
@@ -177,16 +193,41 @@
         </div>
       </div>
       <div class="analysis-mid">
-        <div class="mid-container"></div>
+        <div class="mid-container">
+          <div class="mid-top">
+            <div class="side">
+              <div class="evaluate">强</div>
+              <div class="evaluate">中</div>
+              <div class="evaluate">弱</div>
+            </div>
+            <div class="industry-set">
+              <div class="evaindustry-docker">
+                <div class="industry-list" v-for="name in highIndustries">
+                      {{name}}
+                </div>
+              </div>
+              <div class="evaindustry-docker">
+                <div class="industry-list" v-for="name in middleIndustries">
+                  {{name}}
+                </div>
+              </div>
+              <div class="evaindustry-docker">
+                <div class="industry-list" v-for="name in lowIndustries">
+                  {{name}}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="mid-container bi-area">
           <div class="mid-mid">
-              <doughnutcharts>
+              <doughnut>
 
-              </doughnutcharts>
+              </doughnut>
           </div>
           <div class="recommend-grid">
             <div class="recommend-header">
-              <div class="recommend-title">重点招商企业推荐</div>
+              <div class="recommend-title">本地{{chainName}}企业名单</div>
             </div>
             <div class="table-container">
               <el-table size="small"  height="100%" :data="leadingEnterprisesTableData"
@@ -202,7 +243,7 @@
         <div class="mid-container bi-area" >
           <div class="recommend-grid">
             <div class="recommend-header">
-              <div class="recommend-title">重点招商企业推荐</div>
+              <div class="recommend-title">重点招商推荐企业</div>
             </div>
             <div class="table-container">
               <el-table size="small"  height="100%" :data="leadingEnterprisesTableData"
@@ -216,8 +257,9 @@
         </div>
         <div class="recommend-grid">
           <div class="recommend-header">
-            <div class="recommend-title">重点招商企业推荐</div>
+            <div class="recommend-title">产业链划分推荐企业</div>
           </div>
+
           <div class="table-container">
             <el-table size="small"  height="100%" :data="leadingEnterprisesTableData"
                       :row-class-name="tableRowClassName">
@@ -229,9 +271,30 @@
           </div>
         </div>
       </div>
-      <div class="analysis-right"></div>
+
     </div>
-  </div>
+      <div class="analysis-right">
+        <div class="right-container">
+
+          <PartSelector>
+
+          </PartSelector>
+            <regpolar>
+
+            </regpolar>
+        </div>
+        <div class="right-container">
+            <performancebar>
+
+            </performancebar>
+        </div>
+        <div class="right-container">
+          <patentbar>
+
+          </patentbar>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -248,19 +311,14 @@
 .analysis-docker{
   width: 100%;
   height: 88vh;
-  //overflow: hidden;
   display: grid;
   grid-template-columns: 25% 50% 25%;
+  padding: 0 10px;
 }
-.analysis-left{
-  display: grid;
-  height: inherit;
-  grid-template-rows:  33.33% 33.33% 33.33%;
-}
+
 .chain-docker{
   display: flex;
   flex-direction: column;
-  margin-left: 20px;
   margin-top: 8px;
 }
 .chain-part{
@@ -274,7 +332,7 @@
   margin-bottom: 20px;
   background-color: rgba(2, 101, 203, 0.8);
 }
-.analysis-mid{
+.analysis-left,.analysis-mid,.analysis-right{
   height: inherit;
   display: grid;
   grid-template-rows: 33.33% 33.33% 33.33%;
@@ -284,16 +342,16 @@
   overflow: auto;
 }
 /* 自定义滚动条的样式 */
-.industry-container::-webkit-scrollbar {
+.industry-container::-webkit-scrollbar ,.evaindustry-docker::-webkit-scrollbar{
   width: 0.8vh;
 }
 
-.industry-container::-webkit-scrollbar-thumb{
+.industry-container::-webkit-scrollbar-thumb,.evaindustry-docker::-webkit-scrollbar-thumb{
   background: #888;
   border-radius: 5px;
 }
 
-.industry-container::-webkit-scrollbar-thumb:hover {
+.industry-container::-webkit-scrollbar-thumb:hover,.evaindustry-docker::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.6);
 }
 .industry-docker{
@@ -306,23 +364,90 @@
   margin-bottom: 10px ;
   margin-right: 10px;
 }
-.mid-container{
-  border:1px solid white;
+.mid-container ,.right-container{
+  width: 100%;
   height: 100%;
 }
+.mid-top{
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+.side{
+  margin-left: 20px;
+  color: white;
+  font-size: 4vh;
+  width: fit-content;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 33.33% 33.33% 33.33%;
+}
+
+.evaluate{
+  margin-top: 5px;
+  margin-bottom: 5px;
+  aspect-ratio:1/1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.evaluate:nth-child(1){
+  background-image: url("../../assets/industryanalysis/high.svg");
+}
+.evaluate:nth-child(2){
+  background-image: url("../../assets/industryanalysis/mid.svg");
+}
+.evaluate:nth-child(3){
+  background-image: url("../../assets/industryanalysis/low.svg");
+}
+.industry-set{
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+
+}
+.evaindustry-docker{
+  background: rgba(12, 35, 70, 0.4);
+  margin-left: 3vh;
+  margin-top: 0.5vh;
+  margin-bottom: 0.5vh;
+  width: 90%;
+  height: 100%;
+  display: flex;
+  flex-flow: wrap;
+  overflow: auto;
+
+}
+.industry-list{
+  height: fit-content;
+  color: white;
+  font-size: 2vh;
+  font-weight: normal;
+  margin: 5px 5px;
+}
+.right-container{
+  position: relative;
+}
+
 .bi-area{
   display: grid;
   grid-template-columns: 50% 50%;
 }
 .recommend-grid{
-  background-color: black;
+  position: relative;
   width: 100%;
   height: 100%;
-  border: 1px solid white;
+
   display: flex;
   flex-direction: column;
 }
 .recommend-title{
+  margin: 5px 5px;
   font-size: 1.8vh;
   color: rgba(255, 255, 255, 0.8);
   font-weight: bold;

@@ -1,10 +1,11 @@
 <script setup>
-  import {ref} from 'vue'
   import {onMounted} from "vue";
+  import  {chainName} from "./index.js";
 
-  const res_chain=ref()
-  res_chain.value="医疗产业"
-  const chain =[
+
+
+
+  const chains =[
     {
       value:'大数据产业',
       label:'大数据产业'
@@ -14,24 +15,22 @@
       label:'电子信息产业'
     }
   ]
-  function resChange(){
-    console.log(res_chain)
-  }
-  onMounted(()=>{
-    console.log(res_chain)
-  })
 
+
+  onMounted(()=>{
+    console.log(chainName)
+  })
 </script>
 
 <template>
   <div class="chain-selector">
     <el-select class="selector"
-              v-model="res_chain"
+              v-model="chainName"
               placehoder="Default"
               size="large"
               style="width:200px"
-              @change="$emit('chain-change',res_chain)">
-      <el-option v-for="data in chain"
+              >
+      <el-option v-for="data in chains"
                   :key="data.value"
                   :label="data.label"
                   :value="data.value">
@@ -47,5 +46,7 @@
   bottom: 0;
   left: 20%;
   height: fit-content;
+  --el-fill-color-blank: rgba(57, 124, 196,0.8);
+  --el-text-color-regular:#fff
 }
 </style>

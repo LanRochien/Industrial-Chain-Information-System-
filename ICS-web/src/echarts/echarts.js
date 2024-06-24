@@ -2,13 +2,16 @@
 import * as echarts from 'echarts/core';
 // 引入柱状图图表，图表后缀都为 Chart
 import { BarChart } from 'echarts/charts';
+import { PieChart } from 'echarts/charts';
 // 引入标题，提示框，直角坐标系，数据集，内置数据转换器组件，组件后缀都为 Component
 import {
     TitleComponent,
     TooltipComponent,
     GridComponent,
     DatasetComponent,
-    TransformComponent
+    TransformComponent,
+    LegendComponent,
+    PolarComponent,
 } from 'echarts/components';
 // 标签自动布局、全局过渡动画等特性
 import { LabelLayout, UniversalTransition } from 'echarts/features';
@@ -22,7 +25,10 @@ echarts.use([
     GridComponent,
     DatasetComponent,
     TransformComponent,
+    LegendComponent,
+    PolarComponent,
     BarChart,
+    PieChart,
     LabelLayout,
     UniversalTransition,
     CanvasRenderer
