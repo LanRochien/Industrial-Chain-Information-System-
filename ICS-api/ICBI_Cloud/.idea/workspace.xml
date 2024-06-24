@@ -6,15 +6,20 @@
   <component name="ChangeListManager">
     <list default="true" id="77e68adb-5d9d-4472-8d26-510e8961c244" name="变更" comment="推荐系统接口完结">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/recommend-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/recommend-service/recommend-service.iml" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/recommend-service.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICBI-common/target/ICBI-common-1.0-SNAPSHOT.jar" beforeDir="false" afterPath="$PROJECT_DIR$/ICBI-common/target/ICBI-common-1.0-SNAPSHOT.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICBI-common/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/ICBI-common/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/target/IndustryChain-Service.jar" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/target/IndustryChain-Service.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/target/IndustryChain-Service.jar.original" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/target/IndustryChain-Service.jar.original" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/icbi-getway/target/icbi-getway.jar" beforeDir="false" afterPath="$PROJECT_DIR$/icbi-getway/target/icbi-getway.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/icbi-getway/target/icbi-getway.jar.original" beforeDir="false" afterPath="$PROJECT_DIR$/icbi-getway/target/icbi-getway.jar.original" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/target/login-service.jar" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/login-service.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/target/login-service.jar.original" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/login-service.jar.original" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/recommend-service/src/main/resources/mapper/EnterpriseBasicMapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/src/main/resources/mapper/EnterpriseBasicMapper.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/recommend-service/target/classes/com/team/recommend/controller/RecommendController.class" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/target/classes/com/team/recommend/controller/RecommendController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/recommend-service/target/classes/com/team/recommend/domain/EnterpriseBasic.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/recommend-service/target/classes/com/team/recommend/mapper/EnterpriseBasicMapper.class" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/target/classes/com/team/recommend/mapper/EnterpriseBasicMapper.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/recommend-service/target/classes/com/team/recommend/service/EnterpriseBasicService.class" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/target/classes/com/team/recommend/service/EnterpriseBasicService.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/recommend-service/target/classes/com/team/recommend/service/impl/EnterpriseBasicServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/target/classes/com/team/recommend/service/impl/EnterpriseBasicServiceImpl.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/recommend-service/target/classes/mapper/EnterpriseBasicMapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/target/classes/mapper/EnterpriseBasicMapper.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/target/recommend-service.jar" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/target/recommend-service.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/target/recommend-service.jar.original" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/target/recommend-service.jar.original" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -119,7 +124,7 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.RecommendApplication">
+  <component name="RunManager" selected="Spring Boot.TokenApplication">
     <configuration default="true" type="JetRunConfigurationType">
       <module name="Industry-spring-cloud-test" />
       <method v="2">
@@ -194,9 +199,9 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Spring Boot.RecommendApplication" />
-        <item itemvalue="Spring Boot.GatewayApplication" />
         <item itemvalue="Spring Boot.TokenApplication" />
+        <item itemvalue="Spring Boot.GatewayApplication" />
+        <item itemvalue="Spring Boot.RecommendApplication" />
         <item itemvalue="Spring Boot.ChainApplication" />
       </list>
     </recent_temporary>
@@ -230,7 +235,7 @@
       <workItem from="1719218774267" duration="98000" />
       <workItem from="1719218893219" duration="1971000" />
       <workItem from="1719220910878" duration="1182000" />
-      <workItem from="1719223885638" duration="1002000" />
+      <workItem from="1719223885638" duration="6375000" />
     </task>
     <task id="LOCAL-00001" summary="微服务结构搭建">
       <created>1719041335225</created>
@@ -330,7 +335,14 @@
       <option name="project" value="LOCAL" />
       <updated>1719224206497</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="推荐系统接口完结">
+      <created>1719224965575</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1719224965575</updated>
+    </task>
+    <option name="localTasksCounter" value="16" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
