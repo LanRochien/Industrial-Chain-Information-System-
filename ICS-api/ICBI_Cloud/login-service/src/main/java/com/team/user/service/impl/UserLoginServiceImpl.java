@@ -50,12 +50,12 @@ public class UserLoginServiceImpl implements User_LoginService {
         String userid = loginuser.getUser().getUserId().toString(); //获取用户id
         String username = loginuser.getUser().getUserName(); //获取用户名
         String type = loginuser.getUser().getType(); //获取用户类型
-        String formattedDate = loginuser.getUser().getExpiration();
-//        // 创建一个 SimpleDateFormat 对象来定义日期格式
-//        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-//        Date expiration = loginuser.getUser().getExpiration(); //获取时间
-//        // 使用 SimpleDateFormat 对象格式化日期
-//        String formattedDate = sdf.format(expiration);
+
+        // 创建一个 SimpleDateFormat 对象来定义日期格式
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        Date expiration = loginuser.getUser().getExpiration(); //获取时间
+        // 使用 SimpleDateFormat 对象格式化日期
+        String formattedDate = sdf.format(expiration);
         String jwt = JwtUtil.createJWT(userid);//根据用户id生产jwt
         //把完整的用户信息存入redis userid作为key
         redisCache.setCacheObject("loginuser:"+userid,loginuser);
