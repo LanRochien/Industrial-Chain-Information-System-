@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.team.recommend.mapper.EnterpriseBasicMapper">
+
+    <resultMap id="BaseResultMap" type="com.team.recommend.domain.EnterpriseBasic">
+            <id property="enterpriseId" column="enterprise_id" jdbcType="INTEGER"/>
+            <result property="enterpriseName" column="enterprise_name" jdbcType="VARCHAR"/>
+            <result property="enterpriseRating" column="enterprise_rating" jdbcType="INTEGER"/>
+            <result property="enterprisePatent" column="enterprise_patent" jdbcType="VARCHAR"/>
+            <result property="enterpriseOutput" column="enterprise_output" jdbcType="VARCHAR"/>
+            <result property="enterprisePerformance" column="enterprise_performance" jdbcType="INTEGER"/>
+            <result property="enterpriseMarketvalue" column="enterprise_marketvalue" jdbcType="VARCHAR"/>
+            <result property="enterprisePhone" column="enterprise_phone" jdbcType="VARCHAR"/>
+            <result property="enterpriseEmail" column="enterprise_email" jdbcType="VARCHAR"/>
+            <result property="enterpriseWebsite" column="enterprise_website" jdbcType="VARCHAR"/>
+            <result property="enterpriseAddress" column="enterprise_address" jdbcType="VARCHAR"/>
+            <result property="enterprisePerson" column="enterprise_person" jdbcType="VARCHAR"/>
+            <result property="enterpriseAppear" column="enterprise_appear" jdbcType="VARCHAR"/>
+            <result property="tag" column="tag" jdbcType="VARCHAR"/>
+            <result property="packagingProject" column="packaging_project" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        enterprise_id,enterprise_name,enterprise_rating,
+        enterprise_patent,enterprise_output,enterprise_performance,
+        enterprise_marketvalue,enterprise_phone,enterprise_email,
+        enterprise_website,enterprise_address,enterprise_person,
+        enterprise_appear,tag,packaging_project
+    </sql>
+    <select id="GetIndustryChainPart" resultType="com.team.recommend.domain.EnterpriseBasic">
+        SELECT T4.enterprise_name,T4.enterprise_rating FROM industry T1
+         JOIN industrychain T2 ON T1.industrychain_id = T2.industrychain_id
+         JOIN industry_enterprise T3 ON T1.industry_id = T3.industry_id
+         JOIN enterprise_basic T4 ON T3.enterprise_id = T4.enterprise_id
+        WHERE T2.industrychain_name = #{industrychainName}
+          AND T1.industrychain_division = #{industrychainDivision} ORDER BY T4.enterprise_rating DESC LIMIT 5
+    </select>
+    <select id="GetEnterpriseLocal" resultType="com.team.recommend.domain.EnterpriseBasic">
+        SELECT T4.enterprise_name,T4.enterprise_rating FROM industry T1
+         JOIN industrychain T2 ON T1.industrychain_id = T2.industrychain_id
+         JOIN industry_enterprise T3 ON T1.industry_id = T3.industry_id
+         JOIN enterprise_basic T4 ON T3.enterprise_id = T4.enterprise_id
+        WHERE T2.industrychain_name = #{industrychainName}
+          AND T1.industry_name = #{industryName} ORDER BY T4.enterprise_rating
+    </select>
+    <select id="GetEnterpriseKey" resultType="com.team.recommend.domain.EnterpriseBasic">
+        SELECT T4.enterprise_name,T4.enterprise_rating FROM industry T1
+         JOIN industrychain T2 ON T1.industrychain_id = T2.industrychain_id
+         JOIN industry_enterprise T3 ON T1.industry_id = T3.industry_id
+         JOIN enterprise_basic T4 ON T3.enterprise_id = T4.enterprise_id
+        WHERE T2.industrychain_name = #{industrychainName}
+          AND T1.industry_name = #{industryName} ORDER BY T4.enterprise_rating DESC
+    </select>
+    <select id="GetEnterpriseMarkValue" resultType="com.team.recommend.domain.EnterpriseBasic">
+        SELECT T4.enterprise_name,T1.industry_name,T4.enterprise_marketvalue FROM industry T1
+         JOIN industrychain T2 ON T1.industrychain_id = T2.industrychain_id
+         JOIN industry_enterprise T3 ON T1.industry_id = T3.industry_id
+         JOIN enterprise_basic T4 ON T3.enterprise_id = T4.enterprise_id
+        WHERE T2.industrychain_name = #{industrychainName} ORDER BY T4.enterprise_marketvalue DESC
+    </select>
+</mapper>
