@@ -13,14 +13,11 @@ spring:
         uri: lb://login-service #⽬标服务地址
         predicates: #路由条件
           - Path=/api/user/**,/api/admin/**
-
       - id: IndustryChain-service #路由ID, ⾃定义, 唯⼀即可
         uri: lb://IndustryChain-service #⽬标服务地址
         predicates: #路由条件
           - Path=/api/industry/**,/api/industrychain/**
-
-     - id: management-service #后台管理服务
-       uri: lb://management-service #后台管理服务地址
-       predicates: #路由条件
-         - Path=/api/admin/manage/**
-
+      - id: recommend-service #路由ID, ⾃定义, 唯⼀即可
+        uri: lb://recommend-service #⽬标服务地址
+        predicates: #路由条件
+          - Path=/api/recommend/**

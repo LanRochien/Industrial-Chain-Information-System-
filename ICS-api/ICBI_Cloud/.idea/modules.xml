@@ -9,6 +9,7 @@
       <module fileurl="file://$PROJECT_DIR$/icbi-getway/icbi-getway.iml" filepath="$PROJECT_DIR$/icbi-getway/icbi-getway.iml" />
       <module fileurl="file://$PROJECT_DIR$/login-service/login-service.iml" filepath="$PROJECT_DIR$/login-service/login-service.iml" />
       <module fileurl="file://$PROJECT_DIR$/management-service/management-service.iml" filepath="$PROJECT_DIR$/management-service/management-service.iml" />
+      <module fileurl="file://$PROJECT_DIR$/recommend-service/recommend-service.iml" filepath="$PROJECT_DIR$/recommend-service/recommend-service.iml" />
     </modules>
   </component>
 </project>

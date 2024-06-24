@@ -2,7 +2,6 @@ com\team\user\filter\JwtAuthenticationTokenFilter.class
 com\team\user\config\RedisConfig.class
 com\team\user\controller\HelloController.class
 com\team\user\mapper\UserMapper.class
-com\team\user\domain\ResponseResult.class
 com\team\user\service\Admin_LoginService.class
 com\team\user\config\SecurityConfig.class
 com\team\user\TokenApplication.class
