@@ -6,6 +6,8 @@ import Index from '../components/index/index.vue'
 import Management from '../components/management/management.vue'
 import IndustryMap from '../components/industrymap/industrymap.vue'
 import Industryanalysis from "../components/industryanalysis/industryanalysis.vue";
+import EnterpriseBase from "../components/enterprise/enterprisebase.vue";
+import EnterpriseInfo from "../components/enterprise/interpriseinfo.vue"
 
 const constantRoutes = [
     {
@@ -31,6 +33,14 @@ const constantRoutes = [
     {
         path:'/management',
         component: Management
+    },
+    {
+        path:'/enterprise_base',
+        component: EnterpriseBase
+    },
+    {
+        path:'/enterprise_detail',
+        component: EnterpriseInfo
     },
 ];
 
