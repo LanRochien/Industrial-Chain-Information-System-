@@ -26,7 +26,7 @@ public class ResponseResult<T> {
     private String expiration;
 
     //用户限制
-    private String limit;
+    private String type;
 
     private T token;
 
@@ -42,11 +42,11 @@ public class ResponseResult<T> {
     }
 
     //返回用户信息
-    public ResponseResult(String userid, String username, String expiration, String limit, T token) {
+    public ResponseResult(String userid, String username, String expiration, String type, T token) {
         this.userid = userid;
         this.username = username;
         this.expiration = expiration;
-        this.limit = limit;
+        this.type = type;
         this.token = token;
     }
 

@@ -17,6 +17,12 @@ spring:
         max-idle: 8 # 可选，连接池最大空闲连接数
         min-idle: 0 # 可选，连接池最小空闲连接数
         max-wait: -1 # 可选，连接池最大等待时间，单位毫秒，-1表示无限等待
+  application:
+    name: IndustryChain-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 47.121.123.45:8848
 
 server:
   port: 80
@@ -25,4 +31,3 @@ mybatis-plus: #配置打印Mybatis日志
   configuration:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
     map-underscore-to-camel-case: true #配置驼峰自动转换
-

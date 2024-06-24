@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.team.chain.mapper.IndustryMapper">
+
+    <resultMap id="BaseResultMap" type="com.team.chain.domain.Industry">
+            <id property="industryId" column="industry_id" jdbcType="INTEGER"/>
+            <result property="industryName" column="industry_name" jdbcType="VARCHAR"/>
+            <result property="industrychainName" column="industrychain_name" jdbcType="VARCHAR"/>
+            <result property="industrychainDivision" column="industrychain_division" jdbcType="VARCHAR"/>
+            <result property="industrychainId" column="industrychain_id" jdbcType="INTEGER"/>
+            <result property="industryPatenttotal" column="industry_patenttotal" jdbcType="INTEGER"/>
+            <result property="industryOutputtotal" column="industry_outputtotal" jdbcType="INTEGER"/>
+            <result property="industryPerformance" column="industry_performance" jdbcType="INTEGER"/>
+            <result property="industryMarketvalue" column="industry__marketvalue" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        industry_id,industry_name,industrychain_name,
+        industrychain_division,industrychain_id,industry_patenttotal,
+        industry_outputtotal,industry_performance,industry__marketvalue
+    </sql>
+   <select id="getInformation" resultType="com.team.chain.domain.Industry">
+        SELECT * FROM industrychain RIGHT JOIN industry
+            ON industrychain.industrychain_id = industry.industrychain_id
+            WHERE industrychain.industrychain_name = #{industrychainName}
+   </select>
+    <select id="GetIndustryStatistic" resultType="com.team.chain.domain.Industry">
+        SELECT * FROM industrychain RIGHT JOIN industry
+             ON industrychain.industrychain_id = industry.industrychain_id
+        WHERE industry.industrychain_name = #{industrychainName} AND industry.industrychain_division = #{industrychainDivision}
+    </select>
+    <select id="GetIndustryChainStatistic" parameterType="java.lang.String" resultType="com.team.chain.domain.result.IndustryChainResult">
+        SELECT SUM(industry_enterprisecount),SUM(industry_outputtotal),SUM(industry_patenttotal)
+        FROM industrychain RIGHT JOIN industry
+            ON industrychain.industrychain_id = industry.industrychain_id
+        WHERE industrychain.industrychain_name = #{industrychainName}
+    </select>
+    <select id="GetEnterpriseStatistics" parameterType="java.lang.String"  resultType="com.team.chain.domain.result.IndustryESResult">
+        SELECT industry.industry_name,industry.industry_enterprisecount,industry.industry_marketvalue FROM industrychain RIGHT JOIN industry
+            ON industrychain.industrychain_id = industry.industrychain_id
+        WHERE industrychain.industrychain_name = #{industrychainName}
+    </select>
+</mapper>

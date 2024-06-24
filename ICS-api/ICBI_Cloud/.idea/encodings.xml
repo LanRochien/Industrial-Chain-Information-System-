@@ -3,9 +3,13 @@
   <component name="Encoding">
     <file url="file://$PROJECT_DIR$/ICBI-common/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/IndustryChain-Service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/icbi-getway/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/login-service/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/login-service/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/management-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/management-service/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/../../../../../../../maven-repository/org/springframework/boot/spring-boot-starter-parent/2.7.13/src/main/resources" charset="UTF-8" />
   </component>
 </project>
