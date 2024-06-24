@@ -1,7 +1,7 @@
 package com.team.recommend.controller;
 
 
-import com.team.recommend.domain.EnterpriseBasic;
+import com.team.domain.EnterpriseBasic;
 import com.team.recommend.service.EnterpriseBasicService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;

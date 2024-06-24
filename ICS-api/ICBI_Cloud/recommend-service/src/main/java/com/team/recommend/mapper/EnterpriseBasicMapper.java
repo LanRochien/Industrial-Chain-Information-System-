@@ -1,7 +1,7 @@
 package com.team.recommend.mapper;
 
-import com.team.recommend.domain.EnterpriseBasic;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.team.domain.EnterpriseBasic;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;

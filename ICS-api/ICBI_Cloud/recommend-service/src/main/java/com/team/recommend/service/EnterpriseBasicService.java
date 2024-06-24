@@ -1,7 +1,7 @@
 package com.team.recommend.service;
 
-import com.team.recommend.domain.EnterpriseBasic;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.team.domain.EnterpriseBasic;
 
 import java.util.List;
 

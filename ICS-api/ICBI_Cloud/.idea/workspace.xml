@@ -4,18 +4,97 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="77e68adb-5d9d-4472-8d26-510e8961c244" name="变更" comment="一次更改">
+    <list default="true" id="77e68adb-5d9d-4472-8d26-510e8961c244" name="变更" comment="推荐系统接口完结">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICBI-common/target/ICBI-common-1.0-SNAPSHOT.jar" beforeDir="false" afterPath="$PROJECT_DIR$/ICBI-common/target/ICBI-common-1.0-SNAPSHOT.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICBI-common/target/ICBI-common.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICBI-common/target/ICBI-common.jar.original" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICBI-common/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/ICBI-common/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/IndustryChain-Service/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/IndustryChain-Service/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/icbi-getway/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/icbi-getway/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/target/login-service.jar" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/login-service.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/target/login-service.jar.original" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/login-service.jar.original" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/login-service/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/management-service.iml" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/management-service.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/.idea/management-service.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/management-service.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/src/main/java/com/team/management/ManagementApplication.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/src/main/java/com/team/management/config/CorsConfig.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/src/main/java/com/team/management/config/RedisConfig.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/src/main/java/com/team/management/config/SecurityConfig.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/src/main/java/com/team/management/controller/AdminController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/src/main/java/com/team/management/controller/UsersController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/src/main/java/com/team/management/domain/ManageResponseResult.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/src/main/java/com/team/management/filter/JwtAuthenticationTokenFilter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/src/main/java/com/team/management/mapper/AdminMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/src/main/java/com/team/management/mapper/UserMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/src/main/java/com/team/management/service/AdminManageService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/src/main/java/com/team/management/service/UserManageService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/src/main/java/com/team/management/service/impl/AdminManageServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/src/main/java/com/team/management/service/impl/UserManagementServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/src/main/java/com/team/management/utils/FastJsonRedisSerializer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/src/main/java/com/team/management/utils/JwtUtil.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/src/main/java/com/team/management/utils/RedisCache.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/src/main/java/com/team/management/utils/WebUtils.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/src/main/resources/application.yml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/target/classes/application.yml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/target/classes/com/team/management/ManagementApplication.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/target/classes/com/team/management/config/CorsConfig.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/target/classes/com/team/management/config/RedisConfig.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/target/classes/com/team/management/config/SecurityConfig.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/target/classes/com/team/management/controller/AdminController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/target/classes/com/team/management/controller/UsersController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/target/classes/com/team/management/domain/ManageResponseResult.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/target/classes/com/team/management/filter/JwtAuthenticationTokenFilter.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/target/classes/com/team/management/mapper/AdminMapper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/target/classes/com/team/management/mapper/UserMapper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/target/classes/com/team/management/service/AdminManageService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/target/classes/com/team/management/service/UserManageService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/target/classes/com/team/management/service/impl/AdminManageServiceImpl.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/target/classes/com/team/management/service/impl/UserManagementServiceImpl.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/target/classes/com/team/management/utils/FastJsonRedisSerializer.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/target/classes/com/team/management/utils/JwtUtil.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/target/classes/com/team/management/utils/RedisCache.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/management-service/target/classes/com/team/management/utils/WebUtils.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/src/main/java/com/team/management/ManagementApplication.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/src/main/java/com/team/management/config/CorsConfig.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/src/main/java/com/team/management/config/RedisConfig.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/src/main/java/com/team/management/config/SecurityConfig.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/src/main/java/com/team/management/controller/UsersController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/src/main/java/com/team/management/filter/JwtAuthenticationTokenFilter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/src/main/java/com/team/management/mapper/UserMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/src/main/java/com/team/management/service/UserManageService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/src/main/java/com/team/management/service/impl/UserManagementServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/src/main/java/com/team/management/utils/FastJsonRedisSerializer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/src/main/java/com/team/management/utils/JwtUtil.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/src/main/java/com/team/management/utils/RedisCache.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/src/main/java/com/team/management/utils/WebUtils.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/src/main/resources/application.yml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/target/classes/application.yml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/target/classes/com/team/management/ManagementApplication.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/target/classes/com/team/management/config/CorsConfig.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/target/classes/com/team/management/config/RedisConfig.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/target/classes/com/team/management/config/SecurityConfig.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/target/classes/com/team/management/controller/UsersController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/target/classes/com/team/management/filter/JwtAuthenticationTokenFilter.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/target/classes/com/team/management/mapper/UserMapper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/target/classes/com/team/management/service/UserManageService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/target/classes/com/team/management/service/impl/UserManagementServiceImpl.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/target/classes/com/team/management/utils/FastJsonRedisSerializer.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/target/classes/com/team/management/utils/JwtUtil.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/target/classes/com/team/management/utils/RedisCache.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/management-service/target/classes/com/team/management/utils/WebUtils.class" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/recommend-service/src/main/java/com/team/recommend/controller/RecommendController.java" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/src/main/java/com/team/recommend/controller/RecommendController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/src/main/java/com/team/recommend/domain/EnterpriseBasic.java" beforeDir="false" afterPath="$PROJECT_DIR$/ICBI-common/src/main/java/com/team/domain/EnterpriseBasic.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/recommend-service/src/main/java/com/team/recommend/mapper/EnterpriseBasicMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/src/main/java/com/team/recommend/mapper/EnterpriseBasicMapper.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/recommend-service/src/main/java/com/team/recommend/service/EnterpriseBasicService.java" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/src/main/java/com/team/recommend/service/EnterpriseBasicService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/recommend-service/src/main/java/com/team/recommend/service/impl/EnterpriseBasicServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/src/main/java/com/team/recommend/service/impl/EnterpriseBasicServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/recommend-service/src/main/resources/mapper/EnterpriseBasicMapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/src/main/resources/mapper/EnterpriseBasicMapper.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/recommend-service/target/classes/com/team/recommend/controller/RecommendController.class" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/target/classes/com/team/recommend/controller/RecommendController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/recommend-service/target/classes/com/team/recommend/mapper/EnterpriseBasicMapper.class" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/target/classes/com/team/recommend/mapper/EnterpriseBasicMapper.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/recommend-service/target/classes/com/team/recommend/service/EnterpriseBasicService.class" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/target/classes/com/team/recommend/service/EnterpriseBasicService.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/recommend-service/target/classes/com/team/recommend/service/impl/EnterpriseBasicServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/target/classes/com/team/recommend/service/impl/EnterpriseBasicServiceImpl.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/recommend-service/target/classes/mapper/EnterpriseBasicMapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/target/classes/mapper/EnterpriseBasicMapper.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -120,7 +199,7 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.RecommendApplication">
+  <component name="RunManager" selected="Spring Boot.TokenApplication">
     <configuration default="true" type="JetRunConfigurationType">
       <module name="Industry-spring-cloud-test" />
       <method v="2">
@@ -195,8 +274,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Spring Boot.RecommendApplication" />
         <item itemvalue="Spring Boot.TokenApplication" />
+        <item itemvalue="Spring Boot.RecommendApplication" />
         <item itemvalue="Spring Boot.GatewayApplication" />
         <item itemvalue="Spring Boot.ChainApplication" />
       </list>
@@ -229,7 +308,8 @@
       <workItem from="1719205990866" duration="895000" />
       <workItem from="1719207363284" duration="296000" />
       <workItem from="1719218774267" duration="98000" />
-      <workItem from="1719218893219" duration="1458000" />
+      <workItem from="1719218893219" duration="1971000" />
+      <workItem from="1719220910878" duration="1182000" />
     </task>
     <task id="LOCAL-00001" summary="微服务结构搭建">
       <created>1719041335225</created>
@@ -315,7 +395,14 @@
       <option name="project" value="LOCAL" />
       <updated>1719219372687</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="推荐系统接口完结">
+      <created>1719220542627</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1719220542627</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -355,7 +442,8 @@
     <MESSAGE value="后台管理，用户的增删查实现，修改待实现" />
     <MESSAGE value="推荐系统" />
     <MESSAGE value="一次更改" />
-    <option name="LAST_COMMIT_MESSAGE" value="一次更改" />
+    <MESSAGE value="推荐系统接口完结" />
+    <option name="LAST_COMMIT_MESSAGE" value="推荐系统接口完结" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

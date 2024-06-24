@@ -1,7 +1,7 @@
 package com.team.recommend.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.team.recommend.domain.EnterpriseBasic;
+import com.team.domain.EnterpriseBasic;
 import com.team.recommend.service.EnterpriseBasicService;
 import com.team.recommend.mapper.EnterpriseBasicMapper;
 import org.springframework.beans.factory.annotation.Autowired;
