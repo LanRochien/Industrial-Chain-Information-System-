@@ -47,8 +47,8 @@ public class RecommendController {
     public List<EnterpriseResult> GetEnterpriseMarkValue(@RequestParam(name = "industrychainName") String industrychainName){
         return enterpriseBasicService.GetEnterpriseMarkValue(industrychainName);
     }
-
-
+//
+//
     //获取龙头企业推荐
     @GetMapping("enterprise/leader")
     public List<EnterpriseResult> GetEnterpriseLeader(@RequestParam(name = "industrychainName") String industrychainName){

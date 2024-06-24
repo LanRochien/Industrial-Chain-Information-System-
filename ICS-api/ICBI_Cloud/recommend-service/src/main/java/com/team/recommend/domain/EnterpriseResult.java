@@ -1,6 +1,5 @@
 package com.team.recommend.domain;
 
-
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Data;
 
