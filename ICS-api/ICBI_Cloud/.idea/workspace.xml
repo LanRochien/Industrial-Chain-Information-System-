@@ -4,7 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="77e68adb-5d9d-4472-8d26-510e8961c244" name="变更" comment="后台管理，用户的增删查实现，修改待实现" />
+    <list default="true" id="77e68adb-5d9d-4472-8d26-510e8961c244" name="变更" comment="用户的管理完成，用户的响应返回类型定义完成">
+      <change afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/controller/AdminController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/mapper/AdminMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/AdminManageService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/AdminManageServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICBI-common/src/main/java/com/team/domain/Admin.java" beforeDir="false" afterPath="$PROJECT_DIR$/ICBI-common/src/main/java/com/team/domain/Admin.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/UserManagementServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/UserManagementServiceImpl.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -15,6 +23,7 @@
       <list>
         <option value="spring-beans.schema" />
         <option value="Class" />
+        <option value="Interface" />
       </list>
     </option>
   </component>
@@ -176,7 +185,8 @@
       <workItem from="1719069363310" duration="816000" />
       <workItem from="1719070204702" duration="9506000" />
       <workItem from="1719111924806" duration="8731000" />
-      <workItem from="1719197034129" duration="522000" />
+      <workItem from="1719153795108" duration="15697000" />
+      <workItem from="1719199060827" duration="10053000" />
     </task>
     <task id="LOCAL-00001" summary="微服务结构搭建">
       <created>1719041335225</created>
@@ -227,7 +237,28 @@
       <option name="project" value="LOCAL" />
       <updated>1719135156671</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="添加用户时对密码进行加密，判断数据库是否已存在用户，返回响应待修改">
+      <created>1719142743520</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1719142743520</updated>
+    </task>
+    <task id="LOCAL-00009" summary="用户的管理完成，用户的响应返回类型定义完成">
+      <created>1719169559949</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1719169559950</updated>
+    </task>
+    <task id="LOCAL-00010" summary="用户的管理完成，用户的响应返回类型定义完成">
+      <created>1719169574498</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1719169574498</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -255,13 +286,30 @@
         </entry>
       </map>
     </option>
+    <option name="RECENT_FILTERS">
+      <map>
+        <entry key="Branch">
+          <value>
+            <list>
+              <RecentGroup>
+                <option name="FILTER_VALUES">
+                  <option value="origin/login" />
+                </option>
+              </RecentGroup>
+            </list>
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
     <MESSAGE value="微服务结构搭建" />
     <MESSAGE value="依赖修改，确定mave打包方式" />
     <MESSAGE value="后台管理，用户的增删查实现，修改待实现" />
-    <option name="LAST_COMMIT_MESSAGE" value="后台管理，用户的增删查实现，修改待实现" />
+    <MESSAGE value="添加用户时对密码进行加密，判断数据库是否已存在用户，返回响应待修改" />
+    <MESSAGE value="用户的管理完成，用户的响应返回类型定义完成" />
+    <option name="LAST_COMMIT_MESSAGE" value="用户的管理完成，用户的响应返回类型定义完成" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
