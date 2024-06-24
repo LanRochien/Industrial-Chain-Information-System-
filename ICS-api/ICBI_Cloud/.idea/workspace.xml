@@ -5,95 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="77e68adb-5d9d-4472-8d26-510e8961c244" name="变更" comment="推荐系统">
-      <change afterPath="$PROJECT_DIR$/../../.idea/.name" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../.idea/shelf/_2024_6_19_11_07____.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../.idea/shelf/_2024_6_19_11_13____.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../.idea/shelf/在进行更新之前于_2024_6_19_下午11_07_取消提交了更改_[更改]/shelved.patch" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../ICS-SQL/Industry.sql" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../ICS-SQL/Industrychain.sql" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../ICS-SQL/admins.sql" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/mybatisx/templates.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/redisSettings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/uiDesigner.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ICBC_Cloud.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ICBI-common/ICBI-common.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ICBI-common/pom.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ICBI-common/src/main/java/com/team/domain/Admin.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ICBI-common/src/main/java/com/team/domain/Loginer.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ICBI-common/src/main/java/com/team/domain/User.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ICBI-common/target/ICBI-common.jar" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ICBI-common/target/ICBI-common.jar.original" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ICBI-common/target/classes/com/team/domain/Admin.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ICBI-common/target/classes/com/team/domain/User.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ICBI-common/target/maven-archiver/pom.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ICBI_Cloud.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/IndustryChain-Service/IndustryChain-Service.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/IndustryChain-Service/pom.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/IndustryChain-Service/target/classes/application.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/icbi-getway/icbi-getway.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/icbi-getway/pom.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/icbi-getway/src/main/resources/application.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/login-service/login-service.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/login-service/pom.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/login-service/src/main/resources/application.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/management-service/management-service.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/management-service/pom.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/management-service/src/main/resources/application.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/management-service/target/classes/application.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/recommend-service/recommend-service.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/recommend-service/src/main/resources/application.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../ICBI_TokenDemo/.idea/ApifoxUploaderProjectSetting.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../ICBI_TokenDemo/.idea/encodings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../ICBI_TokenDemo/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../ICBI_TokenDemo/src/main/java/com/team/TokenApplication.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../ICBI_TokenDemo/src/main/java/com/team/domain/Loginer.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../ICBI_TokenDemo/src/main/java/com/team/domain/ResponseResult.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../ICBI_TokenDemo/src/main/java/com/team/domain/User.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../ICBI_TokenDemo/src/main/java/com/team/mapper/AdminMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../ICBI_TokenDemo/src/main/java/com/team/mapper/UserMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../ICBI_TokenDemo/src/main/java/com/team/utils/WebUtils.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../ICBI_TokenDemo/src/main/resources/application.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../ICBI_TokenDemo/target/classes/application.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../ICBI_TokenDemo/target/classes/com/team/TokenApplication.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../ICBI_TokenDemo/target/classes/com/team/config/CorsConfig.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../ICBI_TokenDemo/target/classes/com/team/config/RedisConfig.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../ICBI_TokenDemo/target/classes/com/team/domain/Loginer.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../ICBI_TokenDemo/target/classes/com/team/domain/User.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../ICBI_TokenDemo/target/classes/com/team/mapper/UserMapper.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../ICBI_TokenDemo/target/classes/com/team/utils/JwtUtil.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../ICS-web/.vscode/extensions.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../ICS-web/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../ICS-web/public/vite.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../ICS-web/src/App.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../ICS-web/src/api/api.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../ICS-web/src/assets/font/Number.ttf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../ICS-web/src/assets/index/bg.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../ICS-web/src/assets/index/title.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../ICS-web/src/assets/industryanalysis/bg.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../ICS-web/src/assets/login/bottomside.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../ICS-web/src/assets/login/index0.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../ICS-web/src/assets/login/topside.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../ICS-web/src/assets/management/background.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../ICS-web/src/components/header/header.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../ICS-web/src/components/index/index.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../ICS-web/src/components/industrymap/industrymap.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../ICS-web/src/components/management/management.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../ICS-web/src/echarts/echarts.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../ICS-web/src/main.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../ICS-web/src/style/global.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../ICS-web/vite.config.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/target/classes/com/team/recommend/service/impl/EnterpriseBasicServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/target/classes/com/team/recommend/service/impl/EnterpriseBasicServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/recommend-service/target/classes/mapper/EnterpriseBasicMapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/recommend-service/target/classes/mapper/EnterpriseBasicMapper.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -159,7 +74,7 @@
     <property name="SHARE_PROJECT_CONFIGURATION_FILES" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
     <property name="jdk.selected.JAVA_MODULE" value="17" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/../../../../../A-大学/大三/小学期/Code/industrial-chain-based-intelligent-accurate-attract-investment-system/ICS-api/ICBI_Cloud" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$" />
     <property name="node.js.detected.package.eslint" value="true" />
     <property name="node.js.detected.package.tslint" value="true" />
     <property name="node.js.selected.package.eslint" value="(autodetect)" />
@@ -274,8 +189,8 @@
     <recent_temporary>
       <list>
         <item itemvalue="Spring Boot.RecommendApplication" />
-        <item itemvalue="Spring Boot.TokenApplication" />
         <item itemvalue="Spring Boot.GatewayApplication" />
+        <item itemvalue="Spring Boot.TokenApplication" />
         <item itemvalue="Spring Boot.ChainApplication" />
       </list>
     </recent_temporary>
@@ -305,6 +220,8 @@
       <workItem from="1719196775907" duration="23000" />
       <workItem from="1719196824618" duration="9063000" />
       <workItem from="1719205990866" duration="895000" />
+      <workItem from="1719207363284" duration="296000" />
+      <workItem from="1719218774267" duration="98000" />
     </task>
     <task id="LOCAL-00001" summary="微服务结构搭建">
       <created>1719041335225</created>
@@ -355,7 +272,21 @@
       <option name="project" value="LOCAL" />
       <updated>1719135156671</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="推荐系统">
+      <created>1719207437235</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1719207437235</updated>
+    </task>
+    <task id="LOCAL-00009" summary="推荐系统">
+      <created>1719207489052</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1719207489052</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -372,7 +303,7 @@
                   <entry key="branch">
                     <value>
                       <list>
-                        <option value="origin/industryanalysis" />
+                        <option value="origin/enterprise" />
                       </list>
                     </value>
                   </entry>
@@ -393,7 +324,8 @@
     <MESSAGE value="微服务结构搭建" />
     <MESSAGE value="依赖修改，确定mave打包方式" />
     <MESSAGE value="后台管理，用户的增删查实现，修改待实现" />
-    <option name="LAST_COMMIT_MESSAGE" value="后台管理，用户的增删查实现，修改待实现" />
+    <MESSAGE value="推荐系统" />
+    <option name="LAST_COMMIT_MESSAGE" value="推荐系统" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

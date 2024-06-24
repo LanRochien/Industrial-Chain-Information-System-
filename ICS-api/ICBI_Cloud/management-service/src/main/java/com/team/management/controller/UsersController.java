@@ -1,6 +1,7 @@
 package com.team.management.controller;
 
 import com.team.domain.User;
+import com.team.management.domain.ManageResponseResult;
 import com.team.management.service.UserManageService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -34,32 +35,21 @@ public class UsersController {
 
     // 添加用户
     @PostMapping("/addUser")
-    public ResponseEntity<Object> addUser(@RequestBody User user) {
-        boolean success = userManageService.addUser(user);
-        if (success) {
-            //它将返回一个包含用户对象的ResponseEntity，状态码为200 OK。
-            return ResponseEntity.ok(user);
-        } else {
-            //添加失败，它将返回一个状态码为500 Internal Server Error的ResponseEntity。
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-        }
+    public ManageResponseResult addUser(@RequestBody User user) {
+        return userManageService.addUser(user);
 
     }
 
     // 删除用户
     @DeleteMapping("/delUser/{id}")
-    public ResponseEntity<Void> deleteUser(@PathVariable Integer id) {
-        boolean success = userManageService.removeUser(id);
-        if (success) {
-            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
-        } else {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
+    public ManageResponseResult deleteUser(@PathVariable Integer id) {
+       return userManageService.removeUser(id);
+
     }
 
     // 更新用户
     @PutMapping("/editUser")
-    public boolean updateUser(@RequestBody User user) {
+    public ManageResponseResult updateUser(@RequestBody User user) {
         return userManageService.updateUser(user);
     }
 
