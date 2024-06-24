@@ -1,6 +1,11 @@
 <script setup>
 import {reactive, ref} from 'vue'
 import axios from '../../api/api.js'
+import {useRouter} from "vue-router";
+import {ElMessage} from "element-plus";
+
+//定义路由
+const router=useRouter()
 const ruleFormRef = ref()
 
 const user=1
@@ -50,7 +55,7 @@ const rules = reactive({
 //API: validate 任一表单项被校验后触发
 const submitForm = (formEl,role) => {
   if (!formEl) return;
-
+//没有token怎么收？
   formEl.validate((valid) => {
     if (valid) {
       console.log(ruleForm)
@@ -68,12 +73,24 @@ const submitForm = (formEl,role) => {
           data: data,
 
         }).then((response) => {
-          if (timeVerification(response.data.expriration)){
-
+          if(response.data.userid != -1)
+          {
+          if (timeVerification(response.data.expiration)){
+            //跳转
+            router.push({
+              path:'/index'
+            })
           }
-          //处理token，检验时间
           console.log(response.data)
-        })
+        }
+          else {
+          //   用户名或密码错误,弹框
+            ElMessage.error('Oops, this is a error message.')
+            ruleForm.name=''
+            ruleForm.pass=''
+          }
+        }
+        )
       }
     else if(role == admin){
       let data={

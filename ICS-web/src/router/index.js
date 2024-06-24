@@ -19,10 +19,6 @@ const constantRoutes = [
         component: Index
         },
     {
-        path: '/login',
-        component: Login
-    },
-    {
         path: '/industry_map',
         component: IndustryMap
     },

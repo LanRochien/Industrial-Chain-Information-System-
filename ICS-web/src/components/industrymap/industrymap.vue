@@ -1,98 +1,28 @@
 <script setup>
 
-import {ref} from "vue";
+import {ref,onMounted,watch} from "vue";
 import ChainSelector from "../selector/chainselector.vue";
-
+import axios from '../../api/api.js'
+import {chainName} from "../selector/index.js";
 
 // 公司总数
-const companyTotal = ref(2500);
-const industryTotal = ref(205);
-const patentTotal = ref(9751);
-
+const companyTotal = ref(0);
+const industryTotal = ref(0);
+const patentTotal = ref(0);
+//获取产业链名
+const industrychainName=chainName
 
 // 龙头企业表格
-const leadingEnterprisesTableData = [
-  {
-    rank: '1',
-    name: '龙头企业test1',
-    industry: '1111',
-    value: '11',
-  },
-  {
-    rank: '2',
-    name: '龙头企业test2',
-    industry: '2222222',
-    value: '22',
-  },
-  {
-    rank: '3',
-    name: '龙头企业test3',
-    industry: '3333333',
-    value: '33',
-  },
-  {
-    rank: '4',
-    name: '龙头企业test4',
-    industry: '4444444',
-    value: '44',
-  },
-  {
-    rank: '5',
-    name: '龙头企业test5',
-    industry: '5555555',
-    value: '55',
-  },
-];
+const leadingEnterprisesTableData = ref([]);
+const valueRankTableData = ref([]);
 
-// 按排名排序,用的elementplus的函数
-leadingEnterprisesTableData.sort((a, b) => {
-  const rankA = new Date(a.rank);
-  const rankB = new Date(b.rank);
-  return rankA - rankB;
-});
+
+
 console.log(leadingEnterprisesTableData);
 
 
-// 龙头企业表格
-const valueRankTableData = [
-  {
-    rank: '1',
-    name: '企业市值test1',
-    industry: '1111',
-    value: '11',
-  },
-  {
-    rank: '2',
-    name: '企业市值test2',
-    industry: '2222222',
-    value: '22',
-  },
-  {
-    rank: '3',
-    name: '企业市值test3',
-    industry: '3333333',
-    value: '33',
-  },
-  {
-    rank: '4',
-    name: '企业市值test4',
-    industry: '4444444',
-    value: '44',
-  },
-  {
-    rank: '5',
-    name: '企业市值test5',
-    industry: '5555555',
-    value: '55',
-  },
-];
 
-// 按市值排序
-valueRankTableData.sort((a, b) => {
-  const valueA = new Date(a.value);
-  const valueB = new Date(b.value);
-  return valueA - valueB;
-});
+
 console.log(valueRankTableData);
 
 // 设置斑马线
@@ -106,33 +36,109 @@ const tableRowClassName = ({row, rowIndex}) => {
 
 
 // 生成多个产业按钮
-const upButtonNames = ref([
-  {id: 1, name: 'xxx上游测试xxx'},
-  {id: 2, name: '生物药'},
-  {id: 3, name: '中医药'},
-  {id: 4, name: '化学原料及制剂'},
-  {id: 5, name: '医疗设备'},
-  {id: 6, name: '体外诊断'},
-  {id: 7, name: '医疗耗材'},
-]);
+const upButtonNames = ref([]);
 
-const midButtonNames = ref([
-  {id: 1, name: 'xxx中游测试xxx'},
-  {id: 2, name: '医疗信息服务'},
-  {id: 3, name: '医药电商'},
-  {id: 4, name: '数字医保'},
-]);
+const midButtonNames = ref([]);
 
-const downButtonNames = ref([
-  {id: 1, name: 'xxx中游测试xxx'},
-  {id: 2, name: '医疗保险'},
-  {id: 3, name: '健康管理'},
-]);
-function chainChange(chain){
-  console.log(chain)
+const downButtonNames = ref([]);
+//产业链切换监听
+watch(industrychainName,handleChainChange)
+
+
+function handleIndustry(chain){
+  let buttonList=[]
+  let buttonItem={}
+  for (let item of chain){//处理后端map数据
+    for (let key in item){
+      buttonItem.name=key
+      buttonItem.count=item[key]
+      buttonList.push(buttonItem)
+    }
+  }
+  return buttonList
 }
-function getEnterprise(enterprise){
-  console.log(enterprise)
+function handleTableData(enterprises,flag){
+  let tableItem={}
+  let tableList=[]
+  //flag=0 龙头企业数据获取
+  if (flag==0){
+    for (let data of enterprises){
+      tableItem.name=data.enterpriseName
+      tableItem.rank=data.enterpriseRating
+      tableItem.industry=data.industryName
+      tableItem.value=data.enterprisePerformance
+      tableList.push(tableItem)
+    }
+  }
+  else {
+    for (let data of enterprises) {
+      tableItem.name = data.enterpriseName
+      tableItem.rank = data.enterpriseRating
+      tableItem.industry = data.industryName
+      tableItem.value = data.enterpriseMarketvalue
+      tableList.push(tableItem)
+    }
+  }
+  return tableList
+}
+
+
+function handleChainChange(chain){
+fetchData()
+
+}
+function handleRowClick(row){
+console.log(row)
+}
+
+onMounted(()=>{
+  fetchData()
+})
+async function fetchData(){
+  // 获取产业链信息
+    axios({
+      method: 'get',
+      url: '/api/industrychain/information',
+      data: industrychainName.value,
+    }).then((response) => {
+      if (response.data) {
+        let industry = response.data
+        upButtonNames.value = handleIndustry(industry.top.message)
+        midButtonNames.value = handleIndustry(industry.mid.message)
+        downButtonNames.value = handleIndustry(industry.bottom.message)
+      }
+    })
+   axios({
+    method:'get',
+    url:'/api/industrychain/statistic',
+    data:industrychainName.value
+  }).then((res)=>{
+      if(res.data){
+        companyTotal.value=res.data.enterprisetotal
+        industryTotal.value=res.data.outputtotal
+        patentTotal.value=res.data.patenttotal
+      }
+  })
+  // 获取leader排行榜
+   axios({
+    method:'get',
+    url:'/api/recommend/enterprise/leader',
+    data:industrychainName.value
+  }).then((response)=>{
+    if (response.data){
+      leadingEnterprisesTableData.value=handleTableData(response.data,0)
+    }
+  })
+  //获取市值排行榜
+  axios({
+    method:'get',
+    url:'/api/recommend/enterprise/marketvalue',
+    data:industrychainName.value
+  }).then ((response)=>{
+    if (response.data){
+      valueRankTableData.value=handleTableData(response.data,1)
+    }
+  })
 }
 </script>
 
@@ -140,18 +146,13 @@ function getEnterprise(enterprise){
 <template>
   <div class="full-screen-background">
     <Header :visible="true">
-      <ChainSelector @chain-change="chainChange">
+      <ChainSelector @chain-change="handleChainChange">
 
       </ChainSelector>
       产业图谱展示
     </Header>
     <div class="layout">
       <div class="main">
-        <div class="main-option">
-          <ChainSelector @chain-change="chainChange">
-
-          </ChainSelector>
-        </div>
         <div class="total">
           <div class="total-grid">
             <div class="total-title">公司总数</div>
@@ -185,8 +186,8 @@ function getEnterprise(enterprise){
               <div class="chain-text">上游产业</div>
             </div>
             <div class="all-chain-list">
-              <div class="chain-list-button" v-for="(item, index) in upButtonNames" :key="item.id">
-                <el-button color="#2358b4" size="large">{{ item.name }}</el-button>
+              <div class="chain-list-button" v-if="upButtonNames.length>0" v-for="(item, index) in upButtonNames" >
+                <el-button color="#2358b4" size="large">{{ item.name }}({{item.count}})</el-button>
               </div>
             </div>
           </div>
@@ -195,8 +196,8 @@ function getEnterprise(enterprise){
               <div class="chain-text">中游产业</div>
             </div>
             <div class="all-chain-list">
-              <div class="chain-list-button" v-for="(item, index) in midButtonNames" :key="item.id">
-                <el-button color="#2358b4" size="large">{{ item.name }}</el-button>
+              <div class="chain-list-button" v-if="midButtonNames.length>0" v-for="(item, index) in midButtonNames" >
+                <el-button color="#2358b4" size="large">{{ item.name }}({{item.count}})</el-button>
               </div>
             </div>
           </div>
@@ -205,8 +206,8 @@ function getEnterprise(enterprise){
               <div class="chain-text">下游产业</div>
             </div>
             <div class="all-chain-list">
-              <div class="chain-list-button" v-for="(item, index) in downButtonNames" :key="item.id">
-                <el-button color="#2358b4" size="large">{{ item.name }}</el-button>
+              <div class="chain-list-button" v-if="downButtonNames.length>0" v-for="(item, index) in downButtonNames" >
+                <el-button color="#2358b4" size="large">{{ item.name }}({{item.count}})</el-button>
               </div>
             </div>
           </div>
@@ -220,11 +221,11 @@ function getEnterprise(enterprise){
           <div class="recommend-table">
             <el-table size="small" height="32vh" :data="leadingEnterprisesTableData"
                       :row-class-name="tableRowClassName"
-                      @rowClick="getEnterprise">
+                      @rowClick="handleRowClick">
               <el-table-column width="40vh" prop="rank" label="排名" />
               <el-table-column width="100vh" prop="name" label="企业名"/>
               <el-table-column width="130vh" prop="industry" label="相关产业"/>
-              <el-table-column width="80vh" prop="value" label="市值(亿元)"/>
+              <el-table-column width="80vh" prop="value" label="市值(千万)"/>
             </el-table>
           </div>
           <div class="recommend-rank-header">
@@ -235,7 +236,7 @@ function getEnterprise(enterprise){
               <el-table-column width="40vh" prop="rank" label="排名"/>
               <el-table-column width="100vh" prop="name" label="企业名"/>
               <el-table-column width="130vh" prop="industry" label="相关产业"/>
-              <el-table-column width="80vh" prop="value" label="市值(亿元)"/>
+              <el-table-column width="80vh" prop="value" label="市值(千万)"/>
             </el-table>
           </div>
         </div>
