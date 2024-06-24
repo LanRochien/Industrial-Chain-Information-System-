@@ -42,8 +42,13 @@ public class AdminLoginServiceImpl implements Admin_LoginService {
             return new ResponseResult(-1,"账号或者密码错误");
         }
 
+
         //如果认证通过了，使用id生成一个jwt jwt存入ResponseResult返回
         Loginer loginer = (Loginer) authenticate.getPrincipal();
+
+        if(Objects.isNull(loginer.getAdmin())){
+            return new ResponseResult(-1,"账号或者密码错误");
+        }
         String adminid = loginer.getAdmin().getAdminId().toString(); //获取用户id
         String adminname = loginer.getAdmin().getAdminName(); //获取用户名
         String jwt = JwtUtil.createJWT(adminid);//根据用户id生产jwt

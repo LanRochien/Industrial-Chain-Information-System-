@@ -47,22 +47,22 @@ public class UserLoginServiceImpl implements User_LoginService {
 
         //如果认证通过了，使用id生成一个jwt jwt存入ResponseResult返回
         Loginer loginuser = (Loginer) authenticate.getPrincipal();
+
+        if(Objects.isNull(loginuser.getUser())){
+            return new ResponseResult(-1,"账号或者密码错误");
+        }
+
         String userid = loginuser.getUser().getUserId().toString(); //获取用户id
         String username = loginuser.getUser().getUserName(); //获取用户名
         String type = loginuser.getUser().getType(); //获取用户类型
-        String formattedDate = loginuser.getUser().getExpiration();
-//        // 创建一个 SimpleDateFormat 对象来定义日期格式
-//        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-//        Date expiration = loginuser.getUser().getExpiration(); //获取时间
-//        // 使用 SimpleDateFormat 对象格式化日期
-//        String formattedDate = sdf.format(expiration);
+        String date = loginuser.getUser().getExpiration();
         String jwt = JwtUtil.createJWT(userid);//根据用户id生产jwt
         //把完整的用户信息存入redis userid作为key
         redisCache.setCacheObject("loginuser:"+userid,loginuser);
         //给注入的redis键值对设置有效时间
-        redisCache.expire("loginadmin:"+userid,1,TimeUnit.DAYS);
+        redisCache.expire("loginuser:"+userid,1,TimeUnit.DAYS);
 
-        return new ResponseResult(userid,username,formattedDate,type,jwt);
+        return new ResponseResult(userid,username,date,type,jwt);
 
     }
 

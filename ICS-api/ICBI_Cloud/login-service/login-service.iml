@@ -25,6 +25,7 @@
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
+    <orderEntry type="module" module-name="ICBI-common" />
     <orderEntry type="library" name="Maven: com.alibaba.cloud:spring-cloud-starter-alibaba-nacos-discovery:2021.0.4.0" level="project" />
     <orderEntry type="library" name="Maven: com.alibaba.cloud:spring-cloud-alibaba-commons:2021.0.4.0" level="project" />
     <orderEntry type="library" name="Maven: com.alibaba.nacos:nacos-client:2.0.4" level="project" />
@@ -143,6 +144,5 @@
     <orderEntry type="library" name="Maven: org.springframework:spring-jcl:5.3.28" level="project" />
     <orderEntry type="library" name="Maven: org.springframework:spring-test:5.3.28" level="project" />
     <orderEntry type="library" name="Maven: org.xmlunit:xmlunit-core:2.9.1" level="project" />
-    <orderEntry type="module" module-name="ICBI-common" />
   </component>
 </module>
