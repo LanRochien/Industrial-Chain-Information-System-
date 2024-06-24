@@ -48,6 +48,7 @@ const parts=[
     top: 0;
     right: 6vh;
     --el-fill-color-blank: rgba(57, 124, 196,0.8);
-    --el-text-color-regular:#fff
+    --el-text-color-regular:#fff;
+    z-index: 99;
   }
 </style>

@@ -8,7 +8,7 @@ import lombok.Data;
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @Data
-public class ResponseResult<T> {
+public class    ResponseResult<T> {
 
     //管理员id
     private String adminid;

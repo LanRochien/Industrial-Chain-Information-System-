@@ -1,9 +1,10 @@
 <script setup>
   import Header from '../header/header.vue'
   import {ref ,watch} from 'vue'
-  import doughnut from '../../echarts/doughnutcharts.vue'
   import {chainName,part} from "../selector/index.js";
   import PartSelector from "../selector/partselector.vue";
+  import IndustrySelector from "./industryselector/industryselector.vue";
+  import doughnut from '../../echarts/doughnutcharts.vue'
   import regpolar from '../../echarts/regenterprisepolar.vue'
   import performancebar from '../../echarts/performancebar.vue'
   import patentbar from '../../echarts/patentbar.vue'
@@ -132,12 +133,15 @@
     {id: 6, name: '体外诊断'},
     {id: 7, name: '医疗耗材'},
   ]);
-  watch(chainName,getIndustry)
+  watch(chainName,getChain)
   watch(part,getEnterprise)
-  function getIndustry(chain){
+  function getChain(chain){
     chainName.value=chain
     console.log(chainName)
 
+  }
+  function getIndustry(industry){
+    console.log(industry)
   }
   function getEnterprise(part){
     console.log(part)
@@ -155,42 +159,9 @@
     </Header>
     <div class="analysis-docker">
       <div class="analysis-left">
-        <div class="chain-docker">
-            <div class="chain-part">
-              上游
-            </div>
-          <div class="industry-container">
-            <div class="industry-docker">
-            <div class="industry-option" v-for="(item, index) in topIndustry" :key="item.id">
-              <el-button color="#2358b4" size="large">{{ item.name }}</el-button>
-            </div>
-          </div>
-          </div>
-        </div>
-        <div class="chain-docker">
-          <div class="chain-part">
-              中游
-          </div>
-          <div class="industry-container">
-            <div class="industry-docker">
-              <div class="industry-option" v-for="(item, index) in topIndustry" :key="item.id">
-                <el-button color="#2358b4" size="large">{{ item.name }}</el-button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="chain-docker">
-          <div class="chain-part">
-              下游
-          </div>
-          <div class="industry-container">
-            <div class="industry-docker">
-              <div class="industry-option" v-for="(item, index) in topIndustry" :key="item.id">
-                <el-button color="#2358b4" size="large">{{ item.name }}</el-button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <IndustrySelector>
+
+        </IndustrySelector>
       </div>
       <div class="analysis-mid">
         <div class="mid-container">
@@ -316,22 +287,7 @@
   padding: 0 10px;
 }
 
-.chain-docker{
-  display: flex;
-  flex-direction: column;
-  margin-top: 8px;
-}
-.chain-part{
-  border-radius: 12px;
-  width: fit-content;
-  height: fit-content;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  padding: 20px 40px;
-  margin-bottom: 20px;
-  background-color: rgba(2, 101, 203, 0.8);
-}
+
 .analysis-left,.analysis-mid,.analysis-right{
   height: inherit;
   display: grid;
@@ -342,28 +298,19 @@
   overflow: auto;
 }
 /* 自定义滚动条的样式 */
-.industry-container::-webkit-scrollbar ,.evaindustry-docker::-webkit-scrollbar{
+.evaindustry-docker::-webkit-scrollbar{
   width: 0.8vh;
 }
 
-.industry-container::-webkit-scrollbar-thumb,.evaindustry-docker::-webkit-scrollbar-thumb{
+.evaindustry-docker::-webkit-scrollbar-thumb{
   background: #888;
   border-radius: 5px;
 }
 
-.industry-container::-webkit-scrollbar-thumb:hover,.evaindustry-docker::-webkit-scrollbar-thumb:hover {
+.evaindustry-docker::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.6);
 }
-.industry-docker{
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  align-content: flex-start;
-}
-.industry-option{
-  margin-bottom: 10px ;
-  margin-right: 10px;
-}
+
 .mid-container ,.right-container{
   width: 100%;
   height: 100%;
