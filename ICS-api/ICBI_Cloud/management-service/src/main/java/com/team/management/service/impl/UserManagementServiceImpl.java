@@ -70,7 +70,7 @@ public class UserManagementServiceImpl
     public ManageResponseResult removeUser(Integer userId) {
         int rows =  userMapper.deleteById(userId);//使用MyBatis-Plus的deleteById方法
 
-        List<User> userList = new ArrayList<>();
+        List<User> userList;
         userList = list();
         System.out.println(userList);
         if(rows >= 0){
