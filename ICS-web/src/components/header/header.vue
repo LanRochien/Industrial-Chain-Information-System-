@@ -5,7 +5,6 @@ import {onUnmounted} from "vue";
 const props=defineProps({
   visible:Boolean
 })
-console.log(props)
 function formatDateTimeForHMSS() {
   let date= new Date()
   let y = 1900 + date.getYear();

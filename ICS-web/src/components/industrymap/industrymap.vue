@@ -1,7 +1,7 @@
 <script setup>
 
 import {ref} from "vue";
-import ChainSelector from "../chainselector/chainselector.vue";
+import ChainSelector from "../selector/chainselector.vue";
 
 
 // 公司总数
