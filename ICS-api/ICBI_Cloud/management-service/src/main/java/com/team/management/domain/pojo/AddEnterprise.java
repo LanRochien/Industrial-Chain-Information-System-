@@ -36,7 +36,7 @@ public class AddEnterprise {
     private String enterpriseAddress;
 
     @JsonProperty("tag")
-    private List<Tag> tagList;
+    private List<String> tagList;
 
     @JsonProperty("person")
     private String enterprisePerson;

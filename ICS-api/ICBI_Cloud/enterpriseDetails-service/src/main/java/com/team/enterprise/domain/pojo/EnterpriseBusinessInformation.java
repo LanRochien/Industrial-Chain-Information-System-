@@ -1,4 +1,4 @@
-package com.team.enterprise.domain;
+package com.team.enterprise.domain.pojo;
 
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;

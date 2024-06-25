@@ -1,4 +1,4 @@
-package com.team.enterprise.domain;
+package com.team.enterprise.domain.pojo;
 
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
@@ -18,7 +18,6 @@ public class CoreConfiguration {
      * 企业ID，唯一标识一个企业
      * 同时与企业基本信息表的enterprise_id关联
      */
-    @TableId(value = "enterprise_id")
     private int enterpriseId;
 
     /**

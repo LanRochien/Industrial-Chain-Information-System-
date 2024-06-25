@@ -66,7 +66,7 @@ public class EnterpriseResponseResult<T>{
     private AddEnterprise addEnterprise ;
 
 
-    private List<Tag> tagList ;
+    private List<String> tagList ;
 
     public EnterpriseResponseResult(Integer code, String msg,
                                     List<T> enterpriseBasicList){

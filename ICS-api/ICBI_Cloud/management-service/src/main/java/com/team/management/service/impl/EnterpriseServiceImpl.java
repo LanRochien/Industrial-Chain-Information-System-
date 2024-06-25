@@ -77,10 +77,14 @@ public class EnterpriseServiceImpl
         Integer enterpriseId = enterpriseBasic.getEnterpriseId();
 
         // 处理 tags
-        List<Tag> tagList = addEnterprise.getTagList();
-        for (Tag tag : tagList) {
-            tag.setEnterpriseId(enterpriseId);
-            tagMapper.insert(tag);
+        List<String> tagList = addEnterprise.getTagList();
+
+        Tag addtag = new Tag();
+        for (String tag : tagList) {
+            addtag.setEnterpriseId(enterpriseId);
+            addtag.setTag(tag);
+//            tag.setEnterpriseId(enterpriseId);
+            tagMapper.insert(addtag);
         }
         //成功时返回添加的企业信息
         return new EnterpriseResponseResult(200,"成功",addEnterprise);
