@@ -35,7 +35,7 @@
          JOIN industry_enterprise T3 ON T1.industry_id = T3.industry_id
          JOIN enterprise_basic T4 ON T3.enterprise_id = T4.enterprise_id
         WHERE T2.industrychain_name = #{industrychainName}
-          AND T1.industrychain_division = #{industrychainDivision} ORDER BY T4.enterprise_rating DESC LIMIT 5
+          AND T1.industrychain_division = #{industrychainDivision} ORDER BY T4.enterprise_rating
     </select>
     <select id="GetEnterpriseLocal" resultType="com.team.domain.EnterpriseBasic">
         SELECT T4.enterprise_name,T4.enterprise_rating FROM industry T1
@@ -43,7 +43,7 @@
          JOIN industry_enterprise T3 ON T1.industry_id = T3.industry_id
          JOIN enterprise_basic T4 ON T3.enterprise_id = T4.enterprise_id
         WHERE T2.industrychain_name = #{industrychainName}
-          AND T1.industry_name = #{industryName} ORDER BY T4.enterprise_rating
+          AND T1.industry_name = #{industryName}
     </select>
     <select id="GetEnterpriseKey" resultType="com.team.domain.EnterpriseBasic">
         SELECT T4.enterprise_name,T4.enterprise_rating FROM industry T1
@@ -65,6 +65,7 @@
           JOIN industrychain T2 ON T1.industrychain_id = T2.industrychain_id
           JOIN industry_enterprise T3 ON T1.industry_id = T3.industry_id
           JOIN enterprise_basic T4 ON T3.enterprise_id = T4.enterprise_id
-        WHERE T2.industrychain_name = #{industrychainName} ORDER BY T4.enterprise_performance DESC
+        WHERE T2.industrychain_name = #{industrychainName}
+          ORDER BY T4.enterprise_performance DESC
     </select>
 </mapper>
