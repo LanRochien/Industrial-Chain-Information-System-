@@ -1,43 +1,16 @@
 <script setup>
 import {  onMounted,ref ,watch} from "vue";
 import echarts from "./echarts.js";
+import {chainName,part} from "../components/selector/index.js";
 
-const datas=defineProps(['data'])
 
 const regPolar=ref()
-
-const enterpriseName=ref()
-const enterpriseCount=ref()
-let regPolarCharts
-const maxReg=ref()
-const minReg=ref()
- function getTableData(){
-
-  maxReg.value=Math.max(datas.data.count)
-  minReg.value=Math.min(datas.data.count)
-  enterpriseName.value=datas.data.name
-  enterpriseCount.value=datas.data.count
-}
-function tableRefresh(){
-  getTableData()
-  regPolarCharts.setOption({
-    radiusAxis: {
-      min:maxReg.value,
-      max:minReg.value
-    },
-    angleAxis:{
-      data:enterpriseName.value
-    },
-    series:{
-      data:enterpriseCount.value
-    }
-  })
-}
-watch(datas,tableRefresh)
-
-
+const enterpriseName=ref(['a', 'b', 'c', 'd'])
+const enterpriseReg=ref([2, 9, 74, 10])
+const maxReg=ref(10)
+const minReg=ref(5)
 onMounted(()=>{
-  regPolarCharts=echarts.init(regPolar.value)
+  const regPolarCharts=echarts.init(regPolar.value)
   const option={
 
     title: [
@@ -56,24 +29,24 @@ onMounted(()=>{
       radius: [35, '90%']
     },
     radiusAxis: {
-      min:0,
-      max:0
+      min:maxReg.value,
+      max: minReg.value
     },
     angleAxis: {
       type: 'category',
-      data: [],
+      data: enterpriseName.value,
       startAngle: 75
     },
     tooltip: {},
     series: {
       type: 'bar',
-      data: [],
+      data: enterpriseReg.value,
       coordinateSystem: 'polar',
       itemStyle:{
 
           color: function (params){
             let colorList =[
-
+              '#ee1f1b',
               '#2a8bd2',
               '#32d0e5',
               '#ea5727',
@@ -81,7 +54,6 @@ onMounted(()=>{
               '#43ef7f',
               '#ca8622',
               '#e04a20',
-              '#ee1f1b',
               '#1a5bdc',
               '#09639d',
               '#686b70'

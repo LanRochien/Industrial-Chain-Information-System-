@@ -1,48 +1,19 @@
 <script setup>
 import {  onMounted,ref ,watch} from "vue";
+import {chainName} from "../components/selector/index.js";
 import echarts from "./echarts.js";
 
-
-let data=defineProps(['data'])
 const doughnut=ref()
-const doughnutData=ref([{
-  value:'',
-  name:'上游'
-},{
-  value:'',
-  name:'中游'
-},{
-  value:'',
-  name:'下游'
-}])
-let doughnutCharts
+const doughnutData=ref()
+doughnutData.value=[{ value: 1048, name: 'Search Engine' },
+  { value: 735, name: 'Direct' },
+  { value: 580, name: 'Email' },
+  { value: 484, name: 'Union Ads' },
+  { value: 300, name: 'Video Ads' }]
 
-
-function getDoughnutData(){
-for (let index in data.data){
-  doughnutData.value[index].value=data.data[index]
-}
-}
-function doughnuntRefresher(){
-  getDoughnutData()
-  doughnutCharts.setOption({
-    series:[{
-      data:doughnutData.value
-    }]
-  })
-}
-watch(data,doughnuntRefresher)
 onMounted(()=>{
-  doughnutCharts=echarts.init(doughnut.value)
+  const doughnutCharts=echarts.init(doughnut.value)
   const option={
-    title: [
-      {
-        text: '产业对比数据',
-        textStyle:{
-          color:'#ffffff'
-        }
-      }
-    ],
     tooltip: {
       trigger: 'item'
     },
@@ -55,7 +26,7 @@ onMounted(()=>{
     },
     series: [
       {
-        name: '',
+        name: '产业对比数据',
         type: 'pie',
         radius: ['40%', '70%'],
         avoidLabelOverlap: false,
@@ -74,14 +45,16 @@ onMounted(()=>{
         labelLine: {
           show: false
         },
-        data: []
+        data: doughnutData.value
       }
     ]
   }
   doughnutCharts.setOption(option)
 
 })
-
+watch(chainName,()=>{
+  console.log(chainName)
+})
 </script>
 
 <template>
