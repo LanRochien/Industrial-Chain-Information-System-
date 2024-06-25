@@ -1,5 +1,6 @@
 <script setup>
 import {ref} from 'vue'
+import {Monitor, OfficeBuilding, User} from "@element-plus/icons-vue";
 
 // 模拟数据
 const enterprise = ref(
@@ -15,7 +16,8 @@ const enterprise = ref(
       output: '111',
       performance: '111',
       marketvalue: '111',
-      tag: ['创药', 'A股(正常上市)','高新技术产业','企业技术中心','技术创新示范企业','火炬计划'],
+      status: '是',
+      tag: ['创药', 'A股(正常上市)', '高新技术产业', '企业技术中心', '技术创新示范企业', '火炬计划'],
     }
 )
 
@@ -29,7 +31,7 @@ const enterprise = ref(
       企业详情页面
     </Header>
     <div class="content">
-      <div class="basic-information">
+      <div class="top-content">
         <div class="enterprise-image">
           <h3 style="color: white">此处为图像</h3>
         </div>
@@ -45,34 +47,48 @@ const enterprise = ref(
             </div>
           </div>
         </div>
-
         <div class="enterprise-score">
           <h3 style="color: white">此处为得分</h3>
         </div>
       </div>
-      <div class="mid">
-        <h1>这是mid</h1>
-      </div>
-      <div class="content-down">
-        <el-menu
-            class="el-menu-demo"
-            mode="horizontal"
-            background-color="#3f5692"
-            text-color="#fff"
-            active-text-color="#ffd04b"
-        >
-          <el-menu-item style="width: 30vh;font-size: 2.5vh" index="1">工商信息</el-menu-item>
-          <el-menu-item style="width: 30vh;font-size: 2.5vh" index="2">核心配套</el-menu-item>
-          <el-menu-item style="width: 30vh;font-size: 2.5vh" index="3">知识产权</el-menu-item>
-          <el-menu-item style="width: 30vh;font-size: 2.5vh" index="4">包装项目</el-menu-item>
-          <el-menu-item style="width: 30vh;font-size: 2.5vh" index="5">目标客户</el-menu-item>
-        </el-menu>
+
+      <div class="mid-content">
+        <div class="mid-information">电话：{{ enterprise.phone }}</div>
+        <div class="mid-information">联系人：{{ enterprise.person }}</div>
+        <div class="mid-information-performance">企业业绩：{{ enterprise.performance }}</div>
+        <div class="mid-information">邮箱：{{ enterprise.email }}</div>
+        <div class="mid-information">上市状态：{{ enterprise.status === '是' ? '上市' : '未上市' }}</div>
+        <div class="mid-information-output">企业产值：{{ enterprise.output }}</div>
+        <div class="mid-information">网址：{{ enterprise.site }}</div>
+        <div class="mid-information">企业专利数：{{ enterprise.patent }}</div>
+        <div class="mid-information-marketvalue">企业市值：{{ enterprise.marketvalue }}</div>
+        <div class="mid-information">地址：{{ enterprise.district }}</div>
       </div>
 
+      <div class="down-content">
+            <el-menu
+                router
+                class="el-menu-demo"
+                mode="horizontal"
+                background-color="#3f5692"
+                text-color="#fff"
+                active-text-color="#ffd04b"
+            >
+              <el-menu-item style="width: 30vh;font-size: 2.5vh" index="/enterprise_detail/commerce">工商信息
+              </el-menu-item>
+              <el-menu-item style="width: 30vh;font-size: 2.5vh" index="/enterprise_detail/core">核心配套</el-menu-item>
+              <el-menu-item style="width: 30vh;font-size: 2.5vh" index="/enterprise_detail/property">知识产权
+              </el-menu-item>
+              <el-menu-item style="width: 30vh;font-size: 2.5vh" index="/enterprise_detail/warp">包装项目</el-menu-item>
+              <el-menu-item style="width: 30vh;font-size: 2.5vh" index="/enterprise_detail/commerce">目标客户
+              </el-menu-item>
+            </el-menu>
+          <div>
+            <router-view></router-view>
+          </div>
+      </div>
     </div>
-
   </div>
-
 </template>
 
 <style scoped>
@@ -90,17 +106,7 @@ const enterprise = ref(
 .content {
   display: grid;
   grid-template-rows: 18vh 20vh 50vh;
-}
 
-.mid {
-  border: 1px solid rgba(255, 255, 255, 0.8); /* 可选：添加边框以便观察 */
-}
-
-.basic-information {
-  //background-color: white;
-  margin-top: -5vh;
-  display: grid;
-  grid-template-columns: 17% 50% 33%;
 }
 
 .title {
@@ -109,44 +115,74 @@ const enterprise = ref(
   margin-left: 1.5vh;
   font-size: 3vh;
   display: inline-block; /* 设置为内联块级元素 */
-  border: 1px solid rgba(255, 255, 255, 0.8); /* 可选：添加边框以便观察 */
-  padding: 10px; /* 可选：添加内边距 */
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  padding: 10px;
   white-space: nowrap; /* 防止文字换行 */
 }
 
-.enterprise-image {
-  border: 1px solid rgba(255, 255, 255, 0.8); /* 可选：添加边框以便观察 */
+.top-content {
+  margin-top: -5vh;
+  display: grid;
+  grid-template-columns: 17% 50% 33%;
+}
 
+.enterprise-image {
+  border: 1px solid rgba(255, 255, 255, 0.8);
 }
 
 .enterprise-information {
-  //background-color: red;
   display: grid;
   grid-template-rows: 10vh 13vh;
 }
 
+.enterprise-score {
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/*标签*/
 .enterprise-information-tag {
   height: 12vh;
   width: 55vh;
   display: flex;
-  flex-wrap:wrap; /* 允许标签换行 */
+  flex-wrap: wrap; /* 允许标签换行 */
   justify-content: flex-start; /* 标签从左开始排列 */
-  border: 1px solid rgba(255, 255, 255, 0.8); /* 可选：添加边框以便观察 */
-
+  border: 1px solid rgba(255, 255, 255, 0.8);
 }
+
 .el-tag {
   margin: 5px; /* 添加一些外边距以增加间距 */
 }
 
-.enterprise-score {
-  border: 1px solid rgba(255, 255, 255, 0.8); /* 可选：添加边框以便观察 */
-
+.mid-content {
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  color: white;
+  margin-left: 10%;
+  display: grid;
+  width: 80%;
+  justify-content: space-evenly;
+  grid-template-columns: 50vh 20vh 20vh;
+  /*  gap: 10px; !* 定义网格间距 *!*/
 }
 
+.mid-information {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.down-content {
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  display: grid;
+  grid-template-rows: 8vh 41.5vh;
+}
 
 .el-menu-demo {
-  margin-left: 5%;
+  border: 1px solid rgba(255, 255, 255, 0.8);
   width: 90%;
+  margin-left: 5%;
   justify-content: center;
+
 }
+
+
 </style>

@@ -13,6 +13,10 @@ import EnterpriseInfo from "../components/enterprise/interpriseinfo.vue"
 // 异步 子级路由
 const Company = () => import('../components/management/enterprisemanagement/enterprisemanagement.vue')
 const Admin = () => import('../components/management/adminmanagement/adminmanagement.vue')
+const Commerce = () => import('../components/enterprise/commerce/commerce.vue')
+// const Admin = () => import('../components/management/adminmanagement/adminmanagement.vue')
+// const Admin = () => import('../components/management/adminmanagement/adminmanagement.vue')
+// const Admin = () => import('../components/management/adminmanagement/adminmanagement.vue')
 
 
 const constantRoutes = [
@@ -39,6 +43,7 @@ const constantRoutes = [
     {
         path: '/management',
         component: Management,
+        redirect: '/management/user',
         children: [
             {
                 path: 'user',
@@ -63,7 +68,25 @@ const constantRoutes = [
     },
     {
         path:'/enterprise_detail',
-        component: EnterpriseInfo
+        component: EnterpriseInfo,
+        redirect: '/enterprise_detail/commerce',
+        children: [
+            {
+                path: 'commerce',
+                name: 'Commerce',
+                component: Commerce,
+            },
+            {
+                path: 'company',
+                name: 'CompanyManagement',
+                component: Company
+            },
+            {
+                path: 'admin',
+                name: 'AdminManagement',
+                component: Admin
+            },
+        ]
     },
 ];
 
