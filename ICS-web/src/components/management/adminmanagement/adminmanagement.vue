@@ -62,7 +62,7 @@ function handleAdminData(){
 watch(tableData,getData)
 
 onMounted( () => {
-handleAdminData()
+// handleAdminData()
 
 })
 

@@ -32,7 +32,7 @@ onMounted(()=>{
   const option={
     title:[
       {
-        text: '上市企业公司业绩',
+        text: '产业内上市企业公司业绩',
         textStyle:{
           color:'#ffffff'
         }
@@ -56,15 +56,15 @@ onMounted(()=>{
         itemStyle:{
             color: function (params){
               let colorList =[
+                '#43ef7f',
+                '#ca8622',
+                '#e04a20',
+                '#1a5bdc',
                 '#ee1f1b',
                 '#2a8bd2',
                 '#32d0e5',
                 '#ea5727',
                 '#3bee9b',
-                '#43ef7f',
-                '#ca8622',
-                '#e04a20',
-                '#1a5bdc',
                 '#09639d',
                 '#686b70'
               ]
