@@ -4,10 +4,9 @@ import com.team.domain.EnterpriseBasic;
 import com.team.management.domain.ResponseResult.EnterpriseResponseResult;
 import com.team.management.domain.pojo.AddEnterprise;
 import com.team.management.service.EntepriseService;
+import org.apache.ibatis.annotations.Delete;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -41,6 +40,14 @@ public class EnterpriseController {
     public EnterpriseResponseResult addEnterprise(
             @RequestBody AddEnterprise addEnterprise){
         return entepriseService.AddEnterprise(addEnterprise);
+    }
+
+    //删除企业
+    @DeleteMapping("/delEnterprise")
+    public EnterpriseResponseResult delEnterprise(
+            @RequestParam(name = "enterprise") String enterpriseName){
+        return entepriseService.delEnterprise(enterpriseName);
+
     }
 
 

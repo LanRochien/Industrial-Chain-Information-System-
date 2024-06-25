@@ -123,4 +123,18 @@ public class EnterpriseServiceImpl
         return new EnterpriseResponseResult(200,"成功",addEnterprise);
 
     }
+
+    @Override
+    public EnterpriseResponseResult delEnterprise(String enterpriseName) {
+
+        //通过企业名查询企业类
+        QueryWrapper queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("enterprise_name",enterpriseName);
+        EnterpriseBasic enterpriseBasic = enterpriseMapper.selectOne(queryWrapper);
+
+        enterpriseMapper.deleteById(enterpriseBasic.getEnterpriseId());
+
+
+        return new EnterpriseResponseResult(200,"删除成功");
+    }
 }

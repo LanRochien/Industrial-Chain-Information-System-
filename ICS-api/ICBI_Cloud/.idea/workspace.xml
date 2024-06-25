@@ -4,15 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a2e2857e-0c0d-434a-8edd-748b82588b40" name="变更" comment="filter修改">
-      <change afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/pojo/Industry.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/pojo/Industry_Enterprise.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/mapper/IndustryMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/mapper/IndustryName_EnterpriseNameMappper.java" afterDir="false" />
+    <list default="true" id="a2e2857e-0c0d-434a-8edd-748b82588b40" name="变更" comment="企业增加修改完成，增加产业名">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/pojo/AddEnterprise.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/pojo/AddEnterprise.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/controller/EnterpriseController.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/controller/EnterpriseController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/EntepriseService.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/EntepriseService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/EnterpriseServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/EnterpriseServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/domain/pojo/AddEnterprise.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/domain/pojo/AddEnterprise.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/controller/EnterpriseController.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/controller/EnterpriseController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/EntepriseService.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/EntepriseService.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/impl/EnterpriseServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/impl/EnterpriseServiceImpl.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -59,6 +57,9 @@
     <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
     <property name="settings.editor.selected.configurable" value="preferences.pluginManager" />
+  </component>
+  <component name="ReactorSettings">
+    <option name="notificationShown" value="true" />
   </component>
   <component name="RecentsManager">
     <key name="CopyClassDialog.RECENTS_KEY">
@@ -150,7 +151,7 @@
       <option name="presentableId" value="Default" />
       <updated>1719318074665</updated>
       <workItem from="1719318082070" duration="33000" />
-      <workItem from="1719326888701" duration="6299000" />
+      <workItem from="1719326888701" duration="9768000" />
     </task>
     <task id="LOCAL-00003" summary="filter修改">
       <created>1719328994138</created>
@@ -159,7 +160,21 @@
       <option name="project" value="LOCAL" />
       <updated>1719328994138</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="企业增加修改完成，增加产业名">
+      <created>1719333307478</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1719333307478</updated>
+    </task>
+    <task id="LOCAL-00005" summary="企业增加修改完成，增加产业名">
+      <created>1719333383470</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1719333383470</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -170,7 +185,19 @@
       <map>
         <entry key="MAIN">
           <value>
-            <State />
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="origin/management" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
           </value>
         </entry>
       </map>
@@ -179,7 +206,8 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="企业详情服务，获取企业列表实现，后台管理服务，添加企业待修改" />
     <MESSAGE value="filter修改" />
-    <option name="LAST_COMMIT_MESSAGE" value="filter修改" />
+    <MESSAGE value="企业增加修改完成，增加产业名" />
+    <option name="LAST_COMMIT_MESSAGE" value="企业增加修改完成，增加产业名" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -193,6 +221,16 @@
           <url>file://$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/service/Impl/EnterpriseServiceImpl.java</url>
           <line>47</line>
           <option name="timeStamp" value="25" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/EnterpriseServiceImpl.java</url>
+          <line>129</line>
+          <option name="timeStamp" value="26" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/management-service/src/main/java/com/team/management/controller/EnterpriseController.java</url>
+          <line>47</line>
+          <option name="timeStamp" value="27" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

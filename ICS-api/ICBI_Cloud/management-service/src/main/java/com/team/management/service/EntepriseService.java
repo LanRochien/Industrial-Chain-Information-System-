@@ -9,4 +9,6 @@ import com.team.management.domain.pojo.AddEnterprise;
 
 public interface EntepriseService extends IService<EnterpriseBasic> {
     EnterpriseResponseResult AddEnterprise(AddEnterprise addEnterprise) ;
+
+    EnterpriseResponseResult delEnterprise(String enterpriseName);
 }
