@@ -1,4 +1,4 @@
-package com.team.management.domain;
+package com.team.management.domain.ResponseRusult;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonInclude;

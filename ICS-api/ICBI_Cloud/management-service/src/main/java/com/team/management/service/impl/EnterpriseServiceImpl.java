@@ -1,11 +1,18 @@
 package com.team.management.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.team.domain.EnterpriseBasic;
+import com.team.management.domain.ResponseRusult.EnterpriseResponseResult;
+import com.team.management.domain.pojo.AddEnterprise;
+import com.team.management.domain.pojo.Tag;
 import com.team.management.mapper.EnterpriseMapper;
+import com.team.management.mapper.TagMapper;
 import com.team.management.service.EntepriseService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 /**
  * 名称EntepriseServiceImpl
@@ -23,6 +30,60 @@ public class EnterpriseServiceImpl
     @Autowired
     private EnterpriseMapper enterpriseMapper;
 
+    @Autowired
+    private TagMapper tagMapper;
 
 
+
+    @Override
+    public EnterpriseResponseResult AddEnterprise(AddEnterprise addEnterprise) {
+
+
+        // 创建 EnterpriseBasic 对象
+        EnterpriseBasic enterpriseBasic = new EnterpriseBasic();
+        enterpriseBasic.setEnterpriseName(addEnterprise.getEnterpriseName());
+        enterpriseBasic.setEnterprisePhone(addEnterprise.getEnterprisePhone());
+        enterpriseBasic.setEnterpriseEmail(addEnterprise.getEnterpriseEmail());
+        enterpriseBasic.setEnterpriseWebsite(addEnterprise.getEnterpriseWebsite());
+        enterpriseBasic.setEnterpriseAddress(addEnterprise.getEnterpriseAddress());
+        enterpriseBasic.setEnterprisePerson(addEnterprise.getEnterprisePerson());
+        enterpriseBasic.setEnterprisePatent(addEnterprise.getEnterprisePatent());
+        enterpriseBasic.setEnterpriseOutput(addEnterprise.getEnterpriseOutput());
+        enterpriseBasic.setEnterprisePerformance(addEnterprise.getEnterprisePerformance());
+        enterpriseBasic.setEnterpriseMarketvalue(addEnterprise.getEnterpriseMarketvalue());
+
+        //enterpriseRateing企业评分先写为0
+        enterpriseBasic.setEnterpriseRating(0);
+
+        //enterpriseAppears是否上市，先全部置为待修改
+        enterpriseBasic.setEnterpriseAppear("待修改");
+
+        //packaging_project包装项目，先置为null
+        enterpriseBasic.setPackagingProject(null);
+
+        //判断是否已经存在一个相同的企业，即企业名不能重复
+        QueryWrapper<EnterpriseBasic> wrapper = new QueryWrapper<>();
+        wrapper.eq("enterprise_name",enterpriseBasic.getEnterpriseName());
+        if(count(wrapper) > 0){
+            //已经存在
+            return new EnterpriseResponseResult(-1,"添加失败，企业已存在");
+        }
+
+
+        // 保存 EnterpriseBasic 数据
+        enterpriseMapper.insert(enterpriseBasic);
+
+        // 获取新插入的 enterpriseId
+        Integer enterpriseId = enterpriseBasic.getEnterpriseId();
+
+        // 处理 tags
+        List<Tag> tagList = addEnterprise.getTagList();
+        for (Tag tag : tagList) {
+            tag.setEnterpriseId(enterpriseId);
+            tagMapper.insert(tag);
+        }
+        //成功时返回添加的企业信息
+        return new EnterpriseResponseResult(200,"成功",addEnterprise);
+//        return null;
+    }
 }

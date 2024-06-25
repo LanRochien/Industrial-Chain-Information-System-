@@ -16,15 +16,6 @@ const industrychainName=chainName
 const leadingEnterprisesTableData = ref([]);
 const valueRankTableData = ref([]);
 
-
-
-console.log(leadingEnterprisesTableData);
-
-
-
-
-console.log(valueRankTableData);
-
 // 设置斑马线
 const tableRowClassName = ({row, rowIndex}) => {
   if (rowIndex % 2 == 0) {
@@ -232,7 +223,7 @@ async function fetchData(){
             <div class="recommend-rank-title">企业市值排名列表</div>
           </div>
           <div class="recommend-rank-table">
-            <el-table size="small" height="32vh" :data="valueRankTableData" :row-class-name="tableRowClassName" @cell-click="handleRowClick">
+            <el-table size="small" height="32vh" :data="valueRankTableData" :row-class-name="tableRowClassName" @row-click="handleRowClick">
               <el-table-column width="40vh" prop="rank" label="排名"/>
               <el-table-column width="100vh" prop="name" label="企业名"/>
               <el-table-column width="130vh" prop="industry" label="相关产业"/>
