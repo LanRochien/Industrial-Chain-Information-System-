@@ -14,6 +14,7 @@ com\team\user\service\impl\AdminLoginServiceImpl.class
 com\team\user\service\User_LoginService.class
 com\team\user\controller\Admin_LoginController.class
 com\team\user\service\impl\UserLoginServiceImpl.class
+com\team\user\handler\CustomErrorHandler.class
 com\team\user\utils\JwtUtil.class
 com\team\user\utils\RedisCache.class
 com\team\user\service\impl\UserDetailServiceImpl.class

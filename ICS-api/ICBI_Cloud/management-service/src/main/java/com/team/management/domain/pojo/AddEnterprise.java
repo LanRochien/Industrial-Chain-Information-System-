@@ -56,6 +56,9 @@ public class AddEnterprise {
 
     @JsonProperty("status")
     private String enterpriseAppear;
+
+//    @JsonProperty("industryName")
+//    private String industryName;
 //
 //
 //    private String packagingProject;

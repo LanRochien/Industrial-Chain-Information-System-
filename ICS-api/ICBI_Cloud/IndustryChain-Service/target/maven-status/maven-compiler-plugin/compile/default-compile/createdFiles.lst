@@ -4,6 +4,7 @@ com\team\chain\domain\result\IndustryESResult.class
 com\team\chain\domain\result\IndustryTotalResult.class
 com\team\chain\controller\HelloController.class
 com\team\chain\config\SecurityConfig.class
+com\team\chain\handler\CustomErrorHandler.class
 com\team\chain\filter\JwtAuthenticationTokenFilter.class
 com\team\chain\ChainApplication.class
 com\team\chain\mapper\IndustryMapper.class
