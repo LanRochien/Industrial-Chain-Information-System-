@@ -1,93 +1,9 @@
 <script setup>
 import {ref, onMounted, reactive, watch} from "vue";
 import {ElInput} from 'element-plus'
+import axios from '../../../api/api.js'
 const ruleFormRef = ref();
-const tableData = ref([
-  {
-    id: '0',
-    userName: '11111',
-    password: '111111',
-    expiration: '11111',
-    type: '1',
-  },
-  {
-    id: '1',
-    userName: '11111',
-    password: '111111',
-    expiration: '11111',
-    type: '111',
-  },
-  {
-    id: '2',
-    userName: '11111',
-    password: '111111',
-    expiration: '11111',
-    type: '1111',
-  },
-  {
-    id: '3',
-    userName: '11111',
-    password: '111111',
-    expiration: '11111',
-    type: '1111',
-  },
-  {
-    id: '4',
-    userName: '11111',
-    password: '111111',
-    expiration: '11111',
-    type: '1111',
-  },
-  {
-    id: '5',
-    userName: '11111',
-    password: '111111',
-    expiration: '11111',
-    type: '1111',
-  },
-  {
-    id: '6',
-    userName: '11111',
-    password: '111111',
-    expiration: '11111',
-    type: '1111',
-  },
-  {
-    id: '7',
-    userName: '11111',
-    password: '111111',
-    expiration: '11111',
-    type: '1111',
-  },
-  {
-    id: '8',
-    userName: '11111',
-    password: '111111',
-    expiration: '11111',
-    type: '1111',
-  },
-  {
-    id: '9',
-    userName: '11111',
-    password: '111111',
-    expiration: '11111',
-    type: '111',
-  },
-  {
-    id: '10',
-    userName: '11111',
-    password: '111111',
-    expiration: '11111',
-    type: '111',
-  },
-  {
-    id: '10',
-    userName: '2',
-    password: '111111',
-    expiration: '11111',
-    type: '111',
-  },
-]);
+const tableData = ref([]);
 
 // 列表分页
 const currentTableData = ref([])  //当前列表数据
@@ -96,7 +12,9 @@ const pageSize = 9;
 const totalItems = ref(tableData.value.length) //数据总条数
 const tables = ref([])
 
+
 //页码变化
+
 const handleCurrentChange = page => {
   currentPage.value = page;
   let index = pageSize * (page - 1);
@@ -113,7 +31,7 @@ const handleCurrentChange = page => {
 }
 
 // 获取数据
-const getData = async () => {
+const getData =  () => {
   for (let i = 0; i < pageSize; i++) {
     if (tableData.value[i]) {
       tables.value.push(tableData.value[i]);
@@ -121,8 +39,26 @@ const getData = async () => {
   }
   currentTableData.value = tables.value;
 }
-onMounted(async () => {
-  getData();
+function handleUserData(){
+  let tempTableData=[]
+  axios({
+    method:'get',
+    url:'/api/manage/getUser'
+  }).then((res)=>{
+
+    for (let item of res.data.data){
+      tempTableData.push(item)
+    }
+    tableData.value=tempTableData
+  })
+
+
+}
+
+watch(tableData,getData)
+
+onMounted( () => {
+  handleUserData()
 })
 
 
