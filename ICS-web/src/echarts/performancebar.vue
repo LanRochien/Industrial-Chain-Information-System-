@@ -1,34 +1,13 @@
 <script setup>
 import {  onMounted,ref ,watch} from "vue";
 import echarts from "./echarts.js";
+import {chainName,part} from "../components/selector/index.js";
 
 const perBar=ref()
-const industry=ref([])
-const performanceValue=ref([])
-let performanceBarCharts
-
-const data=defineProps(['data'])
-
-function getTableData(){
-  performanceValue.value=data.data.count
-  industry.value=data.data.name
-}
-function tableRefresher(){
-  getTableData()
-  performanceBarCharts.setOption({
-    xAxis:{
-      data: industry.value
-    },
-    series:[
-      {
-        data:performanceValue.value
-      }
-    ]
-  })
-}
-watch(data,tableRefresher)
+const industry=ref(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'])
+const performanceValue=ref([120, 200, 150, 80, 70, 110, 130])
 onMounted(()=>{
-  performanceBarCharts=echarts.init(perBar.value)
+  const performanceBarCharts=echarts.init(perBar.value)
   const option={
     title:[
       {
@@ -38,33 +17,29 @@ onMounted(()=>{
         }
       }
     ],
-    textStyle:{
-      color:'#ffffff'
-
-    },
     xAxis: {
       type: 'category',
-      data: []
+      data: industry.value
     },
     yAxis: {
       type: 'value'
     },
     series: [
       {
-        data: [],
+        data: performanceValue.value,
         type: 'bar',
         itemStyle:{
             color: function (params){
               let colorList =[
-                '#43ef7f',
-                '#ca8622',
-                '#e04a20',
-                '#1a5bdc',
                 '#ee1f1b',
                 '#2a8bd2',
                 '#32d0e5',
                 '#ea5727',
                 '#3bee9b',
+                '#43ef7f',
+                '#ca8622',
+                '#e04a20',
+                '#1a5bdc',
                 '#09639d',
                 '#686b70'
               ]

@@ -106,8 +106,8 @@ const submitForm = (formEl,role) => {
         url: '/api/admin/login',
         data: data
       }).then((response) => {
-
-        console.log(response.data)
+        //   if(res.data.)
+        // console.log(response.data)
       })
     }
     } else {
