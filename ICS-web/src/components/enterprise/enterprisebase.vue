@@ -2,7 +2,6 @@
 import Header from '../header/header.vue'
 import IndustrySelector from "../industryanalysis/industryselector/industryselector.vue";
 import {ref ,watch} from 'vue'
-import {chainName,part} from "../selector/index.js";
 
 const searchKey=ref()
 const enterpriseNum=ref('123')

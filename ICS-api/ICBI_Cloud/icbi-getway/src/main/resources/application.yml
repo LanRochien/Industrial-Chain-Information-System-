@@ -21,7 +21,12 @@ spring:
         uri: lb://recommend-service #⽬标服务地址
         predicates: #路由条件
           - Path=/api/recommend/**
-      - id: management-service
+      - id: management-service #后台管理服务
         uri: lb://management-service
         predicates:
           - Path=/api/manage/**
+      - id: enterpriseDetails-service #企业详情服务
+        uri: lb://enterpriseDetails-service
+        predicates:
+          - Path=/api/enterprise/**
+

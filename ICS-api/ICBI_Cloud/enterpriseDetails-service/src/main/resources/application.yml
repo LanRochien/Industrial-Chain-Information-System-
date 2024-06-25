@@ -1,0 +1,34 @@
+spring:
+  datasource:
+    url: jdbc:mysql://47.121.123.45:3306/my_db?characterEncoding=utf-8&serverTimezone=UTC
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  redis:
+    host: 47.121.123.45
+    port: 6379
+    password: 1234
+    ssl: false # 如果使用非加密连接，设置为false。如果使用TLS加密连接，设置为true。
+    database: 0 # 可选，指定默认的Redis数据库编号
+    timeout: 2000 # 可选，连接超时时间，单位毫秒
+    jedis:
+      pool:
+        max-active: 8 # 可选，连接池最大连接数
+        max-idle: 8 # 可选，连接池最大空闲连接数
+        min-idle: 0 # 可选，连接池最小空闲连接数
+        max-wait: -1 # 可选，连接池最大等待时间，单位毫秒，-1表示无限等待
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 47.121.123.45:8848
+  application:
+    name: enterpriseDetails-service
+
+server:
+  port: 8090
+
+mybatis-plus: #配置打印Mybatis日志
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true #配置驼峰自动转换
+

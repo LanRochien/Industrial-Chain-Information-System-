@@ -26,12 +26,12 @@ public class EnterpriseController {
     private EntepriseService entepriseService;
 
 
+
     //获取全部企业的基本信息
     @RequestMapping("/getEnterprise")
     public List<EnterpriseBasic> getAllEnterprise(){
         return entepriseService.list();
     }
-
 
 
 }

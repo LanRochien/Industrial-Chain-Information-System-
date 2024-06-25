@@ -1,45 +1,27 @@
 <script setup>
 
-import {watch ,ref} from "vue";
-import {chainName, part} from "../../selector/index.js";
+import {watch ,ref,onMounted} from "vue";
+import {chainName,industryName} from "../../selector/index.js";
 
-
-const topIndustry = ref([
-  {id: 1, name: 'xxx上游测试xxx'},
-  {id: 2, name: '生物药'},
-  {id: 3, name: '中医药'},
-  {id: 4, name: '化学原料及制剂'},
-  {id: 5, name: '医疗设备'},
-  {id: 6, name: '体外诊断'},
-  {id: 7, name: '医疗耗材'},
-  {id: 1, name: 'xxx上游测试xxx'},
-  {id: 2, name: '生物药'},
-  {id: 3, name: '中医药'},
-  {id: 4, name: '化学原料及制剂'},
-  {id: 5, name: '医疗设备'},
-  {id: 6, name: '体外诊断'},
-  {id: 7, name: '医疗耗材'},
-  {id: 1, name: 'xxx上游测试xxx'},
-  {id: 2, name: '生物药'},
-  {id: 3, name: '中医药'},
-  {id: 4, name: '化学原料及制剂'},
-  {id: 5, name: '医疗设备'},
-  {id: 6, name: '体外诊断'},
-  {id: 7, name: '医疗耗材'},
-]);
-watch(chainName,getChain)
-watch(part,getEnterprise)
-function getChain(chain){
-  chainName.value=chain
-  console.log(chainName)
-
+const parts=defineProps(['top','mid','bottom'])
+const emit = defineEmits(['to-industries'])
+const topIndustry = ref();
+const midIndustry=ref();
+const bottomIndustry=ref();
+watch(parts,getIndustries)
+function getIndustries(){
+  topIndustry.value=parts.top
+  midIndustry.value=parts.mid
+  bottomIndustry.value=parts.bottom
 }
 function getIndustry(industry){
-  console.log(industry)
+  industryName.value=industry
+
 }
-function getEnterprise(part){
-  console.log(part)
-}
+onMounted(()=>{
+  getIndustries()
+})
+
 </script>
 
 <template>
@@ -50,8 +32,8 @@ function getEnterprise(part){
     </div>
     <div class="industry-container">
       <div class="industry-docker">
-        <div class="industry-option" v-for="(item, index) in topIndustry" :key="item.id">
-          <el-button color="#2358b4" size="large" @click="getIndustry(item.name)">{{ item.name }}</el-button>
+        <div class="industry-option" v-for="(item, index) in topIndustry">
+          <el-button color="#2358b4" size="large" @click="$emit('to-industries',item.name)">{{ item.name }}({{item.count}})</el-button>
         </div>
       </div>
     </div>
@@ -62,8 +44,8 @@ function getEnterprise(part){
     </div>
     <div class="industry-container">
       <div class="industry-docker">
-        <div class="industry-option" v-for="(item, index) in topIndustry" :key="item.id">
-          <el-button color="#2358b4" size="large" @click="getIndustry(item.name)">{{ item.name }}</el-button>
+        <div class="industry-option" v-for="(item, index) in midIndustry" >
+          <el-button color="#2358b4" size="large" @click="$emit('to-industries',item.name)">{{ item.name }}({{item.count}})</el-button>
         </div>
       </div>
     </div>
@@ -74,8 +56,8 @@ function getEnterprise(part){
     </div>
     <div class="industry-container">
       <div class="industry-docker">
-        <div class="industry-option" v-for="(item, index) in topIndustry" :key="item.id">
-          <el-button color="#2358b4" size="large" @click="getIndustry(item.name)">{{ item.name }}</el-button>
+        <div class="industry-option" v-for="(item, index) in bottomIndustry" >
+          <el-button color="#2358b4" size="large" @click="$emit('to-industries',item.name)">{{ item.name }}({{item.count}})</el-button>
         </div>
       </div>
     </div>
@@ -103,16 +85,16 @@ function getEnterprise(part){
   overflow: auto;
 }
 /* 自定义滚动条的样式 */
-.industry-container::-webkit-scrollbar ,.evaindustry-docker::-webkit-scrollbar{
+.industry-container::-webkit-scrollbar {
   width: 0.8vh;
 }
 
-.industry-container::-webkit-scrollbar-thumb,.evaindustry-docker::-webkit-scrollbar-thumb{
+.industry-container::-webkit-scrollbar-thumb{
   background: #888;
   border-radius: 5px;
 }
 
-.industry-container::-webkit-scrollbar-thumb:hover,.evaindustry-docker::-webkit-scrollbar-thumb:hover {
+.industry-container::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.6);
 }
 .industry-docker{
