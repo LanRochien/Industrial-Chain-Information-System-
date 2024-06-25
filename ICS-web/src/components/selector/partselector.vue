@@ -1,0 +1,54 @@
+<script setup>
+import {onMounted} from "vue";
+import  {part} from "./index.js";
+
+const parts=[
+  {
+    value:'上游',
+    label:'上游'
+  },
+  {
+    value:'中游',
+    label:'中游'
+  },
+  {
+    value:'下游',
+    label:'下游'
+  },
+]
+
+
+
+  onMounted(()=>{
+  })
+
+</script>
+
+<template>
+  <div class="part-selector">
+    <el-select class="selector"
+               v-model="part"
+               placehoder="Default"
+               size="small"
+               style="width:60px;"
+               >
+      <el-option v-for="data in parts"
+                 :key="data.value"
+                 :label="data.label"
+                 :value="data.value">
+
+      </el-option>
+    </el-select>
+  </div>
+</template>
+
+<style scoped>
+  .part-selector{
+    position: absolute;
+    top: 0;
+    right: 6vh;
+    --el-fill-color-blank: rgba(57, 124, 196,0.8);
+    --el-text-color-regular:#fff;
+    z-index: 99;
+  }
+</style>
