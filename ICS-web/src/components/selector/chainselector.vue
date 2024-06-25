@@ -7,19 +7,22 @@
 
   const chains =[
     {
-      value:'大数据产业',
-      label:'大数据产业'
+      value:'半导体产业链',
+      label:'半导体产业链'
     },
     {
-      value:'电子信息产业',
-      label:'电子信息产业'
+      value:'生物医疗产业链',
+      label:'生物医疗产业链'
+    },
+    {
+      value:'太阳能光伏发电产业链',
+      label:'太阳能光伏发电产业链'
     }
+
   ]
 
 
-  onMounted(()=>{
-    console.log(chainName)
-  })
+
 </script>
 
 <template>

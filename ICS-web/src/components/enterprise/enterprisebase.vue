@@ -1,12 +1,14 @@
 <script setup>
 import Header from '../header/header.vue'
 import IndustrySelector from "../industryanalysis/industryselector/industryselector.vue";
-import {ref ,watch} from 'vue'
-import {chainName,part} from "../selector/index.js";
+import ChainSelector from "../selector/chainselector.vue"
+import {ref ,watch,onMounted} from 'vue'
+import {chainName} from "../selector/index.js";
+import axios from "../../api/api.js";
 
 const searchKey=ref()
-const enterpriseNum=ref('123')
-const enterpriseValue=ref('123')
+const enterpriseNum=ref('0')
+const enterpriseValue=ref('0')
 
 const enterpriseList=ref([
   { name: '13',
@@ -25,18 +27,97 @@ const enterpriseList=ref([
 const enterpriseTable=ref()
 enterpriseTable.value=enterpriseList.value
 
+const topIndustry = ref([]);
+const midIndustry =ref([])
+const bottomIndustry= ref([])
+
 watch(searchKey,()=>{
 
   if (searchKey.value==''){
   enterpriseTable.value=enterpriseList.value
   }
 })
+watch(chainName,updateChain)
+
+function updateChain(){
+  handleIndustries()
+  handleEnterpriseStatistic()
+}
 function doSearch(key){
   let data=enterpriseList.value
 // fliter和正则表达式实现模糊搜索
   let reg=new RegExp(key)
   enterpriseTable.value=data.filter(item => reg.test(item.name))
 }
+function handleIndustry(chain){
+  let buttonList=[]
+
+  if (chain)
+  for (let item in chain){//处理后端map数据
+    let buttonItem={}
+    buttonItem.name = item
+    buttonItem.count = chain[item]
+    buttonList.push(buttonItem)
+  }
+  return buttonList
+}
+function handleIndustries(){
+  let industrychainName=chainName
+
+  // 获取产业链信息
+  axios({
+    method: 'get',
+    url: '/api/industrychain/information',
+    data: industrychainName,
+  }).then((res)=>{
+    if(res){
+      let industry = res.data
+      topIndustry.value = handleIndustry(industry.top[0])
+      midIndustry.value = handleIndustry(industry.mid[0])
+      bottomIndustry.value = handleIndustry(industry.bottom[0])
+    }
+  })
+}
+function handleSwitchIndustry(industry){
+
+  let data={
+    industrychainName:chainName,
+    industryName:industry
+  }
+  axios({
+    method:'get',
+    url:'/api/enterprise/list',
+    data :data,
+  }).then((res)=>{
+  //获取企业列表
+  })
+
+}
+function handleEnterpriseStatistic(){
+
+  axios({
+    method:'get',
+    url:'/api/industry/enterprisestatistics',
+    data:chainName
+  }).then((res)=>{
+      if (res.data){
+        let industry=res.data
+        //企业总数
+        let ecount=0
+        // 产值总数
+        let mcount=0
+        for ( let item of industry){
+          ecount+=item.enterprisetotal
+          mcount+=item.markervaluetotal
+        }
+        enterpriseNum.value=ecount
+        enterpriseValue.value=mcount
+      }
+  })
+}
+onMounted(()=>{
+  updateChain()
+})
 const getRow=(row)=>{
   console.log(row.name)
   return row
@@ -55,12 +136,17 @@ function getIndex(index){
 
 <template>
   <div class="container">
+
     <Header :visible="true">
+      <ChainSelector>
+
+      </ChainSelector>
         企业数据库
     </Header>
     <div class="docker">
       <div class="industry-selector">
-          <IndustrySelector>
+
+          <IndustrySelector :top="topIndustry" :bottom="bottomIndustry" :mid="midIndustry" @to-industries="handleSwitchIndustry">
 
           </IndustrySelector>
       </div>
@@ -208,5 +294,9 @@ function getIndex(index){
 /* // 表格斑马自定义颜色 */
 :deep(.el-table__row.warning-row) {
   background: rgba(19, 56, 100, 0.8);
+}
+.chain-selector{
+  left: unset;
+  right: 78%;
 }
 </style>

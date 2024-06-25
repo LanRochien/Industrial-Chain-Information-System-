@@ -19,7 +19,7 @@ import java.util.List;
  * @datatime:2024-06-24 11:24
  */
 @RestController
-@RequestMapping("/api/admin/manage")
+@RequestMapping("/api/manage")
 public class AdminController {
 
     @Autowired

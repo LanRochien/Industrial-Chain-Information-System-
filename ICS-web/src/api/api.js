@@ -1,4 +1,5 @@
 import axios from 'axios';
+import {Message} from "@element-plus/icons-vue";
 
 
 axios.defaults.baseURL ='https://mock.apipark.cn/m1/4680660-4332085-default'; //配置请求地址
@@ -14,7 +15,6 @@ axios.interceptors.request.use(config => {
     const refreshToken = localStorage.getItem('refreshToken');
 
 
-    console.log('st123',token)
     if (token !== null && token !== undefined && token !== '') {
         config.headers.Authorization = token;
         var host = window.location.host;
@@ -43,7 +43,6 @@ axios.interceptors.response.use(response=> {
 
         // 判断一下响应中是否有 token，如果有就直接使用此 token 替换掉本地的 token。你可以根据你的业务需求自己编写更新 token 的逻辑
         var token = response.data.token;
-        console.log('res',token)
         if (token) {
           // 如果 header 中存在 token，那么触发 refreshToken 方法，替换本地的 token
           $cookies.set('userToken', token);

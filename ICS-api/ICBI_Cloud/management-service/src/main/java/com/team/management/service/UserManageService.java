@@ -10,6 +10,7 @@ package com.team.management.service;
  */
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.team.domain.User;
+import com.team.management.domain.ManageResponseResult;
 
 
 public interface UserManageService extends IService<User> {
@@ -17,12 +18,12 @@ public interface UserManageService extends IService<User> {
 
 
     // 添加用户
-    boolean addUser(User user);
+    ManageResponseResult addUser(User user);
 
     // 删除用户
-    boolean removeUser(Integer userId);
+    ManageResponseResult removeUser(Integer userId);
 
     // 更新用户
-    boolean updateUser(User user);
+    ManageResponseResult updateUser(User user);
 }
 
