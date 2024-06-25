@@ -36,33 +36,33 @@ const handleCurrentChange = page => {
 }
 
 // 获取数据
-const getData = async () => {
-  for (let i = 0; i < pageSize; i++) {
-    if (tableData.value[i]) {
-
-      tables.value.push(tableData.value[i])
-    }
-  }
-  currentTableData.value = tables.value
-}
-function handleAdminData(){
-  let tempTableData=[]
-  axios({
-    method:'get',
-    url:'/api/manage/getAdmin'
-  }).then((res)=>{
-
-    for (let item of res.data.data){
-      tempTableData.push(item)
-    }
-    tableData.value=tempTableData
-  })
-}
-
-watch(tableData,getData)
+// const getData = async () => {
+//   for (let i = 0; i < pageSize; i++) {
+//     if (tableData.value[i]) {
+//
+//       tables.value.push(tableData.value[i])
+//     }
+//   }
+//   currentTableData.value = tables.value
+// }
+// function handleAdminData(){
+//   let tempTableData=[]
+//   axios({
+//     method:'get',
+//     url:'/api/manage/getAdmin'
+//   }).then((res)=>{
+//
+//     for (let item of res.data.data){
+//       tempTableData.push(item)
+//     }
+//     tableData.value=tempTableData
+//   })
+// }
+//
+// watch(tableData,getData)
 
 onMounted( () => {
-handleAdminData()
+// handleAdminData()
 
 })
 

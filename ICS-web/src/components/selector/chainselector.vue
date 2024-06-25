@@ -17,9 +17,7 @@
   ]
 
 
-  onMounted(()=>{
-    console.log(chainName)
-  })
+
 </script>
 
 <template>
