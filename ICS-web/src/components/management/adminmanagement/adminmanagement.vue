@@ -62,8 +62,7 @@ function handleAdminData(){
 watch(tableData,getData)
 
 onMounted( () => {
-// handleAdminData()
-
+handleAdminData()
 })
 
 // 下面为增加、编辑弹窗

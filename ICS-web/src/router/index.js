@@ -76,16 +76,16 @@ const constantRoutes = [
                 name: 'Commerce',
                 component: Commerce,
             },
-            {
-                path: 'company',
-                name: 'CompanyManagement',
-                component: Company
-            },
-            {
-                path: 'admin',
-                name: 'AdminManagement',
-                component: Admin
-            },
+            // {
+            //     path: 'company',
+            //     name: 'CompanyManagement',
+            //     component: Company
+            // },
+            // {
+            //     path: 'admin',
+            //     name: 'AdminManagement',
+            //     component: Admin
+            // },
         ]
     },
 ];
