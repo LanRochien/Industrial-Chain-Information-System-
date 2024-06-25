@@ -1,32 +1,57 @@
 <script setup>
 import {  onMounted,ref ,watch} from "vue";
 import echarts from "./echarts.js";
-import {chainName,part} from "../components/selector/index.js";
 
 const perBar=ref()
-const industry=ref(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'])
-const performanceValue=ref([120, 200, 150, 80, 70, 110, 130])
+const industry=ref([])
+const performanceValue=ref([])
+let performanceBarCharts
+
+const data=defineProps(['data'])
+
+function getTableData(){
+  performanceValue.value=data.data.count
+  industry.value=data.data.name
+}
+function tableRefresher(){
+  getTableData()
+  performanceBarCharts.setOption({
+    xAxis:{
+      data: industry.value
+    },
+    series:[
+      {
+        data:performanceValue.value
+      }
+    ]
+  })
+}
+watch(data,tableRefresher)
 onMounted(()=>{
-  const performanceBarCharts=echarts.init(perBar.value)
+  performanceBarCharts=echarts.init(perBar.value)
   const option={
     title:[
       {
-        text: '产业内上市企业公司业绩',
+        text: '上市企业公司业绩',
         textStyle:{
           color:'#ffffff'
         }
       }
     ],
+    textStyle:{
+      color:'#ffffff'
+
+    },
     xAxis: {
       type: 'category',
-      data: industry.value
+      data: []
     },
     yAxis: {
       type: 'value'
     },
     series: [
       {
-        data: performanceValue.value,
+        data: [],
         type: 'bar',
         itemStyle:{
             color: function (params){
