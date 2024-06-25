@@ -9,8 +9,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
 * @author 李政
@@ -54,7 +56,15 @@ public class EnterpriseBasicServiceImpl extends ServiceImpl<EnterpriseBasicMappe
     @Override
     public List<EnterpriseResult> GetEnterpriseMarkValue(String industrychainName) {
         List<EnterpriseResult> enterpriseBasicList = enterpriseBasicMapper.GetEnterpriseMarkValue(industrychainName);
-        return enterpriseBasicList;
+
+        //将enterprisemarketvalue转成Integer进行降序排序
+        List<EnterpriseResult>  sortedList  =  enterpriseBasicList.stream()
+                .sorted(Comparator.comparing(
+                        enterprise -> Integer.parseInt(enterprise.getEnterpriseMarketvalue()),
+                        Comparator.reverseOrder()))
+                .collect(Collectors.toList());
+        //sortedList.forEach(System.out::println);
+        return sortedList;
 
     }
 

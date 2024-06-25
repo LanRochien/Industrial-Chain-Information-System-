@@ -55,4 +55,10 @@ public class RecommendController {
          return enterpriseBasicService.GetEnterpriseLeader(industrychainName);
     }
 
+    //获取上市公司业绩
+    //@GetMapping("")
+    public void GetAppearPerformance(){
+
+    }
+
 }
