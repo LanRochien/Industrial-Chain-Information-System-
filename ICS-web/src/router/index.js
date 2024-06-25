@@ -14,9 +14,9 @@ import EnterpriseInfo from "../components/enterprise/interpriseinfo.vue"
 const Company = () => import('../components/management/enterprisemanagement/enterprisemanagement.vue')
 const Admin = () => import('../components/management/adminmanagement/adminmanagement.vue')
 const Commerce = () => import('../components/enterprise/commerce/commerce.vue')
-// const Admin = () => import('../components/management/adminmanagement/adminmanagement.vue')
-// const Admin = () => import('../components/management/adminmanagement/adminmanagement.vue')
-// const Admin = () => import('../components/management/adminmanagement/adminmanagement.vue')
+const Core = () => import('../components/enterprise/core/core.vue')
+const Property = () => import('../components/enterprise/property/property.vue')
+const Warp = () => import('../components/enterprise/warp/warp.vue')
 
 
 const constantRoutes = [
@@ -63,11 +63,11 @@ const constantRoutes = [
         ]
     },
     {
-        path:'/enterprise_base',
+        path: '/enterprise_base',
         component: EnterpriseBase
     },
     {
-        path:'/enterprise_detail',
+        path: '/enterprise_detail',
         component: EnterpriseInfo,
         redirect: '/enterprise_detail/commerce',
         children: [
@@ -76,16 +76,21 @@ const constantRoutes = [
                 name: 'Commerce',
                 component: Commerce,
             },
-            // {
-            //     path: 'company',
-            //     name: 'CompanyManagement',
-            //     component: Company
-            // },
-            // {
-            //     path: 'admin',
-            //     name: 'AdminManagement',
-            //     component: Admin
-            // },
+            {
+                path: 'core',
+                name: 'Core',
+                component: Core
+            },
+            {
+                path: 'property',
+                name: 'Property',
+                component: Property
+            },
+            {
+                path: 'warp',
+                name: 'Warp',
+                component: Warp
+            },
         ]
     },
 ];

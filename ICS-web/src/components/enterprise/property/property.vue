@@ -1,11 +1,79 @@
 <script setup>
+import {ref} from "vue";
+
+const propertyTableData = ref([
+  {
+    id:'1',
+    name:'原神',
+    type:'发明专利',
+    status:'公开',
+    inventor:'林某年',
+    configuration:'HTj2534679812312'
+  },
+  {
+    id:'2',
+    name:'崩坏星穹铁道',
+    type:'发明专利',
+    status:'公开',
+    inventor:'林某年',
+    configuration:'HTj4488425865312'
+  }
+]);
+
+// 设置斑马线
+const tableRowClassName = ({row, rowIndex}) => {
+  if (rowIndex % 2 == 0) {
+    return "";
+  } else {
+    return "warning-row";
+  }
+};
 
 </script>
 
 <template>
-
+  <div class="container">
+    <div class="table-background">
+      <el-table size="small" :data="propertyTableData"
+                :row-class-name="tableRowClassName"
+                style="font-size: 2vh; height: 100%;width:95%; padding-top: 1vh; margin: 0 auto">
+        <el-table-column width="120vh" prop="id" label="序号"/>
+        <el-table-column width="300vh" prop="name" label="专利名称"/>
+        <el-table-column width="200vh" prop="type" label="专利类型"/>
+        <el-table-column width="200vh" prop="status" label="专利状态"/>
+        <el-table-column width="240vh" prop="inventor" label="发明人"/>
+        <el-table-column width="400vh" prop="configuration" label="申请号"/>
+      </el-table>
+    </div>
+  </div>
 </template>
 
 <style scoped>
+.container {
+  height: 100%;
+}
 
+.table-background {
+  background-color: rgba(255, 255, 255, 0.1);
+  margin: 0 auto;
+  height: 100%;
+  width: 90%;
+}
+
+.el-table {
+  --el-table-border-color: transparent;
+  --el-table-border: none;
+  --el-table-text-color: rgba(255, 255, 255, 1);
+  --el-table-header-text-color: rgba(255, 255, 255, 1);
+  --el-table-row-hover-bg-color: rgba(255, 255, 255, 0.1);
+  --el-table-header-bg-color: rgba(19, 56, 100, 0.5);
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: rgba(0, 0, 0, 0);
+}
+
+
+/* // 表格斑马自定义颜色 */
+:deep(.el-table__row.warning-row) {
+  background: rgba(19, 56, 100, 0.5);
+}
 </style>
