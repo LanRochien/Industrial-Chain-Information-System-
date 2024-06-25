@@ -1,11 +1,9 @@
 package com.team.management.controller;
 
 import com.team.domain.User;
-import com.team.management.domain.ManageResponseResult;
+import com.team.management.domain.ResponseRusult.ManageResponseResult;
 import com.team.management.service.UserManageService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;

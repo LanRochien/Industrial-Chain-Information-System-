@@ -1,7 +1,12 @@
-package com.team.management.domain;
+package com.team.management.domain.ResponseRusult;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.team.domain.EnterpriseBasic;
+import com.team.management.domain.pojo.AddEnterprise;
+import com.team.management.domain.pojo.Tag;
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,6 +21,8 @@ import java.util.List;
  */
 
 @Data
+//确保只有非 null 的字段被序列化到 JSON 中。
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class EnterpriseResponseResult<T>{
 
     private Integer enterpriseId;
@@ -52,12 +59,17 @@ public class EnterpriseResponseResult<T>{
 
     private String msg;
 
-    List<T>  enterpriseBasicList = new ArrayList<>();
 
-    public EnterpriseResponseResult() {
-        // 无参构造函数
-        this.enterpriseBasicList = new ArrayList<>();
-    }
+    private List<T>  enterpriseBasicList ;
+
+
+    private EnterpriseBasic enterpriseBasic ;
+
+
+    private AddEnterprise addEnterprise ;
+
+
+    private List<Tag> tagList ;
 
     public EnterpriseResponseResult(Integer code, String msg,
                                     List<T> enterpriseBasicList){
@@ -68,5 +80,16 @@ public class EnterpriseResponseResult<T>{
 
     }
 
+    public EnterpriseResponseResult(Integer code,String msg,AddEnterprise addEnterprise){
+        this.code = code;
+        this.msg = msg;
+        this.addEnterprise = addEnterprise;
 
+    }
+
+
+    public EnterpriseResponseResult(Integer code, String msg) {
+        this.code = code;
+        this.msg = msg;
+    }
 }

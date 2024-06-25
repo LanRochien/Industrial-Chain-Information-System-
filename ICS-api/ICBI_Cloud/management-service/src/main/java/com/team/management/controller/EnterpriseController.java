@@ -1,9 +1,11 @@
 package com.team.management.controller;
 
 import com.team.domain.EnterpriseBasic;
-import com.team.management.domain.EnterpriseResponseResult;
+import com.team.management.domain.ResponseRusult.EnterpriseResponseResult;
+import com.team.management.domain.pojo.AddEnterprise;
 import com.team.management.service.EntepriseService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -31,6 +33,14 @@ public class EnterpriseController {
     @RequestMapping("/getEnterprise")
     public List<EnterpriseBasic> getAllEnterprise(){
         return entepriseService.list();
+    }
+
+
+    //添加企业信息
+    @RequestMapping("/addEnterprise")
+    public EnterpriseResponseResult addEnterprise(
+            @RequestBody AddEnterprise addEnterprise){
+        return entepriseService.AddEnterprise(addEnterprise);
     }
 
 

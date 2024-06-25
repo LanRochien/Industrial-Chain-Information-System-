@@ -5,7 +5,35 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="77e68adb-5d9d-4472-8d26-510e8961c244" name="变更" comment="企业详情微服务框架搭建">
-      <change beforePath="$PROJECT_DIR$/icbi-getway/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/icbi-getway/src/main/resources/application.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/pojo/AddEnterprise.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/pojo/Tag.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/mapper/TagMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/icbi-getway/target/classes/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/icbi-getway/target/classes/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/management-service.iml" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/management-service.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/controller/AdminController.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/controller/AdminController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/controller/EnterpriseController.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/controller/EnterpriseController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/controller/UsersController.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/controller/UsersController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/EnterpriseResponseResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/ResponseRusult/EnterpriseResponseResult.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/ManageResponseResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/ResponseRusult/ManageResponseResult.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/AdminManageService.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/AdminManageService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/EntepriseService.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/EntepriseService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/UserManageService.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/UserManageService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/AdminManageServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/AdminManageServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/EnterpriseServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/EnterpriseServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/UserManagementServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/UserManagementServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/controller/AdminController.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/controller/AdminController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/controller/EnterpriseController.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/controller/EnterpriseController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/controller/UsersController.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/controller/UsersController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/domain/EnterpriseResponseResult.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/domain/ManageResponseResult.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/AdminManageService.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/AdminManageService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/EntepriseService.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/EntepriseService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/UserManageService.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/UserManageService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/impl/AdminManageServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/impl/AdminManageServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/impl/EnterpriseServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/impl/EnterpriseServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/impl/UserManagementServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/impl/UserManagementServiceImpl.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -111,7 +139,7 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.RecommendApplication">
+  <component name="RunManager" selected="Spring Boot.ManagementApplication">
     <configuration default="true" type="JetRunConfigurationType">
       <module name="Industry-spring-cloud-test" />
       <method v="2">
@@ -193,13 +221,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Spring Boot.RecommendApplication" />
+        <item itemvalue="Spring Boot.TokenApplication" />
         <item itemvalue="Spring Boot.GatewayApplication" />
         <item itemvalue="Spring Boot.TokenApplication" />
         <item itemvalue="Spring Boot.RecommendApplication" />
-        <item itemvalue="Spring Boot.TokenApplication" />
-        <item itemvalue="Spring Boot.RecommendApplication" />
-        <item itemvalue="Spring Boot.GatewayApplication" />
-        <item itemvalue="Spring Boot.ChainApplication" />
       </list>
     </recent_temporary>
   </component>
@@ -235,6 +261,7 @@
       <workItem from="1719223885638" duration="8322000" />
       <workItem from="1719235059934" duration="4330000" />
       <workItem from="1719241886942" duration="3255000" />
+      <workItem from="1719282053916" duration="16675000" />
     </task>
     <task id="LOCAL-00001" summary="微服务结构搭建">
       <created>1719041335225</created>
@@ -425,7 +452,7 @@
       <breakpoints>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/management-service/src/main/java/com/team/management/controller/UsersController.java</url>
-          <line>31</line>
+          <line>29</line>
           <option name="timeStamp" value="3" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
@@ -447,6 +474,48 @@
           <url>file://$PROJECT_DIR$/management-service/src/main/java/com/team/management/filter/JwtAuthenticationTokenFilter.java</url>
           <line>41</line>
           <option name="timeStamp" value="15" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/EnterpriseServiceImpl.java</url>
+          <line>42</line>
+          <option name="timeStamp" value="17" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/EnterpriseServiceImpl.java</url>
+          <line>85</line>
+          <option name="timeStamp" value="18" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/EnterpriseServiceImpl.java</url>
+          <line>68</line>
+          <option name="timeStamp" value="19" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-method">
+          <url>file://$PROJECT_DIR$/management-service/src/main/java/com/team/management/controller/EnterpriseController.java</url>
+          <line>40</line>
+          <properties class="com.team.management.controller.EnterpriseController" method="addEnterprise">
+            <option name="EMULATED" value="true" />
+            <option name="WATCH_EXIT" value="false" />
+          </properties>
+          <option name="timeStamp" value="16" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-method">
+          <url>file://$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/ResponseRusult/EnterpriseResponseResult.java</url>
+          <line>82</line>
+          <properties class="com.team.management.domain.ResponseRusult.EnterpriseResponseResult" method="&lt;init&gt;">
+            <option name="EMULATED" value="true" />
+            <option name="WATCH_EXIT" value="false" />
+          </properties>
+          <option name="timeStamp" value="20" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-method">
+          <url>file://$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/ResponseRusult/EnterpriseResponseResult.java</url>
+          <line>90</line>
+          <properties class="com.team.management.domain.ResponseRusult.EnterpriseResponseResult" method="&lt;init&gt;">
+            <option name="EMULATED" value="true" />
+            <option name="WATCH_EXIT" value="false" />
+          </properties>
+          <option name="timeStamp" value="21" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
