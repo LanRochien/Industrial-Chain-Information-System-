@@ -1,12 +1,17 @@
 package com.team.management.service.impl;
 
+import com.alibaba.nacos.shaded.org.checkerframework.checker.units.qual.A;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.team.domain.EnterpriseBasic;
 import com.team.management.domain.ResponseResult.EnterpriseResponseResult;
 import com.team.management.domain.pojo.AddEnterprise;
+import com.team.management.domain.pojo.Industry;
+import com.team.management.domain.pojo.Industry_Enterprise;
 import com.team.management.domain.pojo.Tag;
 import com.team.management.mapper.EnterpriseMapper;
+import com.team.management.mapper.IndustryMapper;
+import com.team.management.mapper.IndustryName_EnterpriseNameMappper;
 import com.team.management.mapper.TagMapper;
 import com.team.management.service.EntepriseService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,11 +38,16 @@ public class EnterpriseServiceImpl
     @Autowired
     private TagMapper tagMapper;
 
+    @Autowired
+    private IndustryMapper industryMapper;
+
+    @Autowired
+    private IndustryName_EnterpriseNameMappper industryName_enterpriseNameMappper;
+
 
 
     @Override
     public EnterpriseResponseResult AddEnterprise(AddEnterprise addEnterprise) {
-
 
         // 创建 EnterpriseBasic 对象
         EnterpriseBasic enterpriseBasic = new EnterpriseBasic();
@@ -51,6 +61,22 @@ public class EnterpriseServiceImpl
         enterpriseBasic.setEnterpriseOutput(addEnterprise.getEnterpriseOutput());
         enterpriseBasic.setEnterprisePerformance(addEnterprise.getEnterprisePerformance());
         enterpriseBasic.setEnterpriseMarketvalue(addEnterprise.getEnterpriseMarketvalue());
+
+        //接收industryName
+        String industryName = addEnterprise.getIndustryName();
+
+        // 通过industryName查询有industryId的InduStry类
+        QueryWrapper<Industry> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("industry_name", industryName);
+        Industry industry = industryMapper.selectOne(queryWrapper);
+
+
+        // 检查 industryId 是否存在
+        if (industry == null) {
+            // 如果不存在，返回错误信息
+            return new EnterpriseResponseResult(-1, "产业名不存在");
+        }
+
 
         //enterpriseRateing企业评分先写为0
         enterpriseBasic.setEnterpriseRating(0);
@@ -86,8 +112,15 @@ public class EnterpriseServiceImpl
 //            tag.setEnterpriseId(enterpriseId);
             tagMapper.insert(addtag);
         }
+
+        // 将 industryId 和 enterpriseId 存入 industry_enterprise 表
+        Industry_Enterprise industryEnterprise = new Industry_Enterprise();
+        industryEnterprise.setIndustryId(industry.getIndustryId());
+        industryEnterprise.setEnterpriseId(enterpriseId);
+        industryName_enterpriseNameMappper.insert(industryEnterprise);
+
         //成功时返回添加的企业信息
         return new EnterpriseResponseResult(200,"成功",addEnterprise);
-//        return null;
+
     }
 }
