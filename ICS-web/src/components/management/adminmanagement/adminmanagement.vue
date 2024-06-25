@@ -1,10 +1,68 @@
 <script setup>
 import {ref, onMounted, reactive, watch} from "vue";
 import {ElInput} from 'element-plus';
-import axios from "../../../api/api.js";
 
 const ruleFormRef = ref();
-const tableData = ref([]);
+const tableData = ref([
+  {
+    id: '1',
+    name: 'Jessy',
+    password: 'xxxxxxxxxxxxxx',
+  },
+  {
+    id: '2',
+    name: 'Jessy',
+    password: 'xxxxxxxxxxxxxx',
+  },
+  {
+    id: '3',
+    name: 'Jessy',
+    password: 'xxxxxxxxxxxxxx',
+  },
+  {
+    id: '4',
+    name: 'Jessy',
+    password: 'xxxxxxxxxxxxxx',
+  },
+  {
+    id: '5',
+    name: 'Jessy',
+    password: 'xxxxxxxxxxxxxx',
+  },
+  {
+    id: '6',
+    name: 'Jessy',
+    password: 'xxxxxxxxxxxxxx',
+  },
+  {
+    id: '7',
+    name: 'Jessy',
+    password: 'xxxxxxxxxxxxxx',
+  },
+  {
+    id: '8',
+    name: 'Jessy',
+    password: 'xxxxxxxxxxxxxx',
+  },
+  {
+    id: '9',
+    name: 'Jessy',
+    password: 'xxxxxxxxxxxxxx',
+  },
+  {
+    id: '10',
+    name: 'Jessy',
+    password: 'xxxxxxxxxxxxxx',
+  }, {
+    id: '11',
+    name: 'Jessy',
+    password: 'xxxxxxxxxxxxxx',
+  }, {
+    id: '12',
+    name: 'Jessy',
+    password: 'xxxxxxxxxxxxxx',
+  },
+]);
 
 // 分页
 const currentTableData = ref([])  //当前列表数据
@@ -64,6 +122,13 @@ watch(tableData,getData)
 onMounted( () => {
 // handleAdminData()
 
+      tables.value.push(tableData.value[i])
+    }
+  }
+  currentTableData.value = tables.value
+}
+onMounted(async () => {
+  getData()
 })
 
 // 下面为增加、编辑弹窗
@@ -76,7 +141,6 @@ let tableForm = ref({
   name: '',
   password: '',
 })
-
 
 // 添加操作
 const handleAdd = () => {

@@ -4,6 +4,7 @@ import com.team.domain.ResponseResult;
 import com.team.domain.User;
 import com.team.user.service.User_LoginService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -23,9 +24,10 @@ public class User_LoginController {
     }
 
 
-    //退出
     @RequestMapping("logout")
+    //@PreAuthorize("hasAuthority('user')") //有user权限即可
     public ResponseResult logout(){
+
         return user_loginService.logout();
     }
 

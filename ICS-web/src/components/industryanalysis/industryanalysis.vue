@@ -1,8 +1,7 @@
 <script setup>
   import Header from '../header/header.vue'
-  import {ref ,watch,onMounted} from 'vue'
-  import {chainName, industryName, part} from "../selector/index.js";
-  import axios from '../../api/api.js'
+  import {ref ,watch} from 'vue'
+  import {chainName,part} from "../selector/index.js";
   import PartSelector from "../selector/partselector.vue";
   import IndustrySelector from "./industryselector/industryselector.vue";
   import doughnut from '../../echarts/doughnutcharts.vue'
@@ -12,32 +11,9 @@
 
 
 
-  const highIndustries=ref([])
-  const middleIndustries=ref([])
-  const lowIndustries=ref([])
-// 注册企业统计表数据
-  const regEnterprises=ref({
-    name:[],
-    count:[]
-  })
-  const perEnterprises=ref({
-    name:[],
-    count:[]
-  })
-  const patEnterprises=ref({
-    name:[],
-    count:[]
-  })
-
-  const partTableData = ref();
-  const pointTableData=ref()
-  const localTableData=ref()
-
-  const topIndustry = ref([]);
-  const midIndustry =ref([])
-  const bottomIndustry= ref([])
-
-  const comparisonData=ref([])
+  const highIndustries=ref(['abc','123','阿里巴巴','abc','123','阿里巴巴','abc','123','阿里巴巴','abc','123','阿里巴巴','abc','123','阿里巴巴','abc','123','阿里巴巴','abc','123','阿里巴巴','abc','123','阿里巴巴','abc','123','阿里巴巴',])
+  const middleIndustries=ref(['abc','123','阿里巴巴',])
+  const lowIndustries=ref()
   // 设置斑马线
   const tableRowClassName = ({row, rowIndex}) => {
     if (rowIndex % 2 == 0) {
@@ -46,216 +22,130 @@
       return "warning-row";
     }
   };
-  function getIndex(index){
-    return index+1
-  }
 
-  watch(chainName,chainUpdate)
-  watch(industryName,industryUpdate)
-  watch(part,partUpdate)
+  const leadingEnterprisesTableData = [
+    {
+      rank: '1',
+      name: '龙头企业test1',
+      industry: '1111',
+      value: '11',
+    },
+    {
+      rank: '2',
+      name: '龙头企业test2',
+      industry: '2222222',
+      value: '22',
+    },
+    {
+      rank: '3',
+      name: '龙头企业test3',
+      industry: '3333333',
+      value: '33',
+    },
+    {
+      rank: '4',
+      name: '龙头企业test4',
+      industry: '4444444',
+      value: '44',
+    },
+    {
+      rank: '1',
+      name: '龙头企业test1',
+      industry: '1111',
+      value: '11',
+    },
+    {
+      rank: '2',
+      name: '龙头企业test2',
+      industry: '2222222',
+      value: '22',
+    },
+    {
+      rank: '3',
+      name: '龙头企业test3',
+      industry: '3333333',
+      value: '33',
+    },
+    {
+      rank: '4',
+      name: '龙头企业test4',
+      industry: '4444444',
+      value: '44',
+    },
+    {
+      rank: '5',
+      name: '龙头企业test5',
+      industry: '5555555',
+      value: '55',
+    },
+    {
+      rank: '1',
+      name: '企业市值test1',
+      industry: '1111',
+      value: '11',
+    },
+    {
+      rank: '2',
+      name: '企业市值test2',
+      industry: '2222222',
+      value: '22',
+    },
+    {
+      rank: '3',
+      name: '企业市值test3',
+      industry: '3333333',
+      value: '33',
+    },
+    {
+      rank: '4',
+      name: '企业市值test4',
+      industry: '4444444',
+      value: '44',
+    },
+    {
+      rank: '5',
+      name: '企业市值test5',
+      industry: '5555555',
+      value: '55',
+    },
+  ];
 
-    function chainUpdate(){
-     handleIndustries()
-     handlePartEnterprise()
-     handleOtherRecommend()
-     handleStatisticData()
-  }
-   async function industryUpdate(industry){
-    return industry
-}
-    async function partUpdate(){
-    handleStatisticData()
-    handlePartEnterprise()
-    }
-    //获取和产业链划分相关数据
-  function handleStatisticData(){
-    let tempReg={
-      name:[],
-      count:[]
-    }
-    let tempPer={
-      name:[],
-      count:[]
-    }
-    let tempPat={
-      name:[],
-      count:[]
-    }
-     let data={
-      industrychainName:chainName,
-      industrychainDivision:part
-    }
-    axios({
-      methods:'get',
-      url:'/api/industry/statistic',
-      data:data
-    }).then((res)=>{
-      let enterprises=res.data.enterprise
-      let performances=res.data.performance
-      let patents =res.data.patents
-      for (let item of enterprises){
-        for (let key in item){
-          tempReg.name.push(key)
-          tempReg.count.push(item[key])
-        }
-      }
-      for (let item of performances){
-        for (let key in item){
-          tempPer.name.push(key)
-          tempPer.count.push(item[key])
-        }
-      }
-      for (let item of patents){
-        for (let key in item){
-          tempPat.name.push(key)
-          tempPat.count.push(item[key])
-        }
-      }
-      regEnterprises.value=tempReg
-      perEnterprises.value=tempPer
-      patEnterprises.value=tempPat
-    })
-  }
-  function handlePartEnterprise(){
-    let tempTable=[]
-    let tempItem={
-      name:'',
-      rate:''
-    }
-    let data={
-      industrychainName:chainName,
-      industrychainDivision:part
-    }
-    axios({
-      methods:'get',
-      url:'/api/recommend/industrychain/part',
-      data:data
-    }).then((res)=>{
-        if (res.data){
-          for (let item of res.data){
-            tempItem.name=item.enterpriseName
-            tempItem.rate=item.enterpriseRating
-            tempTable.push(tempItem)
-          }
-          partTableData.value=tempTable
-        }
-    })
-  }
-  function handleOtherRecommend(){
-    let tempPointTable=[]
-    let tempPointItem={
-      name:'',
-      rate:''
-    }
-    let templocalTable=[]
-    let templocalItem={
-      name:'',
-      rate:''
-    }
-    let point={
-      industrychainName:chainName,
-      industryName:chainName
-    }
-    let local={
-      industrychainName:chainName,
-      industryName:chainName
-    }
-    //重点推荐请求
-    axios({
-      method:'get',
-      url:'/api/recommend/enterprise/key_investment',
-      data:point
-    }).then((res)=>{
-      if (res.data){
-        for (let item of res.data){
-          tempPointItem.name=item.enterpriseName
-          tempPointItem.rate=item.enterpriseRating
-          tempPointTable.push(tempPointItem)
-        }
-        pointTableData.value=tempPointTable
-      }
-    })
-    axios({
-      method:'get',
-      url:'/api/recommend/enterprise/local',
-      data:local
-    }).then((res)=>{
-      if (res.data){
-        for (let item of res.data){
-          templocalItem.name=item.enterpriseName
-          templocalItem.rate=item.enterpriseRating
-          templocalTable.push(templocalItem)
-        }
-        localTableData.value=templocalTable
-      }
-    })
-  }
-    //获取和产业相关数据
-  function handleIndustry(chain){
-    let buttonList=[]
+  const topIndustry = ref([
+    {id: 1, name: 'xxx上游测试xxx'},
+    {id: 2, name: '生物药'},
+    {id: 3, name: '中医药'},
+    {id: 4, name: '化学原料及制剂'},
+    {id: 5, name: '医疗设备'},
+    {id: 6, name: '体外诊断'},
+    {id: 7, name: '医疗耗材'},
+    {id: 1, name: 'xxx上游测试xxx'},
+    {id: 2, name: '生物药'},
+    {id: 3, name: '中医药'},
+    {id: 4, name: '化学原料及制剂'},
+    {id: 5, name: '医疗设备'},
+    {id: 6, name: '体外诊断'},
+    {id: 7, name: '医疗耗材'},
+    {id: 1, name: 'xxx上游测试xxx'},
+    {id: 2, name: '生物药'},
+    {id: 3, name: '中医药'},
+    {id: 4, name: '化学原料及制剂'},
+    {id: 5, name: '医疗设备'},
+    {id: 6, name: '体外诊断'},
+    {id: 7, name: '医疗耗材'},
+  ]);
+  watch(chainName,getChain)
+  watch(part,getEnterprise)
+  function getChain(chain){
+    chainName.value=chain
+    console.log(chainName)
 
-    if (chain)
-      for (let item in chain){//处理后端map数据
-        let buttonItem={}
-        buttonItem.name = item
-        buttonItem.count = chain[item]
-        buttonList.push(buttonItem)
-      }
-    return buttonList
   }
-  function handleIndustries(){
-    let industrychainName=chainName
-
-    // 获取产业链信息
-    axios({
-      method: 'get',
-      url: '/api/industrychain/information',
-      data: industrychainName,
-    }).then((res)=>{
-    if(res){
-      let industry = res.data
-      topIndustry.value = handleIndustry(industry.top[0])
-      midIndustry.value = handleIndustry(industry.mid[0])
-      bottomIndustry.value = handleIndustry(industry.bottom[0])
-      handleComparison()
-    }
-    })
-    }
-    //处理产业对比数据和强中弱关系
-   function handleComparison(){
-    let tempList=[]
-     highIndustries.value=[]
-     middleIndustries.value=[]
-     lowIndustries.value=[]
-     let tempData=[topIndustry.value,midIndustry.value,bottomIndustry.value]
-    for (let index=0; index<3;index++) {
-      let num=0
-      for (let item of tempData[index]) {
-        num += item.count
-        if (item.count>5){
-          highIndustries.value.push(item.name)
-
-        }else if(item.count>3){
-          middleIndustries.value.push(item.name)
-        }
-        else {
-          lowIndustries.value.push(item.name)
-        }
-      }
-      tempList[index]=num
-    }
-
-    comparisonData.value=tempList
-  }
-  function navToIndustries(industry){
+  function getIndustry(industry){
     console.log(industry)
   }
-  onMounted(()=>{
-    handleIndustries()
-    handlePartEnterprise()
-    handleOtherRecommend()
-    handleStatisticData()
-  })
+  function getEnterprise(part){
+    console.log(part)
+  }
 </script>
 
 <template>
@@ -269,7 +159,7 @@
     </Header>
     <div class="analysis-docker">
       <div class="analysis-left">
-        <IndustrySelector :top="topIndustry" :bottom="bottomIndustry" :mid="midIndustry" @to-industries="navToIndustries">
+        <IndustrySelector>
 
         </IndustrySelector>
       </div>
@@ -302,7 +192,7 @@
         </div>
         <div class="mid-container bi-area">
           <div class="mid-mid">
-              <doughnut :data="comparisonData">
+              <doughnut>
 
               </doughnut>
           </div>
@@ -311,12 +201,12 @@
               <div class="recommend-title">本地{{chainName}}企业名单</div>
             </div>
             <div class="table-container">
-              <el-table size="small"  height="100%" :data="localTableData"
+              <el-table size="small"  height="100%" :data="leadingEnterprisesTableData"
                         :row-class-name="tableRowClassName">
-                <el-table-column  type="index" :index="getIndex" label="排名" />
+                <el-table-column  prop="rank" label="排名" />
                 <el-table-column  prop="name" label="企业名"/>
-                <el-table-column  prop="rate" label="推荐分"/>
-
+                <el-table-column  prop="industry" label="相关产业"/>
+                <el-table-column  prop="value" label="市值(亿元)"/>
               </el-table>
             </div>
           </div>
@@ -327,11 +217,12 @@
               <div class="recommend-title">重点招商推荐企业</div>
             </div>
             <div class="table-container">
-              <el-table size="small"  height="100%" :data="pointTableData"
+              <el-table size="small"  height="100%" :data="leadingEnterprisesTableData"
                         :row-class-name="tableRowClassName">
-                <el-table-column  type="index" :index="getIndex"  label="排名" />
+                <el-table-column  prop="rank" label="排名" />
                 <el-table-column  prop="name" label="企业名"/>
-                <el-table-column  prop="rate" label="推荐分"/>
+                <el-table-column  prop="industry" label="相关产业"/>
+                <el-table-column  prop="value" label="市值(亿元)"/>
               </el-table>
           </div>
         </div>
@@ -341,12 +232,12 @@
           </div>
 
           <div class="table-container">
-            <el-table size="small"  height="100%" :data="partTableData"
+            <el-table size="small"  height="100%" :data="leadingEnterprisesTableData"
                       :row-class-name="tableRowClassName">
-              <el-table-column type="index" :index="getIndex"  label="排名" />
+              <el-table-column  prop="rank" label="排名" />
               <el-table-column  prop="name" label="企业名"/>
-              <el-table-column  prop="rate" label="推荐分"/>
-
+              <el-table-column  prop="industry" label="相关产业"/>
+              <el-table-column  prop="value" label="市值(亿元)"/>
             </el-table>
           </div>
         </div>
@@ -359,16 +250,17 @@
           <PartSelector>
 
           </PartSelector>
-            <regpolar :data="regEnterprises">
+            <regpolar>
+
             </regpolar>
         </div>
         <div class="right-container">
-            <performancebar :data="perEnterprises">
+            <performancebar>
 
             </performancebar>
         </div>
         <div class="right-container">
-          <patentbar :data="patEnterprises">
+          <patentbar>
 
           </patentbar>
         </div>

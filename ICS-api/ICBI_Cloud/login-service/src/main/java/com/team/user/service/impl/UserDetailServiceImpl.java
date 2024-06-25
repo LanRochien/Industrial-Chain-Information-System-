@@ -48,11 +48,11 @@ public class UserDetailServiceImpl implements UserDetailsService {
             return new Loginer(user);
         }
         //假设这是一个给定的权限
-        List<String> list = new ArrayList<>(Arrays.asList("test"));
+        List<String> list = new ArrayList<>(Arrays.asList("user"));
         if(Objects.isNull(admin)){ //如果是admin表里没有数据
             //
             if(Objects.equals(user.getType(),"0")){
-                list.add("test333"); //添加权限
+                list.add("123"); //添加权限
             }
             return new Loginer(user,list,false);
         }

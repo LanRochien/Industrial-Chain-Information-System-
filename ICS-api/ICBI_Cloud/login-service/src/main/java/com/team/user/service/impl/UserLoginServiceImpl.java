@@ -56,11 +56,11 @@ public class UserLoginServiceImpl implements User_LoginService {
         String username = loginuser.getUser().getUserName(); //获取用户名
         String type = loginuser.getUser().getType(); //获取用户类型
         String date = loginuser.getUser().getExpiration();
-        String jwt = JwtUtil.createJWT(userid);//根据用户id生产jwt
-        //把完整的用户信息存入redis userid作为key
-        redisCache.setCacheObject("loginuser:"+userid,loginuser);
+        String jwt = JwtUtil.createJWT(username);//根据用户名生产jwt
+        //把完整的用户信息存入redis username作为key
+        redisCache.setCacheObject("loginuser:"+username,loginuser);
         //给注入的redis键值对设置有效时间
-        redisCache.expire("loginuser:"+userid,1,TimeUnit.DAYS);
+        redisCache.expire("loginuser:"+username,1,TimeUnit.DAYS);
 
         return new ResponseResult(userid,username,date,type,jwt);
 
@@ -74,9 +74,9 @@ public class UserLoginServiceImpl implements User_LoginService {
         //获取SecurityContextHolder中的用户id
         UsernamePasswordAuthenticationToken authentication = (UsernamePasswordAuthenticationToken) SecurityContextHolder.getContext().getAuthentication();
         Loginer loginer = (Loginer) authentication.getPrincipal();
-        Integer userid = loginer.getUser().getUserId();
+        String username = loginer.getUser().getUserName();
         //删除redis中的值
-        redisCache.deleteObject("loginuser:"+userid);
+        redisCache.deleteObject("loginuser:"+username);
         return new ResponseResult(200,"用户退出");
     }
 }
