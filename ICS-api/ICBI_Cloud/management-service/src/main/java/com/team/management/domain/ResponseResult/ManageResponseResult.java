@@ -1,13 +1,9 @@
-package com.team.management.domain.ResponseRusult;
+package com.team.management.domain.ResponseResult;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.team.domain.Admin;
 import com.team.domain.User;
 import lombok.Data;
-
-import java.text.SimpleDateFormat;
-import java.util.Date;
 
 /**
  * 名称ManageResponseResult

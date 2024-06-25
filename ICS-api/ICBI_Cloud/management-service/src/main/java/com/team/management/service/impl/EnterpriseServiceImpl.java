@@ -3,7 +3,7 @@ package com.team.management.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.team.domain.EnterpriseBasic;
-import com.team.management.domain.ResponseRusult.EnterpriseResponseResult;
+import com.team.management.domain.ResponseResult.EnterpriseResponseResult;
 import com.team.management.domain.pojo.AddEnterprise;
 import com.team.management.domain.pojo.Tag;
 import com.team.management.mapper.EnterpriseMapper;
@@ -55,8 +55,8 @@ public class EnterpriseServiceImpl
         //enterpriseRateing企业评分先写为0
         enterpriseBasic.setEnterpriseRating(0);
 
-        //enterpriseAppears是否上市，先全部置为待修改
-        enterpriseBasic.setEnterpriseAppear("待修改");
+        //enterpriseAppears是否上市
+        enterpriseBasic.setEnterpriseAppear(addEnterprise.getEnterpriseAppear());
 
         //packaging_project包装项目，先置为null
         enterpriseBasic.setPackagingProject(null);

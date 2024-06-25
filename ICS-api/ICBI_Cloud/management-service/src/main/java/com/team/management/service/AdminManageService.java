@@ -2,7 +2,7 @@ package com.team.management.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.team.domain.Admin;
-import com.team.management.domain.ResponseRusult.ManageResponseResult;
+import com.team.management.domain.ResponseResult.ManageResponseResult;
 
 
 public interface AdminManageService extends IService<Admin> {

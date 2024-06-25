@@ -10,7 +10,7 @@ package com.team.management.service;
  */
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.team.domain.User;
-import com.team.management.domain.ResponseRusult.ManageResponseResult;
+import com.team.management.domain.ResponseResult.ManageResponseResult;
 
 
 public interface UserManageService extends IService<User> {

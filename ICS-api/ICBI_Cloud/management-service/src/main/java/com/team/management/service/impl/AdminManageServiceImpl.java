@@ -3,7 +3,7 @@ package com.team.management.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.team.domain.Admin;
-import com.team.management.domain.ResponseRusult.ManageResponseResult;
+import com.team.management.domain.ResponseResult.ManageResponseResult;
 import com.team.management.mapper.AdminMapper;
 import com.team.management.service.AdminManageService;
 import org.springframework.beans.factory.annotation.Autowired;

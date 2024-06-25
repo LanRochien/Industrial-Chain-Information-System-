@@ -1,14 +1,11 @@
-package com.team.management.domain.ResponseRusult;
+package com.team.management.domain.ResponseResult;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.team.domain.EnterpriseBasic;
 import com.team.management.domain.pojo.AddEnterprise;
 import com.team.management.domain.pojo.Tag;
-import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**

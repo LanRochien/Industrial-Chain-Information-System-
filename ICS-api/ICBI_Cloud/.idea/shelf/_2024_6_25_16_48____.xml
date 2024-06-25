@@ -1,0 +1,69 @@
+<changelist name="在进行更新之前于_2024_6_25_16_48_取消提交了变更_[变更]" date="1719305323567" recycled="true" deleted="true">
+  <option name="PATH" value="$PROJECT_DIR$/.idea/shelf/在进行更新之前于_2024_6_25_16_48_取消提交了变更_[变更]/shelved.patch" />
+  <option name="DESCRIPTION" value="在进行更新之前于 2024/6/25 16:48 取消提交了变更 [变更]" />
+  <binary>
+    <option name="BEFORE_PATH" value="management-service/target/classes/com/team/management/service/impl/AdminManageServiceImpl.class" />
+    <option name="AFTER_PATH" value="management-service/target/classes/com/team/management/service/impl/AdminManageServiceImpl.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/在进行更新之前于_2024_6_25_16_48_取消提交了变更_[变更]/AdminManageServiceImpl.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="management-service/target/classes/com/team/management/domain/pojo/AddEnterprise.class" />
+    <option name="AFTER_PATH" value="management-service/target/classes/com/team/management/domain/pojo/AddEnterprise.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/在进行更新之前于_2024_6_25_16_48_取消提交了变更_[变更]/AddEnterprise.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="management-service/target/classes/com/team/management/controller/UsersController.class" />
+    <option name="AFTER_PATH" value="management-service/target/classes/com/team/management/controller/UsersController.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/在进行更新之前于_2024_6_25_16_48_取消提交了变更_[变更]/UsersController.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="management-service/target/classes/com/team/management/controller/AdminController.class" />
+    <option name="AFTER_PATH" value="management-service/target/classes/com/team/management/controller/AdminController.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/在进行更新之前于_2024_6_25_16_48_取消提交了变更_[变更]/AdminController.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="management-service/target/classes/com/team/management/service/UserManageService.class" />
+    <option name="AFTER_PATH" value="management-service/target/classes/com/team/management/service/UserManageService.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/在进行更新之前于_2024_6_25_16_48_取消提交了变更_[变更]/UserManageService.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="management-service/target/classes/com/team/management/domain/ResponseRusult/EnterpriseResponseResult.class" />
+    <option name="AFTER_PATH" />
+    <option name="SHELVED_PATH" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="management-service/target/classes/com/team/management/service/impl/EnterpriseServiceImpl.class" />
+    <option name="AFTER_PATH" value="management-service/target/classes/com/team/management/service/impl/EnterpriseServiceImpl.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/在进行更新之前于_2024_6_25_16_48_取消提交了变更_[变更]/EnterpriseServiceImpl.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="management-service/target/classes/com/team/management/service/impl/UserManagementServiceImpl.class" />
+    <option name="AFTER_PATH" value="management-service/target/classes/com/team/management/service/impl/UserManagementServiceImpl.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/在进行更新之前于_2024_6_25_16_48_取消提交了变更_[变更]/UserManagementServiceImpl.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="ICBI-common/target/classes/com/team/domain/Admin.class" />
+    <option name="AFTER_PATH" value="ICBI-common/target/classes/com/team/domain/Admin.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/在进行更新之前于_2024_6_25_16_48_取消提交了变更_[变更]/Admin.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="management-service/target/classes/com/team/management/controller/EnterpriseController.class" />
+    <option name="AFTER_PATH" value="management-service/target/classes/com/team/management/controller/EnterpriseController.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/在进行更新之前于_2024_6_25_16_48_取消提交了变更_[变更]/EnterpriseController.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="management-service/target/classes/com/team/management/service/AdminManageService.class" />
+    <option name="AFTER_PATH" value="management-service/target/classes/com/team/management/service/AdminManageService.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/在进行更新之前于_2024_6_25_16_48_取消提交了变更_[变更]/AdminManageService.class" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="management-service/target/classes/com/team/management/domain/ResponseRusult/ManageResponseResult.class" />
+    <option name="AFTER_PATH" />
+    <option name="SHELVED_PATH" />
+  </binary>
+  <binary>
+    <option name="BEFORE_PATH" value="management-service/target/classes/com/team/management/service/EntepriseService.class" />
+    <option name="AFTER_PATH" value="management-service/target/classes/com/team/management/service/EntepriseService.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/在进行更新之前于_2024_6_25_16_48_取消提交了变更_[变更]/EntepriseService.class" />
+  </binary>
+</changelist>

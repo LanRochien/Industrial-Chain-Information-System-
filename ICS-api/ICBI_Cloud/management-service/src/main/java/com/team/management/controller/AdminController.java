@@ -1,7 +1,7 @@
 package com.team.management.controller;
 
 import com.team.domain.Admin;
-import com.team.management.domain.ResponseRusult.ManageResponseResult;
+import com.team.management.domain.ResponseResult.ManageResponseResult;
 import com.team.management.service.AdminManageService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;

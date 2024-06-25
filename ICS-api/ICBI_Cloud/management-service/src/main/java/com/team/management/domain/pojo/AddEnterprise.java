@@ -54,8 +54,8 @@ public class AddEnterprise {
     private String enterpriseMarketvalue;
 
 
-
-//    private String enterpriseAppear;
+    @JsonProperty("status")
+    private String enterpriseAppear;
 //
 //
 //    private String packagingProject;
