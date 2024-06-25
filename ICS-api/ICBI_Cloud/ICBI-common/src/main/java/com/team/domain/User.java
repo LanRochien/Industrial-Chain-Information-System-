@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 
 import java.io.Serializable;
+import java.text.SimpleDateFormat;
 import java.util.Date;
 
 /**
@@ -25,6 +26,11 @@ public class User implements Serializable {
     private String password;
 
     private Date expiration;
+
+    public String getExpiration() {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        return sdf.format(expiration);
+    }
 
     //用户类型（0管理员，1普通用户）
     private String type;

@@ -22,6 +22,7 @@ const enterpriseList=ref([
     rate:'dfd'
   },
 ])
+
 const enterpriseTable=ref()
 enterpriseTable.value=enterpriseList.value
 
@@ -37,6 +38,8 @@ function doSearch(key){
   let reg=new RegExp(key)
   enterpriseTable.value=data.filter(item => reg.test(item.name))
 }
+
+
 const getRow=(row)=>{
   console.log(row.name)
   return row

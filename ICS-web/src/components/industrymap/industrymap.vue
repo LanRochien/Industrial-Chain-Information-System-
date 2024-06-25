@@ -147,11 +147,7 @@ function getEnterprise(enterprise){
     </Header>
     <div class="layout">
       <div class="main">
-        <div class="main-option">
-          <ChainSelector @chain-change="chainChange">
-
-          </ChainSelector>
-        </div>
+        <div class="main-option"></div>
         <div class="total">
           <div class="total-grid">
             <div class="total-title">公司总数</div>
@@ -231,7 +227,7 @@ function getEnterprise(enterprise){
             <div class="recommend-rank-title">企业市值排名列表</div>
           </div>
           <div class="recommend-rank-table">
-            <el-table size="small" height="32vh" :data="valueRankTableData" :row-class-name="tableRowClassName" @cell-click="handleRowClick">
+            <el-table size="small" height="32vh" :data="valueRankTableData" :row-class-name="tableRowClassName" @cell-click="getEnterprise">
               <el-table-column width="40vh" prop="rank" label="排名"/>
               <el-table-column width="100vh" prop="name" label="企业名"/>
               <el-table-column width="130vh" prop="industry" label="相关产业"/>

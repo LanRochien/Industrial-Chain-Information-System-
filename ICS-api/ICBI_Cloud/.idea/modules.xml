@@ -6,9 +6,11 @@
       <module fileurl="file://$PROJECT_DIR$/ICBI-common/ICBI-common.iml" filepath="$PROJECT_DIR$/ICBI-common/ICBI-common.iml" />
       <module fileurl="file://$PROJECT_DIR$/ICBI_Cloud.iml" filepath="$PROJECT_DIR$/ICBI_Cloud.iml" />
       <module fileurl="file://$PROJECT_DIR$/IndustryChain-Service/IndustryChain-Service.iml" filepath="$PROJECT_DIR$/IndustryChain-Service/IndustryChain-Service.iml" />
+      <module fileurl="file://$PROJECT_DIR$/enterpriseDetails-service/enterpriseDetails-service.iml" filepath="$PROJECT_DIR$/enterpriseDetails-service/enterpriseDetails-service.iml" />
       <module fileurl="file://$PROJECT_DIR$/icbi-getway/icbi-getway.iml" filepath="$PROJECT_DIR$/icbi-getway/icbi-getway.iml" />
       <module fileurl="file://$PROJECT_DIR$/login-service/login-service.iml" filepath="$PROJECT_DIR$/login-service/login-service.iml" />
       <module fileurl="file://$PROJECT_DIR$/management-service/management-service.iml" filepath="$PROJECT_DIR$/management-service/management-service.iml" />
+      <module fileurl="file://$PROJECT_DIR$/recommend-service/recommend-service.iml" filepath="$PROJECT_DIR$/recommend-service/recommend-service.iml" />
     </modules>
   </component>
 </project>

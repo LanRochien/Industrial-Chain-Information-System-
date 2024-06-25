@@ -13,6 +13,9 @@
         <module>IndustryChain-Service</module>
         <module>ICBI-common</module>
         <module>icbi-getway</module>
+        <module>recommend-service</module>
+        <module>management-service</module>
+        <module>enterpriseDetails-service</module>
     </modules>
 
     <parent>

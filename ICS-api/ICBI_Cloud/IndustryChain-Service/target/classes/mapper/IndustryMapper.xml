@@ -29,7 +29,7 @@
     <select id="GetIndustryStatistic" resultType="com.team.chain.domain.Industry">
         SELECT * FROM industrychain RIGHT JOIN industry
              ON industrychain.industrychain_id = industry.industrychain_id
-        WHERE industry.industrychain_name = #{industrychainName} AND industry.industrychain_division = #{industrychainDivision}
+        WHERE industrychain.industrychain_name = #{industrychainName} AND industry.industrychain_division = #{industrychainDivision} LIMIT 4
     </select>
     <select id="GetIndustryChainStatistic" parameterType="java.lang.String" resultType="com.team.chain.domain.result.IndustryChainResult">
         SELECT SUM(industry_enterprisecount),SUM(industry_outputtotal),SUM(industry_patenttotal)

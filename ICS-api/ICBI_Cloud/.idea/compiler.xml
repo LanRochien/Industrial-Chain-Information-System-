@@ -8,14 +8,17 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="login-service" />
+        <module name="enterpriseDetails-service" />
         <module name="IndustryChain-Service" />
-        <module name="management-service" />
+        <module name="recommend-service" />
         <module name="Industry-spring-cloud-test" />
         <module name="ICBI-common" />
         <module name="icbi-getway" />
+        <module name="management-service" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
+      <module name="enterpriseDetails-service" target="17" />
       <module name="ICBC_Cloud" target="17" />
       <module name="ICBI-common" target="17" />
       <module name="icbi-getway" target="17" />
@@ -23,15 +26,18 @@
       <module name="IndustryChain-Service" target="17" />
       <module name="login-service" target="17" />
       <module name="management-service" target="17" />
+      <module name="recommend-service" target="17" />
     </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="ICBI-common" options="-parameters" />
       <module name="IndustryChain-Service" options="-parameters" />
+      <module name="enterpriseDetails-service" options="-parameters" />
       <module name="icbi-getway" options="-parameters" />
       <module name="login-service" options="-parameters" />
       <module name="management-service" options="-parameters" />
+      <module name="recommend-service" options="-parameters" />
     </option>
   </component>
 </project>

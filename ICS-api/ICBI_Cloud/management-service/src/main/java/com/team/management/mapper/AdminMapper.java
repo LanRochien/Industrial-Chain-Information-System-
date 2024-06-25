@@ -1,6 +1,6 @@
 package com.team.management.mapper;
 
-import com.alibaba.nacos.shaded.org.checkerframework.checker.units.qual.A;
+
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.team.domain.Admin;
 import com.team.domain.User;

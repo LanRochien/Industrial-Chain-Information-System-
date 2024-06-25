@@ -2,6 +2,7 @@ package com.team.user.filter;
 
 import com.team.domain.Loginer;
 
+import com.team.domain.User;
 import com.team.utils.JwtUtil;
 import com.team.user.utils.RedisCache;
 import io.jsonwebtoken.Claims;
@@ -61,8 +62,15 @@ public class JwtAuthenticationTokenFilter extends OncePerRequestFilter {
                     new UsernamePasswordAuthenticationToken(loginer2,null, loginer2.getAuthorities()); //一个已认证的状态
             SecurityContextHolder.getContext().setAuthentication(authenticationToken);
         }
-        else{ //说明该来自管理员
+        else if(Objects.isNull(loginer2)){ //说明该来自管理员
             //TODO 获取权限信息封装到Authentication中
+            UsernamePasswordAuthenticationToken authenticationToken =
+                    new UsernamePasswordAuthenticationToken(loginer1,null, loginer1.getAuthorities()); //一个已认证的状态
+            SecurityContextHolder.getContext().setAuthentication(authenticationToken);
+        }
+        else{
+            //TODO 获取权限信息封装到Authentication中
+            loginer1.setUser(loginer2.getUser());
             UsernamePasswordAuthenticationToken authenticationToken =
                     new UsernamePasswordAuthenticationToken(loginer1,null, loginer1.getAuthorities()); //一个已认证的状态
             SecurityContextHolder.getContext().setAuthentication(authenticationToken);

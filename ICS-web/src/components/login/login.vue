@@ -99,6 +99,8 @@ const submitForm = (formEl,role) => {
   });
 };
 
+
+
 // 字符串转时间戳函数
 const charToTime = (dateStr) => {
   let date = dateStr.substring(0, 19);
@@ -122,6 +124,10 @@ const timeVerification = (responseTimestampStr) => {
   }
 }
 
+const currentTimestamp = new Date().getTime();
+console.log(`当前时间戳: ${currentTimestamp}`);
+
+
 </script>
 
 <template>
@@ -129,7 +135,7 @@ const timeVerification = (responseTimestampStr) => {
     <div class="container">
       <div class="header">
         <img src="../../assets/login/logo.svg" alt="">
-        <div class="title">产业链智能推荐及精准招商平台</div>
+        <div class="enterprise-title">产业链智能推荐及精准招商平台</div>
       </div>
       <div class="topside">
         <img src="../../assets/login/topside.svg" alt="">
