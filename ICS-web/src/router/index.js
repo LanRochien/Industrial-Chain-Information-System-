@@ -1,34 +1,61 @@
-import { createRouter, createWebHashHistory } from 'vue-router';
+import {createRouter, createWebHashHistory} from 'vue-router';
 
 // 引入登录页面
 import Login from '../components/login/login.vue'
 import Index from '../components/index/index.vue'
 import Management from '../components/management/management.vue'
+import User from '../components/management/usermanagement/usermanagement.vue'
 import IndustryMap from '../components/industrymap/industrymap.vue'
 import Industryanalysis from "../components/industryanalysis/industryanalysis.vue";
 import EnterpriseBase from "../components/enterprise/enterprisebase.vue";
 import EnterpriseInfo from "../components/enterprise/interpriseinfo.vue"
 
+// 异步 子级路由
+const Company = () => import('../components/management/enterprisemanagement/enterprisemanagement.vue')
+const Admin = () => import('../components/management/adminmanagement/adminmanagement.vue')
+
+
 const constantRoutes = [
     {
-        path:'/',
+        path: '/',
         component: Login
     },
     {
         path: '/index',
         component: Index
-        },
+    },
+    {
+        path: '/login',
+        component: Login
+    },
     {
         path: '/industry_map',
         component: IndustryMap
     },
     {
-        path:'/industry_analysis',
+        path: '/industry_analysis',
         component: Industryanalysis
     },
     {
-        path:'/management',
-        component: Management
+        path: '/management',
+        component: Management,
+        children: [
+            {
+                path: 'user',
+                name: 'UserManagement',
+                component: User,
+            },
+            {
+                path: 'company',
+                name: 'CompanyManagement',
+                component: Company
+            },
+            {
+                path: 'admin',
+                name: 'AdminManagement',
+                component: Admin
+            },
+        ]
     },
     {
         path:'/enterprise_base',
@@ -40,7 +67,7 @@ const constantRoutes = [
     },
 ];
 
-const index=createRouter({
+const index = createRouter({
     history: createWebHashHistory(),
     routes: constantRoutes,
 })
