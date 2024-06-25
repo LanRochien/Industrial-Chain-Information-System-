@@ -1,34 +1,12 @@
 <script setup>
 import {  onMounted,ref ,watch} from "vue";
 import echarts from "./echarts.js";
+import {chainName,part} from "../components/selector/index.js";
 const patentBar=ref()
 const industry=ref(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'])
 const patentValue=ref([120, 200, 150, 80, 70, 110, 130])
-let patentBarCharts
-const data=defineProps(['data'])
-
-
-function getTableData(){
-  industry.value=data.data.name
-  patentValue.value=data.data.count
-}
-function tableRefresher(){
-  getTableData()
-  patentBarCharts.setOption({
-    xAxis: {
-      type: 'category',
-      data: industry.value
-    },
-    series: [
-      {
-        data: patentValue.value,
-      }]
-  })
-
-}
-watch(data,tableRefresher)
 onMounted(()=>{
-   patentBarCharts=echarts.init(patentBar.value)
+  const patentBarCharts=echarts.init(patentBar.value)
   const option={
     title:[
       {
@@ -38,20 +16,16 @@ onMounted(()=>{
         }
       }
     ],
-    textStyle:{
-      color:'#ffffff'
-
-    },
     xAxis: {
       type: 'category',
-      data: []
+      data: industry.value
     },
     yAxis: {
       type: 'value'
     },
     series: [
       {
-        data: [],
+        data: patentValue.value,
         type: 'bar',
         itemStyle:{
           color: function (params){

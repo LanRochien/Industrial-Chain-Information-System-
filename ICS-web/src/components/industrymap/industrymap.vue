@@ -16,6 +16,15 @@ const industrychainName=chainName
 const leadingEnterprisesTableData = ref([]);
 const valueRankTableData = ref([]);
 
+
+
+console.log(leadingEnterprisesTableData);
+
+
+
+
+console.log(valueRankTableData);
+
 // 设置斑马线
 const tableRowClassName = ({row, rowIndex}) => {
   if (rowIndex % 2 == 0) {
@@ -38,14 +47,14 @@ watch(industrychainName,handleChainChange)
 
 function handleIndustry(chain){
   let buttonList=[]
-  let buttonItem={}
-  for (let item of chain){//处理后端map数据
-    for (let key in item){
-      buttonItem.name=key
-      buttonItem.count=item[key]
+
+  if (chain)
+    for (let item in chain){//处理后端map数据
+      let buttonItem={}
+      buttonItem.name = item
+      buttonItem.count = chain[item]
       buttonList.push(buttonItem)
     }
-  }
   return buttonList
 }
 function handleTableData(enterprises,flag){
@@ -94,9 +103,9 @@ async function fetchData(){
     }).then((response) => {
       if (response.data) {
         let industry = response.data
-        upButtonNames.value = handleIndustry(industry.top.message)
-        midButtonNames.value = handleIndustry(industry.mid.message)
-        downButtonNames.value = handleIndustry(industry.bottom.message)
+        upButtonNames.value = handleIndustry(industry.top[0])
+        midButtonNames.value = handleIndustry(industry.mid[0])
+        downButtonNames.value = handleIndustry(industry.bottom[0])
       }
     })
    axios({
@@ -223,7 +232,7 @@ async function fetchData(){
             <div class="recommend-rank-title">企业市值排名列表</div>
           </div>
           <div class="recommend-rank-table">
-            <el-table size="small" height="32vh" :data="valueRankTableData" :row-class-name="tableRowClassName" @row-click="handleRowClick">
+            <el-table size="small" height="32vh" :data="valueRankTableData" :row-class-name="tableRowClassName" @cell-click="handleRowClick">
               <el-table-column width="40vh" prop="rank" label="排名"/>
               <el-table-column width="100vh" prop="name" label="企业名"/>
               <el-table-column width="130vh" prop="industry" label="相关产业"/>

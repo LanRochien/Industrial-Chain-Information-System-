@@ -35,7 +35,7 @@
 
   const topIndustry = ref([]);
   const midIndustry =ref([])
-  const bottomIndustry= ref()
+  const bottomIndustry= ref([])
 
   const comparisonData=ref([])
   // 设置斑马线
@@ -193,14 +193,14 @@
     //获取和产业相关数据
   function handleIndustry(chain){
     let buttonList=[]
-    let buttonItem={}
-    for (let item of chain){//处理后端map数据
-      for (let key in item){
-        buttonItem.name=key
-        buttonItem.count=item[key]
+
+    if (chain)
+      for (let item in chain){//处理后端map数据
+        let buttonItem={}
+        buttonItem.name = item
+        buttonItem.count = chain[item]
         buttonList.push(buttonItem)
       }
-    }
     return buttonList
   }
   function handleIndustries(){
@@ -214,9 +214,9 @@
     }).then((res)=>{
     if(res){
       let industry = res.data
-      topIndustry.value = handleIndustry(industry.top.message)
-      midIndustry.value = handleIndustry(industry.mid.message)
-      bottomIndustry.value = handleIndustry(industry.bottom.message)
+      topIndustry.value = handleIndustry(industry.top[0])
+      midIndustry.value = handleIndustry(industry.mid[0])
+      bottomIndustry.value = handleIndustry(industry.bottom[0])
       handleComparison()
     }
     })

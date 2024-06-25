@@ -1,4 +1,5 @@
 <script setup>
+import {onMounted} from "vue";
 import  {part} from "./index.js";
 
 const parts=[
@@ -18,7 +19,8 @@ const parts=[
 
 
 
-
+  onMounted(()=>{
+  })
 
 </script>
 
