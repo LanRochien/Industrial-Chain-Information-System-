@@ -32,7 +32,7 @@ onMounted(()=>{
   const option={
     title:[
       {
-        text: '上市企业公司业绩',
+        text: '产业内上市企业公司业绩',
         textStyle:{
           color:'#ffffff'
         }

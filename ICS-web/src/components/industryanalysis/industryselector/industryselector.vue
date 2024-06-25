@@ -10,6 +10,7 @@ const midIndustry=ref();
 const bottomIndustry=ref();
 watch(parts,getIndustries)
 function getIndustries(){
+  console.log(parts.top)
   topIndustry.value=parts.top
   midIndustry.value=parts.mid
   bottomIndustry.value=parts.bottom

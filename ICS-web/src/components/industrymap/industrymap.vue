@@ -38,14 +38,14 @@ watch(industrychainName,handleChainChange)
 
 function handleIndustry(chain){
   let buttonList=[]
-  let buttonItem={}
-  for (let item of chain){//处理后端map数据
-    for (let key in item){
-      buttonItem.name=key
-      buttonItem.count=item[key]
+
+  if (chain)
+    for (let item in chain){//处理后端map数据
+      let buttonItem={}
+      buttonItem.name = item
+      buttonItem.count = chain[item]
       buttonList.push(buttonItem)
     }
-  }
   return buttonList
 }
 function handleTableData(enterprises,flag){
@@ -94,9 +94,9 @@ async function fetchData(){
     }).then((response) => {
       if (response.data) {
         let industry = response.data
-        upButtonNames.value = handleIndustry(industry.top.message)
-        midButtonNames.value = handleIndustry(industry.mid.message)
-        downButtonNames.value = handleIndustry(industry.bottom.message)
+        upButtonNames.value = handleIndustry(industry.top[0])
+        midButtonNames.value = handleIndustry(industry.mid[0])
+        downButtonNames.value = handleIndustry(industry.bottom[0])
       }
     })
    axios({
