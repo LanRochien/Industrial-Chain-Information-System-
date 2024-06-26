@@ -1,7 +1,9 @@
 <script setup>
-import {onMounted, ref} from "vue";
+import {watch, ref} from "vue";
 import axios from "axios";
+import {useRoute} from "vue-router";
 
+const route = useRoute()
 const propertyTableData = ref([
   {
     enterpriseId:'',
@@ -17,12 +19,11 @@ function handlePropertyData(data){
   let tempTableData=[]
   axios({
     method:'get',
-    url:'/api/enterprise/list',
+    url:'/api/enterprise/property',
     data:data
   }).then((res)=>{
-    for (let item of res.data.data){
-      console.log(item);
-      console.log(res.data.data)
+    console.log(res.data)
+    for (let item of res.data){
       tempTableData.push(item);
     }
     propertyTableData.value=tempTableData;
@@ -31,7 +32,6 @@ function handlePropertyData(data){
 
 function getIndex(index){
   return index+1
-  console.log(index);
 }
 
 // 设置斑马线
@@ -43,9 +43,9 @@ const tableRowClassName = ({row, rowIndex}) => {
   }
 };
 
-onMounted(() => {
-  handlePropertyData('123');
-})
+watch(() => route.query.enterpriseName, handlePropertyData, {immediate: true})
+
+
 </script>
 
 <template>

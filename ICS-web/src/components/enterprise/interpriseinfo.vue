@@ -1,10 +1,13 @@
 <script setup>
-import {ref, onMounted} from 'vue'
+import {ref, onMounted, watch} from 'vue'
 import axios from "axios";
+import {useRoute, useRouter} from 'vue-router'
 
+const router = useRouter()
+const route = useRoute()
 const tableData = ref({
   id: '',
-  enterpriseName: '江苏恒瑞医药有限公司',
+  enterpriseName: '',
   enterprisePhone: '',
   enterpriseEmail: '',
   enterpriseWebsite: '',
@@ -30,9 +33,18 @@ function handleEnterpriseData(data) {
   })
 }
 
-onMounted(() => {
-  handleEnterpriseData('111');
-})
+watch(() => route.query.enterpriseName, handleEnterpriseData, {immediate: true})
+
+function navToCommerce(enterpriseName) {
+  router.push({
+    path: 'enterprise_detail',
+    query: {
+      enterpriseName: enterpriseName
+    }
+  })
+}
+
+
 </script>
 
 <template>
@@ -71,7 +83,6 @@ onMounted(() => {
             <h4>企业得分</h4>
           </div>
         </div>
-
       </div>
 
       <div class="mid-content">
@@ -96,10 +107,19 @@ onMounted(() => {
             text-color="#fff"
             active-text-color="#ffd04b"
         >
-          <el-menu-item style="width: 40vh;font-size: 2.5vh" index="/enterprise_detail/commerce">工商信息</el-menu-item>
-          <el-menu-item style="width: 40vh;font-size: 2.5vh" index="/enterprise_detail/core">核心配置</el-menu-item>
-          <el-menu-item style="width: 40vh;font-size: 2.5vh" index="/enterprise_detail/property">知识产权</el-menu-item>
-          <el-menu-item style="width: 40vh;font-size: 2.5vh" index="/enterprise_detail/warp">包装项目</el-menu-item>
+          <el-menu-item style="width: 40vh;font-size: 2.5vh" index="/enterprise_detail/commerce"
+                        :route="{name:'Commerce',query:{ enterpriseName: tableData.enterpriseName} }">工商信息
+          </el-menu-item>
+          <el-menu-item style="width: 40vh;font-size: 2.5vh"
+                        index="/enterprise_detail/core"
+                        :route="{ name: 'Core', query: { enterpriseName: tableData.enterpriseName}}">核心配置
+          </el-menu-item>
+          <el-menu-item style="width: 40vh;font-size: 2.5vh" index="/enterprise_detail/property"
+                        :route="{name:'Property',query:{ enterpriseName: tableData.enterpriseName} }">知识产权
+          </el-menu-item>
+          <el-menu-item style="width: 40vh;font-size: 2.5vh" index="/enterprise_detail/warp"
+                        :route="{name:'Warp',query:{ enterpriseName: tableData.enterpriseName} }">包装项目
+          </el-menu-item>
         </el-menu>
         <div>
           <router-view></router-view>

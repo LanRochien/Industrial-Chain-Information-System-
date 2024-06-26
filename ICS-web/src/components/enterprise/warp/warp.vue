@@ -2,26 +2,6 @@
 import {ref, computed,onMounted} from 'vue';
 import axios from "axios";
 
-// // 模拟数据
-// const enterprise = ref(
-//     {
-//       id: '',
-//       enterprise: '',
-//       phone: '',
-//       email: '',
-//       site: '',
-//       district: '',
-//       person: '',
-//       patent: '',
-//       output: '',
-//       performance: '',
-//       marketvalue: '',
-//       status: '',
-//       tag: [],
-//       project: ''
-//     }
-// )
-
 let project = ref();
 
 function handleWarpData() {

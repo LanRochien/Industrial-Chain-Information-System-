@@ -4,15 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="eba4a4db-639a-4d33-a7a2-5a0d17ee81b4" name="更改" comment="企业详情页面(缺少企业照片与企业评分)">
+    <list default="true" id="eba4a4db-639a-4d33-a7a2-5a0d17ee81b4" name="更改" comment="企业详情页面,添加评分">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ICS-web/src/components/enterprise/commerce/commerce.vue" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/components/enterprise/commerce/commerce.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ICS-web/src/components/enterprise/core/core.vue" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/components/enterprise/core/core.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICS-web/src/components/enterprise/enterprisebase.vue" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/components/enterprise/enterprisebase.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ICS-web/src/components/enterprise/interpriseinfo.vue" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/components/enterprise/interpriseinfo.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ICS-web/src/components/enterprise/property/property.vue" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/components/enterprise/property/property.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ICS-web/src/components/enterprise/warp/warp.vue" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/components/enterprise/warp/warp.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICS-web/src/components/industrymap/industrymap.vue" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/components/industrymap/industrymap.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICS-web/src/components/management/management.vue" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/components/management/management.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ICS-web/src/components/management/usermanagement/usermanagement.vue" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/components/management/usermanagement/usermanagement.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ICS-web/src/echarts/doughnutcharts.vue" beforeDir="false" afterPath="$PROJECT_DIR$/ICS-web/src/echarts/doughnutcharts.vue" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -55,7 +57,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "git-widget-placeholder": "management",
-    "last_opened_file_path": "C:/Users/LinWa/Downloads/web-comprehensive-practice-master/web-comprehensive-practice-master",
+    "last_opened_file_path": "D:/Code/WSWorkSpace/industrial-chain",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
@@ -82,18 +84,6 @@
       <recent name="D:\Code\WSWorkSpace\industrychain\ICS-web\src\components\industrymap" />
       <recent name="D:\Code\WSWorkSpace\industrychain\ICS-web\src\assets" />
     </key>
-  </component>
-  <component name="RunAnythingCache">
-    <myKeys>
-      <visibility group="Grunt" flag="true" />
-      <visibility group="Gulp" flag="true" />
-      <visibility group="HTTP 请求" flag="true" />
-      <visibility group="Node.js" flag="true" />
-      <visibility group="npm" flag="true" />
-      <visibility group="yarn" flag="true" />
-      <visibility group="最近的项目" flag="true" />
-      <visibility group="运行配置" flag="true" />
-    </myKeys>
   </component>
   <component name="RunManager">
     <configuration name="npm dev" type="js.build_tools.npm">
@@ -129,7 +119,8 @@
       <workItem from="1719067471527" duration="15000" />
       <workItem from="1719111759006" duration="4980000" />
       <workItem from="1719308106852" duration="37973000" />
-      <workItem from="1719370762540" duration="24520000" />
+      <workItem from="1719370762540" duration="31950000" />
+      <workItem from="1719405349705" duration="7751000" />
     </task>
     <task id="LOCAL-00001" summary="第一次提交">
       <option name="closed" value="true" />
@@ -272,7 +263,15 @@
       <option name="project" value="LOCAL" />
       <updated>1719351670166</updated>
     </task>
-    <option name="localTasksCounter" value="19" />
+    <task id="LOCAL-00019" summary="企业详情页面,添加评分">
+      <option name="closed" value="true" />
+      <created>1719397323207</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1719397323207</updated>
+    </task>
+    <option name="localTasksCounter" value="20" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -315,6 +314,7 @@
     <MESSAGE value="企业详情界面" />
     <MESSAGE value="提交" />
     <MESSAGE value="企业详情页面(缺少企业照片与企业评分)" />
-    <option name="LAST_COMMIT_MESSAGE" value="企业详情页面(缺少企业照片与企业评分)" />
+    <MESSAGE value="企业详情页面,添加评分" />
+    <option name="LAST_COMMIT_MESSAGE" value="企业详情页面,添加评分" />
   </component>
 </project>

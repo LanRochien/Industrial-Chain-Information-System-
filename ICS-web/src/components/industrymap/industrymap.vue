@@ -91,7 +91,8 @@ fetchData()
 
 }
 function handleRowClick(row){
-console.log(row)
+  navToEnterPriseInfo(row.name)
+console.log(row.name)
 }
 
 onMounted(()=>{
@@ -144,12 +145,22 @@ async function fetchData(){
     }
   })
 }
+
 function navToIndustries(industry){
   // industryName.value=industry
   router.push({
     path:'enterprise_base',
     query:{
       industry:industry
+    }
+  })
+}
+
+function navToEnterPriseInfo(enterpriseName){
+  router.push({
+    path:'enterprise_detail',
+    query:{
+      enterpriseName:enterpriseName
     }
   })
 }
@@ -210,7 +221,7 @@ function navToIndustries(industry){
             </div>
             <div class="all-chain-list">
               <div class="chain-list-button" v-if="midButtonNames.length>0" v-for="(item, index) in midButtonNames" >
-                <el-button color="#2358b4" size="large">{{ item.name }}({{item.count}})</el-button>
+                <el-button color="#2358b4" @click="navToIndustries(item.name)"  size="large">{{ item.name }}({{item.count}})</el-button>
               </div>
             </div>
           </div>
@@ -220,7 +231,7 @@ function navToIndustries(industry){
             </div>
             <div class="all-chain-list">
               <div class="chain-list-button" v-if="downButtonNames.length>0" v-for="(item, index) in downButtonNames" >
-                <el-button color="#2358b4" size="large">{{ item.name }}({{item.count}})</el-button>
+                <el-button color="#2358b4" @click="navToIndustries(item.name)"  size="large">{{ item.name }}({{item.count}})</el-button>
               </div>
             </div>
           </div>

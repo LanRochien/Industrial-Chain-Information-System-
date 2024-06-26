@@ -3,10 +3,11 @@ import Header from '../header/header.vue'
 import IndustrySelector from "../industryanalysis/industryselector/industryselector.vue";
 import ChainSelector from "../selector/chainselector.vue"
 import {ref ,watch,onMounted} from 'vue'
-import {useRoute } from 'vue-router'
+import {useRoute, useRouter} from 'vue-router'
 import {chainName, industryName} from "../selector/index.js";
 import axios from "../../api/api.js";
 
+const router=useRouter()
 const route=useRoute()
 const searchKey=ref()
 const enterpriseNum=ref('0')
@@ -125,10 +126,7 @@ function handleEnterpriseStatistic(){
 onMounted(()=>{
   updateChain()
 })
-const getRow=(row)=>{
-  console.log(row.enterpriseName)
-  return row
-}
+
 const tableRowClassName = ({row, rowIndex}) => {
   if (rowIndex % 2 == 0) {
     return "";
@@ -139,6 +137,22 @@ const tableRowClassName = ({row, rowIndex}) => {
 function getIndex(index){
   return index+1
 }
+
+const getRow=(row)=>{
+  console.log(row.enterpriseName)
+  navToEnterPriseInfo(row.enterpriseName)
+  return row
+}
+
+function navToEnterPriseInfo(enterpriseName){
+  router.push({
+    path:'enterprise_detail',
+    query:{
+      enterpriseName:enterpriseName
+    }
+  })
+}
+
 </script>
 
 <template>

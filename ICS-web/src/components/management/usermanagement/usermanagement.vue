@@ -38,6 +38,7 @@ const getData =  () => {
   }
   currentTableData.value = tables.value;
 }
+
 function handleUserData(){
   let tempTableData=[]
   axios({
@@ -50,8 +51,6 @@ function handleUserData(){
     }
     tableData.value=tempTableData
   })
-
-
 }
 
 watch(tableData,getData)
@@ -107,6 +106,7 @@ const dialogConfirm = async () => {
       dialogFormVisible.value = false;
       // 判断是新增还是编辑
       if (dialogTape.value == 'add') {
+
         // 添加到tableData
         tableData.value.push({
           ...tableForm.value,
@@ -115,7 +115,7 @@ const dialogConfirm = async () => {
         let index = tableData.value.findIndex(item => item.id === tableForm.value.id)
         console.log(index);
         // 根据当前索引替换对应数据
-        tableData.value[index] = tableForm.value
+        tableData.value[index] = tableForm.value;
       }
       totalItems.value = tableData.value.length; // 更新总数据条数
       // 更新分页数据

@@ -1,5 +1,6 @@
 <script setup>
 import {Monitor, OfficeBuilding, User,} from '@element-plus/icons-vue';
+
 </script>
 
 <template>
@@ -11,7 +12,7 @@ import {Monitor, OfficeBuilding, User,} from '@element-plus/icons-vue';
       <el-col :span="5" class="content" >
         <el-menu router class="el-menu-vertical-demo">
           <div class="menu-config">
-            <el-menu-item style="height: 10vh;justify-content: center;" index="/management/user">
+            <el-menu-item style="height: 10vh;justify-content: center;" index="/management/user" >
               <el-icon><User /></el-icon>
               <span>用户管理</span>
             </el-menu-item>
