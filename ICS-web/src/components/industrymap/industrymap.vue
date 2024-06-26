@@ -3,7 +3,10 @@
 import {ref,onMounted,watch} from "vue";
 import ChainSelector from "../selector/chainselector.vue";
 import axios from '../../api/api.js'
-import {chainName} from "../selector/index.js";
+import {useRouter} from "vue-router";
+import {chainName,industryName} from "../selector/index.js";
+
+const router=useRouter()
 
 // 公司总数
 const companyTotal = ref(0);
@@ -83,7 +86,7 @@ function handleTableData(enterprises,flag){
 }
 
 
-function handleChainChange(chain){
+function handleChainChange(){
 fetchData()
 
 }
@@ -94,6 +97,7 @@ console.log(row)
 onMounted(()=>{
   fetchData()
 })
+
 async function fetchData(){
   // 获取产业链信息
     axios({
@@ -137,6 +141,15 @@ async function fetchData(){
   }).then ((response)=>{
     if (response.data){
       valueRankTableData.value=handleTableData(response.data,1)
+    }
+  })
+}
+function navToIndustries(industry){
+  // industryName.value=industry
+  router.push({
+    path:'enterprise_base',
+    query:{
+      industry:industry
     }
   })
 }
@@ -187,7 +200,7 @@ async function fetchData(){
             </div>
             <div class="all-chain-list">
               <div class="chain-list-button" v-if="upButtonNames.length>0" v-for="(item, index) in upButtonNames" >
-                <el-button color="#2358b4" size="large">{{ item.name }}({{item.count}})</el-button>
+                <el-button color="#2358b4" @click="navToIndustries(item.name)" size="large">{{ item.name }}({{item.count}})</el-button>
               </div>
             </div>
           </div>

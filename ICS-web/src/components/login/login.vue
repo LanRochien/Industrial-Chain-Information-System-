@@ -1,6 +1,11 @@
 <script setup>
 import {reactive, ref} from 'vue'
 import axios from '../../api/api.js'
+import {useRouter} from "vue-router";
+import {ElMessage} from "element-plus";
+
+//定义路由
+const router=useRouter()
 const ruleFormRef = ref()
 
 const user=1
@@ -50,7 +55,7 @@ const rules = reactive({
 //API: validate 任一表单项被校验后触发
 const submitForm = (formEl,role) => {
   if (!formEl) return;
-
+//没有token怎么收？
   formEl.validate((valid) => {
     if (valid) {
       console.log(ruleForm)
@@ -68,12 +73,24 @@ const submitForm = (formEl,role) => {
           data: data,
 
         }).then((response) => {
-          if (timeVerification(response.data.expriration)){
-
+          if(response.data.userid != -1)
+          {
+          if (timeVerification(response.data.expiration)){
+            //跳转
+            router.push({
+              path:'/index'
+            })
           }
-          //处理token，检验时间
           console.log(response.data)
-        })
+        }
+          else {
+          //   用户名或密码错误,弹框
+            ElMessage.error('Oops, this is a error message.')
+            ruleForm.name=''
+            ruleForm.pass=''
+          }
+        }
+        )
       }
     else if(role == admin){
       let data={
@@ -88,9 +105,24 @@ const submitForm = (formEl,role) => {
         method: 'post',
         url: '/api/admin/login',
         data: data
-      }).then((response) => {
-        //   if(res.data.)
-        // console.log(response.data)
+      }).then((res) => {
+
+          if(res.data)
+          {
+            if (res.data.id!=-1){
+
+              router.push({
+                path:'/management'
+              })
+              console.log(response.data)
+
+            }
+            else {
+              ElMessage.error('请检查用户名和密码')
+
+            }
+          }
+
       })
     }
     } else {
@@ -98,8 +130,6 @@ const submitForm = (formEl,role) => {
     }
   });
 };
-
-
 
 // 字符串转时间戳函数
 const charToTime = (dateStr) => {
@@ -124,10 +154,6 @@ const timeVerification = (responseTimestampStr) => {
   }
 }
 
-const currentTimestamp = new Date().getTime();
-console.log(`当前时间戳: ${currentTimestamp}`);
-
-
 </script>
 
 <template>
@@ -135,7 +161,7 @@ console.log(`当前时间戳: ${currentTimestamp}`);
     <div class="container">
       <div class="header">
         <img src="../../assets/login/logo.svg" alt="">
-        <div class="enterprise-title">产业链智能推荐及精准招商平台</div>
+        <div class="title">产业链智能推荐及精准招商平台</div>
       </div>
       <div class="topside">
         <img src="../../assets/login/topside.svg" alt="">

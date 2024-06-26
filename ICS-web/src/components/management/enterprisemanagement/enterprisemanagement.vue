@@ -227,19 +227,19 @@ const formLabelWidth = '140px'; //宽度
 let dialogFormVisible = ref(false); //控制弹窗是否显示
 let dialogTape = ref('error');  //判断弹窗类型
 let tableForm = ref({
-  id: '',
-  enterprise: '',
-  phone: '',
-  email: '',
-  site: '',
-  district: '',
-  status:'',
+  enterpriseId: '',
+  enterpriseName: '',
+  enterprisePhone: '',
+  enterpriseEmail: '',
+  enterpriseWebsite: '',
+  enterpriseAddress: '',
+  enterpriseAppear:'',
   tag: [],
-  person: '',
-  patent: '',
-  output: '',
-  performance: '',
-  marketvalue: '',
+  enterprisePerson: '',
+  enterprisePatent: '',
+  enterpriseOutput: '',
+  enterprisePerformance: '',
+  enterpriseMarketvalue: '',
 })
 
 

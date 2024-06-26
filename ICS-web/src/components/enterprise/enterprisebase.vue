@@ -3,26 +3,23 @@ import Header from '../header/header.vue'
 import IndustrySelector from "../industryanalysis/industryselector/industryselector.vue";
 import ChainSelector from "../selector/chainselector.vue"
 import {ref ,watch,onMounted} from 'vue'
-import {chainName} from "../selector/index.js";
+import {useRoute } from 'vue-router'
+import {chainName, industryName} from "../selector/index.js";
 import axios from "../../api/api.js";
 
+const route=useRoute()
 const searchKey=ref()
 const enterpriseNum=ref('0')
 const enterpriseValue=ref('0')
 
 const enterpriseList=ref([
-  { name: '13',
-    industry: '2',
-    person: '33',
-    phone: '33',
-    rate:'dfd'
+  { enterpriseName: '13',
+    industryName: '2',
+    enterprisePerson: '33',
+    enterprisePhone: '33',
+    enterpriseRating:'dfd'
   },
-  { name: '9',
-    industry: '2',
-    person: '33',
-    phone: '33',
-    rate:'dfd'
-  },
+
 ])
 const enterpriseTable=ref()
 enterpriseTable.value=enterpriseList.value
@@ -38,7 +35,7 @@ watch(searchKey,()=>{
   }
 })
 watch(chainName,updateChain)
-
+watch(()=>route.query.industry,handleSwitchIndustry,{immediate:true})
 function updateChain(){
   handleIndustries()
   handleEnterpriseStatistic()
@@ -79,7 +76,7 @@ function handleIndustries(){
   })
 }
 function handleSwitchIndustry(industry){
-
+  let tempEnterpriseList=[]
   let data={
     industrychainName:chainName,
     industryName:industry
@@ -89,7 +86,17 @@ function handleSwitchIndustry(industry){
     url:'/api/enterprise/list',
     data :data,
   }).then((res)=>{
-  //获取企业列表
+      if(res.data){
+
+        let industries=res.data
+        let tempEnterprise={}
+        for( let industry of industries){
+          tempEnterprise=industry
+          tempEnterpriseList.push(tempEnterprise)
+        }
+      }
+    enterpriseList.value=tempEnterpriseList
+    enterpriseTable.value=enterpriseList.value
   })
 
 }
@@ -119,7 +126,7 @@ onMounted(()=>{
   updateChain()
 })
 const getRow=(row)=>{
-  console.log(row.name)
+  console.log(row.enterpriseName)
   return row
 }
 const tableRowClassName = ({row, rowIndex}) => {
@@ -188,11 +195,11 @@ function getIndex(index){
             <el-table size="small"  height="100%" :data="enterpriseTable"
                       :row-class-name="tableRowClassName" @row-click="getRow">
               <el-table-column type="index" label="序号" :index=getIndex />
-              <el-table-column  prop="name" label="企业名"/>
-              <el-table-column  prop="industry" label="相关产业"/>
-              <el-table-column  prop="person" label="联系人"/>
-              <el-table-column  prop="phone" label="联系电话"/>
-              <el-table-column  prop="rate" label="评分"/>
+              <el-table-column  prop="enterpriseName" label="企业名"/>
+              <el-table-column  prop="industryName" label="相关产业"/>
+              <el-table-column  prop="enterprisePerson" label="联系人"/>
+              <el-table-column  prop="enterprisePhone" label="联系电话"/>
+              <el-table-column  prop="enterpriseRating" label="评分"/>
 
             </el-table>
           </div>

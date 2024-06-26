@@ -60,8 +60,9 @@
      handleOtherRecommend()
      handleStatisticData()
   }
-   async function industryUpdate(industry){
-    return industry
+    function industryUpdate(){
+    handleOtherRecommend()
+
 }
     async function partUpdate(){
     handleStatisticData()
@@ -247,8 +248,9 @@
 
     comparisonData.value=tempList
   }
-  function navToIndustries(industry){
-    console.log(industry)
+  function switchToIndustry(industry){
+    industryName.value=industry
+
   }
   onMounted(()=>{
     handleIndustries()
@@ -269,7 +271,7 @@
     </Header>
     <div class="analysis-docker">
       <div class="analysis-left">
-        <IndustrySelector :top="topIndustry" :bottom="bottomIndustry" :mid="midIndustry" @to-industries="navToIndustries">
+        <IndustrySelector :top="topIndustry" :bottom="bottomIndustry" :mid="midIndustry" @to-industries="switchToIndustry">
 
         </IndustrySelector>
       </div>
