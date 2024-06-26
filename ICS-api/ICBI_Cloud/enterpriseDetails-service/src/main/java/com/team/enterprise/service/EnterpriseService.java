@@ -6,6 +6,7 @@ import com.team.enterprise.domain.ResponseReuslt.BasicReponse;
 import com.team.enterprise.domain.ResponseReuslt.EnterpriseList;
 import com.team.enterprise.domain.ResponseReuslt.EnterpriseResponseResult;
 import com.team.enterprise.domain.pojo.EnterpriseBusinessInformation;
+import com.team.enterprise.domain.pojo.Patent;
 
 import java.util.List;
 
@@ -17,4 +18,6 @@ public interface EnterpriseService extends IService<EnterpriseBasic> {
     EnterpriseBusinessInformation getBusinessInformation(String enterpriseName);
 
     String getCoreConfiguration(String enterpriseName);
+
+    Patent getPatent(String enterpriseName);
 }

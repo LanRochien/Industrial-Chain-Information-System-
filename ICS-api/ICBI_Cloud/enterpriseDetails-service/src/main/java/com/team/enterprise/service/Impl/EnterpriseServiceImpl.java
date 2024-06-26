@@ -47,6 +47,9 @@ public class EnterpriseServiceImpl
     @Autowired
     private CoreMapper coreMapper;
 
+    @Autowired
+    private PatentMapper patentMapper;
+
     @Override
     public List<EnterpriseList> getEnterpriseList(
             String inindustrychainName, String industryName) {
@@ -165,5 +168,24 @@ public class EnterpriseServiceImpl
         CoreConfiguration coreConfiguration = coreMapper.selectOne(configurationWrapper);
 
         return coreConfiguration.getConfiguration();
+    }
+
+    @Override
+    public Patent getPatent(String enterpriseName) {
+
+        //通过企业名获取企业基本信息
+        QueryWrapper queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("enterprise_name",enterpriseName);
+        EnterpriseBasic enterpriseBasic = enterpriseMapper.selectOne(queryWrapper);
+
+        //取出企业Id
+        Integer enterpriseId = enterpriseBasic.getEnterpriseId();
+
+        //更具企业Id取出专利信息
+        LambdaQueryWrapper<Patent> patentWrapper = new LambdaQueryWrapper<>();
+        patentWrapper.eq(Patent::getEnterpriseId,enterpriseId);
+        Patent patent = patentMapper.selectOne(patentWrapper);
+
+        return patent;
     }
 }

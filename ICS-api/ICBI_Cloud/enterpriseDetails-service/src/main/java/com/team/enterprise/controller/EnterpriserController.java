@@ -5,6 +5,7 @@ import com.team.enterprise.domain.ResponseReuslt.BasicReponse;
 import com.team.enterprise.domain.ResponseReuslt.EnterpriseList;
 import com.team.enterprise.domain.ResponseReuslt.EnterpriseResponseResult;
 import com.team.enterprise.domain.pojo.EnterpriseBusinessInformation;
+import com.team.enterprise.domain.pojo.Patent;
 import com.team.enterprise.service.EnterpriseService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -57,4 +58,10 @@ public class EnterpriserController {
         return enterpriseService.getCoreConfiguration(enterpriseName);
     }
 
+    //获取知识产权信息，获取专利信息
+    @GetMapping("/property")
+    public Patent getPatent(
+            @RequestParam(name = "enterprise")String enterpriseName){
+        return enterpriseService.getPatent(enterpriseName);
+    }
 }

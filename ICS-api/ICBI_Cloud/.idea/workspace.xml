@@ -4,8 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a2e2857e-0c0d-434a-8edd-748b82588b40" name="变更" comment="获取企业基本信息和获取工商信息完成">
-      <change afterPath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/mapper/CoreMapper.java" afterDir="false" />
+    <list default="true" id="a2e2857e-0c0d-434a-8edd-748b82588b40" name="变更" comment="获取企业核心配置完成">
+      <change afterPath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/mapper/PatentMapper.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/controller/EnterpriserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/controller/EnterpriserController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/service/EnterpriseService.java" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/service/EnterpriseService.java" afterDir="false" />
@@ -154,7 +154,7 @@
       <updated>1719318074665</updated>
       <workItem from="1719318082070" duration="33000" />
       <workItem from="1719326888701" duration="10515000" />
-      <workItem from="1719372324008" duration="12868000" />
+      <workItem from="1719372324008" duration="13907000" />
     </task>
     <task id="LOCAL-00003" summary="filter修改">
       <created>1719328994138</created>
@@ -191,7 +191,14 @@
       <option name="project" value="LOCAL" />
       <updated>1719383785919</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="获取企业核心配置完成">
+      <created>1719385429225</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1719385429225</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -226,19 +233,20 @@
     <MESSAGE value="企业增加修改完成，增加产业名" />
     <MESSAGE value="企业删除实现，企业管理完结" />
     <MESSAGE value="获取企业基本信息和获取工商信息完成" />
-    <option name="LAST_COMMIT_MESSAGE" value="获取企业基本信息和获取工商信息完成" />
+    <MESSAGE value="获取企业核心配置完成" />
+    <option name="LAST_COMMIT_MESSAGE" value="获取企业核心配置完成" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/controller/EnterpriserController.java</url>
-          <line>34</line>
+          <line>35</line>
           <option name="timeStamp" value="22" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/service/Impl/EnterpriseServiceImpl.java</url>
-          <line>56</line>
+          <line>59</line>
           <option name="timeStamp" value="25" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
