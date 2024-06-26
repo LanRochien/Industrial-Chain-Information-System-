@@ -171,7 +171,7 @@ public class EnterpriseServiceImpl
     }
 
     @Override
-    public Patent getPatent(String enterpriseName) {
+    public List<Patent> getPatent(String enterpriseName) {
 
         //通过企业名获取企业基本信息
         QueryWrapper queryWrapper = new QueryWrapper<>();
@@ -184,9 +184,9 @@ public class EnterpriseServiceImpl
         //更具企业Id取出专利信息
         LambdaQueryWrapper<Patent> patentWrapper = new LambdaQueryWrapper<>();
         patentWrapper.eq(Patent::getEnterpriseId,enterpriseId);
-        Patent patent = patentMapper.selectOne(patentWrapper);
+        List<Patent> patents = patentMapper.selectList(patentWrapper);
 
-        return patent;
+        return patents;
     }
 
     @Override

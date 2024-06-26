@@ -1,6 +1,7 @@
 <script setup>
 import {ref, onMounted, reactive, watch} from "vue";
-import {ElInput} from 'element-plus'
+import {ElInput,ElMessage} from 'element-plus'
+
 import axios from '../../../api/api.js'
 const ruleFormRef = ref();
 const tableData = ref([]);
@@ -38,7 +39,6 @@ const getData =  () => {
   }
   currentTableData.value = tables.value;
 }
-
 function handleUserData(){
   let tempTableData=[]
   axios({
@@ -51,6 +51,8 @@ function handleUserData(){
     }
     tableData.value=tempTableData
   })
+
+
 }
 
 watch(tableData,getData)
@@ -107,25 +109,74 @@ const dialogConfirm = async () => {
       // 判断是新增还是编辑
       if (dialogTape.value == 'add') {
 
+
         // 添加到tableData
         tableData.value.push({
           ...tableForm.value,
         })
+          handlePostAdd(tableForm.value)
+
       } else {
         let index = tableData.value.findIndex(item => item.id === tableForm.value.id)
         console.log(index);
         // 根据当前索引替换对应数据
-        tableData.value[index] = tableForm.value;
+        tableData.value[index] = tableForm.value
+        handlePostEdit(tableForm.value)
+
       }
       totalItems.value = tableData.value.length; // 更新总数据条数
       // 更新分页数据
       handleCurrentChange(currentPage.value);
+
     } else {
       console.log('表单验证失败');
     }
   })
 }
-
+// 发送编辑请求
+function handlePostEdit(data){
+  axios({
+    method:'put',
+    url:"/api/manage/editUser",
+    data:data
+  }).then((res)=>{
+    if (res.data){
+      console.log(res.data)
+      if(res.data.msg=="修改信息成功"){
+        ElMessage({
+          message: '修改信息成功.',
+          type: 'success',
+        })
+      }
+      else{
+        ElMessage.error('错误')
+      }
+    }
+  })
+}
+// 发送添加请求
+function handlePostAdd(data){
+  axios({
+    method:'post',
+    url:"/api/manage/addUser",
+    data:data
+  }).then((res)=>{
+    if (res.data){
+      console.log(res.data)
+      if(res.data.msg=="添加成功"){
+        ElMessage({
+          message: '添加成功.',
+          type: 'success',
+        })
+      }
+      else if (res.data.msg=='-1'){
+        ElMessage.error('用户名已存在,不能重复')
+      }
+    }
+  })
+}
+// 发送删除请求
+function handlePostDelete(){}
 // 删除操作
 const handleDelete = (index, row) => {
   console.log(index, row.id);
