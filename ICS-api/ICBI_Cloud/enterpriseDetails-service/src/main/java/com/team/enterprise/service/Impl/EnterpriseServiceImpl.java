@@ -188,4 +188,14 @@ public class EnterpriseServiceImpl
 
         return patent;
     }
+
+    @Override
+    public String getWarp(String enterpriseName) {
+        //通过企业名获取企业基本信息
+        QueryWrapper queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("enterprise_name",enterpriseName);
+        EnterpriseBasic enterpriseBasic = enterpriseMapper.selectOne(queryWrapper);
+
+        return enterpriseBasic.getPackagingProject();
+    }
 }

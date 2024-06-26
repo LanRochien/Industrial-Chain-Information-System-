@@ -64,4 +64,11 @@ public class EnterpriserController {
             @RequestParam(name = "enterprise")String enterpriseName){
         return enterpriseService.getPatent(enterpriseName);
     }
+
+    //获取包装项目
+    @GetMapping("/warp")
+    public String getWarp(
+            @RequestParam(name = "enterprise")String enterpriseName) {
+        return enterpriseService.getWarp(enterpriseName);
+    }
 }
