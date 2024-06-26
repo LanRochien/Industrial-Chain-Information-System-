@@ -15,4 +15,6 @@ public interface EnterpriseService extends IService<EnterpriseBasic> {
     BasicReponse getEnterpriseBasic(String enterpriseName);
 
     EnterpriseBusinessInformation getBusinessInformation(String enterpriseName);
+
+    String getCoreConfiguration(String enterpriseName);
 }

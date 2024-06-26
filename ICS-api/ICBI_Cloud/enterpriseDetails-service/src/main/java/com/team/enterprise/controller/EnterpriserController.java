@@ -50,4 +50,11 @@ public class EnterpriserController {
         return enterpriseService.getBusinessInformation(enterpriseName);
     }
 
+    //获取核心配置
+    @GetMapping("/core")
+    public String getCoreConfiguration(
+            @RequestParam(name = "enterprise")String enterpriseName){
+        return enterpriseService.getCoreConfiguration(enterpriseName);
+    }
+
 }

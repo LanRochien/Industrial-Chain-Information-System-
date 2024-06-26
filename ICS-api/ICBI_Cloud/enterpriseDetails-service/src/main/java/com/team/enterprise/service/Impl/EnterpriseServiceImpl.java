@@ -7,10 +7,7 @@ import com.team.domain.EnterpriseBasic;
 import com.team.enterprise.domain.ResponseReuslt.BasicReponse;
 import com.team.enterprise.domain.ResponseReuslt.EnterpriseList;
 import com.team.enterprise.domain.ResponseReuslt.EnterpriseResponseResult;
-import com.team.enterprise.domain.pojo.EnterpriseBusinessInformation;
-import com.team.enterprise.domain.pojo.Industry_Enterprise;
-import com.team.enterprise.domain.pojo.Industry;
-import com.team.enterprise.domain.pojo.Tag;
+import com.team.enterprise.domain.pojo.*;
 import com.team.enterprise.mapper.*;
 import com.team.enterprise.service.EnterpriseService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,6 +43,9 @@ public class EnterpriseServiceImpl
 
     @Autowired
     private BusinessInformationMapper businessInformationMapper;
+
+    @Autowired
+    private CoreMapper coreMapper;
 
     @Override
     public List<EnterpriseList> getEnterpriseList(
@@ -148,5 +148,22 @@ public class EnterpriseServiceImpl
         System.out.println(businessInformation);
         return businessInformation;
 
+    }
+
+    @Override
+    public String getCoreConfiguration(String enterpriseName) {
+        //通过企业名获取企业基本信息
+        QueryWrapper queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("enterprise_name",enterpriseName);
+        EnterpriseBasic enterpriseBasic = enterpriseMapper.selectOne(queryWrapper);
+
+        //取出企业Id
+        Integer enterpriseId = enterpriseBasic.getEnterpriseId();
+
+        LambdaQueryWrapper<CoreConfiguration> configurationWrapper = new LambdaQueryWrapper<>();
+        configurationWrapper.eq(CoreConfiguration::getEnterpriseId,enterpriseId);
+        CoreConfiguration coreConfiguration = coreMapper.selectOne(configurationWrapper);
+
+        return coreConfiguration.getConfiguration();
     }
 }
