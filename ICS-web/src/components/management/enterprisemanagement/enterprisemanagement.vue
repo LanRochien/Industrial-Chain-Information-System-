@@ -1,6 +1,7 @@
 <script setup>
 import {ref, nextTick, onMounted, reactive, watch} from "vue";
 import {ElInput} from 'element-plus'
+import axios from "../../../api/api.js";
 
 const ruleFormRef = ref()
 // 企业管理列表
@@ -185,6 +186,65 @@ const pageSize = 9;
 const totalItems = ref(tableData.value.length) //数据总条数
 const tables = ref([])
 
+
+function apiHandler(raw,flow){
+  //flow=0 api转local
+  // flow=1 local转api
+  let api={
+    enterpriseAppear:'',
+    enterpriseMarketvalue:'',
+    enterprisePerformance:'',
+    enterpriseOutput:'',
+    enterprisePatent:'',
+    enterprisePerson:'',
+    enterpriseAddress:'',
+    enterpriseWebsite:'',
+    enterpriseEmail:'',
+    enterprisePhone:'',
+    enterpriseName:'',
+    enterpriseId:'',
+    packagingProject:'',
+    enterpriseRating:'',
+    tag:[]
+  }
+  let local={
+    id: '',
+    enterprise: '',
+    phone: '',
+    email: '',
+    site: '',
+    district: '',
+    status:'',
+    tag: [],
+    person: '',
+    patent: '',
+    output: '',
+    performance: '',
+    marketvalue: '',
+  }
+  if (flow==0){
+    api=raw
+    local.id=api.enterpriseId
+    local.enterprise=api.enterpriseName
+    local.email=api.enterpriseEmail
+    local.phone=api.enterprisePhone
+    local.site=api.enterpriseWebsite
+    local.district=api.enterpriseAddress
+    local.status=api.enterpriseAppear
+    local.tag=api.tag
+    local.person=api.enterprisePerson
+    local.patent=api.enterprisePatent
+    local.output=api.enterpriseOutput
+    local.performance=api.enterprisePerformance
+    local.marketvalue=api.enterpriseMarketvalue
+
+    return local
+  }
+  if (flow==1){
+
+    return api
+  }
+}
 //页码变化
 const handleCurrentChange = page => {
   currentPage.value = page;
@@ -216,8 +276,22 @@ const getData = async () => {
   }
   currentTableData.value = tables.value;
 }
+function handleEnterpriseData(){
+  let tempTableData=[]
+  axios({
+    method:'get',
+    url:'/api/manage/getEnterprise'
+  }).then((res)=>{
+
+    for (let item of res.data){
+      tempTableData.push(apiHandler(item,0))
+    }
+    tableData.value=tempTableData
+  })
+}
+watch(tableData,getData)
 onMounted(async () => {
-  getData();
+  handleEnterpriseData()
 })
 
 
@@ -227,20 +301,21 @@ const formLabelWidth = '140px'; //宽度
 let dialogFormVisible = ref(false); //控制弹窗是否显示
 let dialogTape = ref('error');  //判断弹窗类型
 let tableForm = ref({
-  enterpriseId: '',
-  enterpriseName: '',
-  enterprisePhone: '',
-  enterpriseEmail: '',
-  enterpriseWebsite: '',
-  enterpriseAddress: '',
-  enterpriseAppear:'',
+  id: '',
+  enterprise: '',
+  phone: '',
+  email: '',
+  site: '',
+  district: '',
+  status:'',
   tag: [],
-  enterprisePerson: '',
-  enterprisePatent: '',
-  enterpriseOutput: '',
-  enterprisePerformance: '',
-  enterpriseMarketvalue: '',
+  person: '',
+  patent: '',
+  output: '',
+  performance: '',
+  marketvalue: '',
 })
+
 
 
 // 添加操作
