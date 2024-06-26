@@ -1,6 +1,6 @@
 <script setup>
 import {ref, onMounted, reactive, watch} from "vue";
-import {ElInput} from 'element-plus';
+import {ElInput, ElMessage} from 'element-plus';
 import axios from "../../../api/api.js";
 
 const ruleFormRef = ref();
@@ -28,41 +28,40 @@ const handleCurrentChange = page => {
   console.log(tables);
   currentTableData.value = tables.value;
 
-  // 更新总页数
-  const totalPages = Math.ceil(totalItems.value / pageSize);
-  if (currentPage.value > totalPages) {
-    currentPage.value = totalPages; // 如果当前页码大于总页数，则调整到最后一页
-  }
+  // // 更新总页数
+  // const totalPages = Math.ceil(totalItems.value / pageSize);
+  // if (currentPage.value > totalPages) {
+  //   currentPage.value = totalPages; // 如果当前页码大于总页数，则调整到最后一页
+  // }
 }
 
 // 获取数据
-const getData = async () => {
+const getData = () => {
   for (let i = 0; i < pageSize; i++) {
     if (tableData.value[i]) {
-
       tables.value.push(tableData.value[i])
     }
   }
   currentTableData.value = tables.value
 }
-function handleAdminData(){
-  let tempTableData=[]
-  axios({
-    method:'get',
-    url:'/api/manage/getAdmin'
-  }).then((res)=>{
 
-    for (let item of res.data.data){
+function handleAdminData() {
+  let tempTableData = []
+  axios({
+    method: 'get',
+    url: '/api/manage/getAdmin'
+  }).then((res) => {
+    for (let item of res.data.data) {
       tempTableData.push(item)
     }
-    tableData.value=tempTableData
+    tableData.value = tempTableData
   })
 }
 
-watch(tableData,getData)
+watch(tableData, getData)
 
-onMounted( () => {
-handleAdminData()
+onMounted(() => {
+  handleAdminData()
 })
 
 // 下面为增加、编辑弹窗
@@ -113,11 +112,13 @@ const dialogConfirm = async () => {
         tableData.value.push({
           ...tableForm.value,
         })
+        handlePostAdd(tableForm.value)
       } else {
         let index = tableData.value.findIndex(item => item.id === tableForm.value.id)
         console.log(index);
         // 根据当前索引替换对应数据
         tableData.value[index] = tableForm.value
+        // handlePostEdit(tableForm.value)
       }
       totalItems.value = tableData.value.length; // 更新总数据条数
       // 更新分页数据
@@ -128,12 +129,86 @@ const dialogConfirm = async () => {
   })
 }
 
+
+// 发送编辑请求  API接口没有
+// function handlePostEdit(data) {
+//   axios({
+//     method: 'put',
+//     url: "/api/manage/editUser",
+//     params: {
+//       id: data.id,
+//       userName: data.userName,
+//       password: data.password,
+//     }
+//   }).then((res) => {
+//     if (res.data) {
+//       console.log(res.data)
+//       if (res.data.msg == "修改信息成功") {
+//         ElMessage({
+//           message: '修改信息成功.',
+//           type: 'success',
+//         })
+//       } else{
+//         ElMessage.error('错误')
+//       }
+//     }
+//   })
+// }
+
+// 发送添加请求
+function handlePostAdd(data) {
+  axios({
+    method: 'post',
+    url: "/api/manage/addAdmin",
+    params: {
+      adminName: data.adminName,
+      password: data.password,
+    }
+  }).then((res) => {
+    if (res.data) {
+      console.log(res)
+      if (res.data.msg == "添加成功") {
+        ElMessage({
+          message: '添加成功.',
+          type: 'success',
+        })
+      } else {
+        ElMessage.error('错误')
+      }
+    }
+  })
+}
+
+// 发送删除请求
+function handlePostDelete(data) {
+  axios({
+    method: 'delete',
+    url: "/api/manage/delAdmin/{id}",
+    params: {
+      id: data.id,
+    }
+  }).then((res) => {
+    if (res.data) {
+      console.log(res.data)
+      if (res.data.msg == "删除成功") {
+        ElMessage({
+          message: '删除成功.',
+          type: 'success',
+        })
+      } else {
+        ElMessage.error('错误')
+      }
+    }
+  })
+}
+
 // 删除操作
 const handleDelete = (index, row) => {
   console.log(index, row.id);
   const deleteIndex = tableData.value.findIndex(item => item.id === row.id)
   if (deleteIndex !== -1) {
     tableData.value.splice(deleteIndex, 1);
+    handlePostDelete(tableForm.value)
     totalItems.value = tableData.value.length; // 更新总数据条数
     // 更新分页数据
     handleCurrentChange(currentPage.value);

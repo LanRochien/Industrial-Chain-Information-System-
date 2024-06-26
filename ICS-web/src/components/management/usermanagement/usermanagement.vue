@@ -1,8 +1,9 @@
 <script setup>
 import {ref, onMounted, reactive, watch} from "vue";
-import {ElInput,ElMessage} from 'element-plus'
+import {ElInput, ElMessage} from 'element-plus'
 
 import axios from '../../../api/api.js'
+
 const ruleFormRef = ref();
 const tableData = ref([]);
 
@@ -31,7 +32,7 @@ const handleCurrentChange = page => {
 }
 
 // 获取数据
-const getData =  () => {
+const getData = () => {
   for (let i = 0; i < pageSize; i++) {
     if (tableData.value[i]) {
       tables.value.push(tableData.value[i]);
@@ -39,24 +40,22 @@ const getData =  () => {
   }
   currentTableData.value = tables.value;
 }
-function handleUserData(){
-  let tempTableData=[]
-  axios({
-    method:'get',
-    url:'/api/manage/getUser'
-  }).then((res)=>{
 
-    for (let item of res.data.data){
+function handleUserData() {
+  let tempTableData = []
+  axios({
+    method: 'get',
+    url: '/api/manage/getUser'
+  }).then((res) => {
+    for (let item of res.data.data) {
       tempTableData.push(item)
     }
-    tableData.value=tempTableData
+    tableData.value = tempTableData
   })
-
-
 }
 
-watch(tableData,getData)
-onMounted( () => {
+watch(tableData, getData)
+onMounted(() => {
   handleUserData()
 })
 
@@ -108,13 +107,11 @@ const dialogConfirm = async () => {
       dialogFormVisible.value = false;
       // 判断是新增还是编辑
       if (dialogTape.value == 'add') {
-
-
         // 添加到tableData
         tableData.value.push({
           ...tableForm.value,
         })
-          handlePostAdd(tableForm.value)
+        handlePostAdd(tableForm.value)
 
       } else {
         let index = tableData.value.findIndex(item => item.id === tableForm.value.id)
@@ -122,67 +119,99 @@ const dialogConfirm = async () => {
         // 根据当前索引替换对应数据
         tableData.value[index] = tableForm.value
         handlePostEdit(tableForm.value)
-
       }
       totalItems.value = tableData.value.length; // 更新总数据条数
       // 更新分页数据
       handleCurrentChange(currentPage.value);
-
     } else {
       console.log('表单验证失败');
     }
   })
 }
+
 // 发送编辑请求
-function handlePostEdit(data){
+function handlePostEdit(data) {
   axios({
-    method:'put',
-    url:"/api/manage/editUser",
-    data:data
-  }).then((res)=>{
-    if (res.data){
+    method: 'put',
+    url: "/api/manage/editUser",
+    params: {
+      id: data.id,
+      userName: data.userName,
+      password: data.password,
+      type: data.type,
+      expiration: data.expiration
+    }
+  }).then((res) => {
+    if (res.data) {
       console.log(res.data)
-      if(res.data.msg=="修改信息成功"){
+      if (res.data.msg == "修改信息成功") {
         ElMessage({
           message: '修改信息成功.',
           type: 'success',
         })
-      }
-      else{
+      } else{
         ElMessage.error('错误')
       }
     }
   })
 }
+
 // 发送添加请求
-function handlePostAdd(data){
+function handlePostAdd(data) {
   axios({
-    method:'post',
-    url:"/api/manage/addUser",
-    data:data
-  }).then((res)=>{
-    if (res.data){
-      console.log(res.data)
-      if(res.data.msg=="添加成功"){
+    method: 'post',
+    url: "/api/manage/addUser",
+    params: {
+      userName: data.userName,
+      password: data.password,
+      type: data.type,
+      expiration: data.expiration
+    }
+  }).then((res) => {
+    if (res.data) {
+      console.log(res)
+      if (res.data.msg == "添加成功") {
         ElMessage({
           message: '添加成功.',
           type: 'success',
         })
-      }
-      else if (res.data.msg=='-1'){
+      } else if (res.data.msg == '-1') {
         ElMessage.error('用户名已存在,不能重复')
       }
     }
   })
 }
+
 // 发送删除请求
-function handlePostDelete(){}
+function handlePostDelete(data) {
+  axios({
+    method: 'delete',
+    url: "/api/manage/delUser/{id}",
+    params: {
+      id: data.id,
+    }
+  }).then((res) => {
+    if (res.data) {
+      console.log(res.data)
+      if (res.data.msg == "删除成功") {
+        ElMessage({
+          message: '删除成功.',
+          type: 'success',
+        })
+      } else {
+        ElMessage.error('删除操作失败')
+      }
+    }
+  })
+}
+
 // 删除操作
 const handleDelete = (index, row) => {
-  console.log(index, row.id);
+  console.log("行",row);
   const deleteIndex = tableData.value.findIndex(item => item.id === row.id)
   if (deleteIndex !== -1) {
     tableData.value.splice(deleteIndex, 1);
+    handlePostDelete(row)
     totalItems.value = tableData.value.length; // 更新总数据条数
     // 更新分页数据
     handleCurrentChange(currentPage.value);
@@ -244,16 +273,16 @@ const rules = reactive({
 
 
 // 以下为搜索
-const searchKey=ref()
-currentTableData.value=tableData.value
+const searchKey = ref()
+currentTableData.value = tableData.value
 
-watch(searchKey,()=>{
-  if (searchKey.value==''){
-    currentTableData.value=tableData.value
+watch(searchKey, () => {
+  if (searchKey.value == '') {
+    currentTableData.value = tableData.value
   }
 })
 
-function doSearch(key){
+function doSearch(key) {
   let data = tableData.value
 // fliter和正则表达式实现模糊搜索
   let reg = new RegExp(key)

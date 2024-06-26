@@ -10,7 +10,9 @@ function handleCoreData(data) {
   axios({
     method: 'get',
     url: '/api/enterprise/core',
-    data: data
+    params: {
+      enterpriseName: data
+    }
   }).then((res) => {
     console.log(res);
     configuration.value = res.data

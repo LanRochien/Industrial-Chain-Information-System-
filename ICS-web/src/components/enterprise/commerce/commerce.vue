@@ -25,12 +25,13 @@ const businessInformationTable = ref(
 let enterpriseName = '';
 
 function handleCommerceData(data) {
-
   enterpriseName = data
   axios({
     method: 'get',
     url: '/api/enterprise/commerce',
-    data: data
+    params: {
+      enterpriseName: data
+    }
   }).then((res) => {
     businessInformationTable.value = res.data
   })

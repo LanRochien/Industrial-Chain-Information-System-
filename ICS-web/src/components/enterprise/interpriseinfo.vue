@@ -1,5 +1,5 @@
 <script setup>
-import {ref, onMounted, watch} from 'vue'
+import {ref, watch} from 'vue'
 import axios from "axios";
 import {useRoute, useRouter} from 'vue-router'
 
@@ -27,24 +27,15 @@ function handleEnterpriseData(data) {
   axios({
     method: 'get',
     url: '/api/enterprise/basic',
-    data: data
+    params: {
+      enterprise: data,
+    }
   }).then((res) => {
     tableData.value = res.data
   })
 }
 
 watch(() => route.query.enterpriseName, handleEnterpriseData, {immediate: true})
-
-function navToCommerce(enterpriseName) {
-  router.push({
-    path: 'enterprise_detail',
-    query: {
-      enterpriseName: enterpriseName
-    }
-  })
-}
-
-
 </script>
 
 <template>

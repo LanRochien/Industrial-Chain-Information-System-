@@ -1,5 +1,5 @@
 <script setup>
-import {ref, computed,onMounted} from 'vue';
+import {ref, computed, onMounted} from 'vue';
 import axios from "axios";
 
 let project = ref();
@@ -11,7 +11,9 @@ function handleWarpData() {
   axios({
     method: 'get',
     url: '/api/enterprise/warp',
-    data: data
+    params: {
+      enterpriseName: data
+    }
   }).then((res) => {
     console.log(res);
     project.value = res.data;
@@ -36,7 +38,7 @@ onMounted(() => {
 <template>
   <div class="content">
     <div class="content-text">
-      {{ formattedConfiguration}}
+      {{ formattedConfiguration }}
     </div>
   </div>
 </template>

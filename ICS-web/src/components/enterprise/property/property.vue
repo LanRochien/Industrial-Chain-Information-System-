@@ -6,32 +6,34 @@ import {useRoute} from "vue-router";
 const route = useRoute()
 const propertyTableData = ref([
   {
-    enterpriseId:'',
-    patentName:'',
-    patentType:'',
-    patentStatus:'',
-    inventor:'',
-    configuration:''
+    enterpriseId: '',
+    patentName: '',
+    patentType: '',
+    patentStatus: '',
+    inventor: '',
+    configuration: ''
   },
 ]);
 
-function handlePropertyData(data){
-  let tempTableData=[]
+function handlePropertyData(data) {
+  let tempTableData = []
   axios({
-    method:'get',
-    url:'/api/enterprise/property',
-    data:data
-  }).then((res)=>{
+    method: 'get',
+    url: '/api/enterprise/property',
+    params: {
+      enterpriseName: data
+    }
+  }).then((res) => {
     console.log(res.data)
-    for (let item of res.data){
+    for (let item of res.data) {
       tempTableData.push(item);
     }
-    propertyTableData.value=tempTableData;
+    propertyTableData.value = tempTableData;
   })
 }
 
-function getIndex(index){
-  return index+1
+function getIndex(index) {
+  return index + 1
 }
 
 // 设置斑马线
