@@ -55,7 +55,7 @@ onMounted(()=>{
     },
     series: [
       {
-        name: '',
+        enterpriseName: '',
         type: 'pie',
         radius: ['40%', '70%'],
         avoidLabelOverlap: false,

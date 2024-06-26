@@ -1,5 +1,6 @@
 <script setup>
-import {ref, computed} from "vue";
+import {ref, computed, onMounted} from "vue";
+import axios from "axios";
 
 const enterprise = ref(
     {
@@ -35,25 +36,35 @@ const enterprise = ref(
 
 const businessInformationTable = ref(
     {
-      id: '1',
-      representative: '林某年',
-      number: '21325468798533221',
-      type: '11111111111@qq.com',
-      status: '存续',
-      date: '2020-12-20',
-      registeredCapital: '6300万人民币',
-      english: 'this is linmounian',
-      address: '中国石油大学',
-      paidInCapital: '6190万人民币',
-      code: '37892325-X',
-      scope: '行业制造业',
+      enterpriseId: '',
+      legalRepresentative: '',
+      businessRegistrationNumber: '',
+      companyType: '',
+      registrationStatus: '',
+      establishmentDate: '',
+      registeredCapital: '',
+      englishName: '',
+      registeredAddress: '',
+      paidInCapital: '',
+      organizationCode: '',
+      businessScope: '',
     }
 )
 
-// 添加文本缩进
-const formattedConfiguration = computed(() => {
-  return businessInformationTable.value.scope.split('\n').map(line => '        ' + line).join('\n');
-});
+function handleCommerceData(data) {
+  axios({
+    method: 'get',
+    url: '/api/enterprise/commerce',
+    data: data
+  }).then((res) => {
+    businessInformationTable.value = res.data
+  })
+}
+
+onMounted(() => {
+  handleCommerceData();
+})
+
 </script>
 
 
@@ -69,7 +80,7 @@ const formattedConfiguration = computed(() => {
             法定代表:
           </div>
           <div class="mid-content-element">
-            {{ businessInformationTable.representative }}
+            {{ businessInformationTable.legalRepresentative }}
           </div>
         </div>
         <div class="mid-information">
@@ -77,7 +88,7 @@ const formattedConfiguration = computed(() => {
             注册号码:
           </div>
           <div>
-            {{ businessInformationTable.number }}
+            {{ businessInformationTable.businessRegistrationNumber }}
           </div>
         </div>
         <div class="mid-information">
@@ -85,7 +96,7 @@ const formattedConfiguration = computed(() => {
             企业类型:
           </div>
           <div>
-            {{ businessInformationTable.type }}
+            {{ businessInformationTable.companyType }}
           </div>
         </div>
         <div class="mid-information">
@@ -93,7 +104,7 @@ const formattedConfiguration = computed(() => {
             等级状态:
           </div>
           <div>
-            {{ businessInformationTable.status }}
+            {{ businessInformationTable.registrationStatus }}
           </div>
         </div>
         <div class="mid-information">
@@ -101,7 +112,7 @@ const formattedConfiguration = computed(() => {
             成立日期:
           </div>
           <div>
-            {{ businessInformationTable.date }}
+            {{ businessInformationTable.establishmentDate }}
           </div>
         </div>
         <div class="mid-information">
@@ -117,7 +128,7 @@ const formattedConfiguration = computed(() => {
             英文名称:
           </div>
           <div>
-            {{ businessInformationTable.english }}
+            {{ businessInformationTable.englishName }}
           </div>
         </div>
         <div class="mid-information">
@@ -125,7 +136,7 @@ const formattedConfiguration = computed(() => {
             注册地址:
           </div>
           <div>
-            {{ businessInformationTable.address }}
+            {{ businessInformationTable.registeredAddress }}
           </div>
         </div>
         <div class="mid-information">
@@ -141,7 +152,7 @@ const formattedConfiguration = computed(() => {
             组织机构代码:
           </div>
           <div>
-            {{ businessInformationTable.code }}
+            {{ businessInformationTable.organizationCode }}
           </div>
         </div>
       </div>
