@@ -56,11 +56,9 @@ function handleUserData(){
 }
 
 watch(tableData,getData)
-
 onMounted( () => {
   handleUserData()
 })
-
 
 // 下面为增加、编辑弹窗
 // 添加弹窗

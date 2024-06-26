@@ -1,24 +1,38 @@
 <script setup>
-import {ref} from "vue";
+import {onMounted, ref} from "vue";
+import axios from "axios";
 
 const propertyTableData = ref([
   {
-    id:'1',
-    name:'原神',
-    type:'发明专利',
-    status:'公开',
-    inventor:'林某年',
-    configuration:'HTj2534679812312'
+    enterpriseId:'',
+    patentName:'',
+    patentType:'',
+    patentStatus:'',
+    inventor:'',
+    configuration:''
   },
-  {
-    id:'2',
-    name:'崩坏星穹铁道',
-    type:'发明专利',
-    status:'公开',
-    inventor:'林某年',
-    configuration:'HTj4488425865312'
-  }
 ]);
+
+function handlePropertyData(data){
+  let tempTableData=[]
+  axios({
+    method:'get',
+    url:'/api/enterprise/list',
+    data:data
+  }).then((res)=>{
+    for (let item of res.data.data){
+      console.log(item);
+      console.log(res.data.data)
+      tempTableData.push(item);
+    }
+    propertyTableData.value=tempTableData;
+  })
+}
+
+function getIndex(index){
+  return index+1
+  console.log(index);
+}
 
 // 设置斑马线
 const tableRowClassName = ({row, rowIndex}) => {
@@ -29,6 +43,9 @@ const tableRowClassName = ({row, rowIndex}) => {
   }
 };
 
+onMounted(() => {
+  handlePropertyData('123');
+})
 </script>
 
 <template>
@@ -37,10 +54,10 @@ const tableRowClassName = ({row, rowIndex}) => {
       <el-table size="small" :data="propertyTableData"
                 :row-class-name="tableRowClassName"
                 style="font-size: 2vh; height: 100%;width:95%; padding-top: 1vh; margin: 0 auto">
-        <el-table-column width="120vh" prop="id" label="序号"/>
-        <el-table-column width="300vh" prop="name" label="专利名称"/>
-        <el-table-column width="200vh" prop="type" label="专利类型"/>
-        <el-table-column width="200vh" prop="status" label="专利状态"/>
+        <el-table-column width="120vh" type="index" :index="getIndex" label="序号"/>
+        <el-table-column width="300vh" prop="patentName" label="专利名称"/>
+        <el-table-column width="200vh" prop="patentType" label="专利类型"/>
+        <el-table-column width="200vh" prop="patentStatus" label="专利状态"/>
         <el-table-column width="240vh" prop="inventor" label="发明人"/>
         <el-table-column width="400vh" prop="configuration" label="申请号"/>
       </el-table>
