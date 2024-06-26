@@ -1,86 +1,97 @@
 package com.team.enterprise.domain.pojo;
 
-import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-/**
- * 企业工商信息实体类
- */
-@TableName(value = "enterprise_BusinessInformation")
+@TableName(value = "enterprise_businessinformation")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class EnterpriseBusinessInformation {
-    /**
-     * 企业ID，唯一标识一个企业,
-     * 同时与企业基本信息表的enterprise_id关联
-     */
-    @TableId(value = "enterprise_id")
-    private int enterpriseId;
 
     /**
-     * 法定代表人姓名
+     * 企业ID
+     * 对应 enterprise_BusinessInformation 表中的 enterprise_id 字段
+     */
+    private Integer enterpriseId;
+
+    /**
+     * 法定代表人
+     * 对应 enterprise_BusinessInformation 表中的 legal_representative 字段
      */
     private String legalRepresentative;
 
     /**
-     * 工商注册号，企业的唯一注册编号
+     * 工商注册号
+     * 对应 enterprise_BusinessInformation 表中的 business_registration_number 字段
      */
-    private int businessRegistrationNumber;
+    private Integer businessRegistrationNumber;
 
     /**
-     * 企业类型，如有限公司、股份有限公司等
+     * 企业类型
+     * 对应 enterprise_BusinessInformation 表中的 company_type 字段
      */
     private String companyType;
 
     /**
-     * 注册状态，如正常、注销、吊销等
+     * 登记状态
+     * 对应 enterprise_BusinessInformation 表中的 registration_status 字段
      */
     private String registrationStatus;
 
     /**
-     * 成立日期，企业成立的日期
+     * 成立日期
+     * 对应 enterprise_BusinessInformation 表中的 establishment_date 字段
      */
     private Date establishmentDate;
 
-    public String getEstablishmentDate() {
+    public String getEstablishmentDate(){
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         return sdf.format(establishmentDate);
     }
 
-    /**
-     * 注册资本，企业在注册时申报的资本金额
-     */
-    private int registeredCapital;
 
     /**
-     * 企业的英文名称
+     * 注册资本
+     * 对应 enterprise_BusinessInformation 表中的 registered_capital 字段
+     */
+    private Integer registeredCapital;
+
+    /**
+     * 英文名称
+     * 对应 enterprise_BusinessInformation 表中的 english_name 字段
      */
     private String englishName;
 
     /**
-     * 企业的注册地址
+     * 注册地址
+     * 对应 enterprise_BusinessInformation 表中的 registered_address 字段
      */
     private String registeredAddress;
 
     /**
-     * 实缴资本，企业实际已经缴纳的资本金额
+     * 实缴资本
+     * 对应 enterprise_BusinessInformation 表中的 actual_paid_in_capital 字段
      */
     private Integer actualPaidInCapital;
 
     /**
-     * 组织机构代码，企业的组织机构代码证号
+     * 组织机构代码
+     * 对应 enterprise_BusinessInformation 表中的 organization_code 字段
      */
     private Integer organizationCode;
 
     /**
-     * 经营范围，企业可以从事的业务活动范围
+     * 经营范围
+     * 对应 enterprise_BusinessInformation 表中的 business_scope 字段
      */
     private String businessScope;
+
+    private static final long serialVersionUID = 1L;
 }

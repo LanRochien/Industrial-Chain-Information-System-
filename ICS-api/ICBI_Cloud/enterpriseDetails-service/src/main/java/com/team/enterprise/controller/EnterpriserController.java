@@ -1,7 +1,10 @@
 package com.team.enterprise.controller;
 
 import com.alibaba.nacos.shaded.org.checkerframework.checker.units.qual.A;
+import com.team.enterprise.domain.ResponseReuslt.BasicReponse;
 import com.team.enterprise.domain.ResponseReuslt.EnterpriseList;
+import com.team.enterprise.domain.ResponseReuslt.EnterpriseResponseResult;
+import com.team.enterprise.domain.pojo.EnterpriseBusinessInformation;
 import com.team.enterprise.service.EnterpriseService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -32,7 +35,19 @@ public class EnterpriserController {
         return  enterpriseService.getEnterpriseList(industrychainName,industryName);
     }
 
-    //获取企业基本信息
-//    @GetMapping("/basic")
+    //获取指定企业名的企业基本信息
+    @GetMapping("/basic")
+    public BasicReponse getEnterpriseBasic(
+            @RequestParam(name = "entprise")String enterpriseName){
+        return enterpriseService.getEnterpriseBasic(enterpriseName);
+    }
+
+
+    //获取工商信息
+    @GetMapping("/commerce")
+    public EnterpriseBusinessInformation getBusinessInformation(
+            @RequestParam(name = "enterprise")String enterpriseName){
+        return enterpriseService.getBusinessInformation(enterpriseName);
+    }
 
 }

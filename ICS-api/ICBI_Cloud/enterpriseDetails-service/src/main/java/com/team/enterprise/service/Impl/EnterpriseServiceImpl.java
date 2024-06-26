@@ -1,14 +1,17 @@
 package com.team.enterprise.service.Impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.team.domain.EnterpriseBasic;
+import com.team.enterprise.domain.ResponseReuslt.BasicReponse;
 import com.team.enterprise.domain.ResponseReuslt.EnterpriseList;
+import com.team.enterprise.domain.ResponseReuslt.EnterpriseResponseResult;
+import com.team.enterprise.domain.pojo.EnterpriseBusinessInformation;
 import com.team.enterprise.domain.pojo.Industry_Enterprise;
 import com.team.enterprise.domain.pojo.Industry;
-import com.team.enterprise.mapper.EnterpriseMapper;
-import com.team.enterprise.mapper.IndustryMapper;
-import com.team.enterprise.mapper.IndustryName_EnterpriseNameMappper;
+import com.team.enterprise.domain.pojo.Tag;
+import com.team.enterprise.mapper.*;
 import com.team.enterprise.service.EnterpriseService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -37,6 +40,12 @@ public class EnterpriseServiceImpl
 
     @Autowired
     private EnterpriseMapper enterpriseMapper;
+
+    @Autowired
+    private TagMapper tagMapper;
+
+    @Autowired
+    private BusinessInformationMapper businessInformationMapper;
 
     @Override
     public List<EnterpriseList> getEnterpriseList(
@@ -74,6 +83,70 @@ public class EnterpriseServiceImpl
         }
 
         return enterpriseLists;
+
+    }
+
+    @Override
+    public BasicReponse getEnterpriseBasic(String enterpriseName) {
+
+        //通过企业名获取企业基本信息
+        QueryWrapper queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("enterprise_name",enterpriseName);
+        EnterpriseBasic enterpriseBasic = enterpriseMapper.selectOne(queryWrapper);
+
+        //取出企业Id
+        Integer enterpriseId = enterpriseBasic.getEnterpriseId();
+
+
+        //通过企业Id获取tags
+        LambdaQueryWrapper<Tag> tagWrapper = new LambdaQueryWrapper<>();
+        tagWrapper.eq(Tag::getEnterpriseId,enterpriseId);
+        List<Tag> tagList = tagMapper.selectList(tagWrapper);
+
+        List<String> tags = new ArrayList<>();
+        for (Tag tag: tagList) {
+            String oneTag = tag.getTag();
+            tags.add(oneTag);
+        }
+
+        //为返回信息赋值
+        BasicReponse basicReponse = new BasicReponse();
+        basicReponse.setEnterpriseName(enterpriseBasic.getEnterpriseName());
+        basicReponse.setEnterpriseRating(enterpriseBasic.getEnterpriseRating());
+        basicReponse.setEnterprisePhone(enterpriseBasic.getEnterprisePhone());
+        basicReponse.setEnterpriseEmail(enterpriseBasic.getEnterpriseEmail());
+        basicReponse.setEnterpriseWebsite(enterpriseBasic.getEnterpriseWebsite());
+        basicReponse.setEnterpriseAddress(enterpriseBasic.getEnterpriseAddress());
+        basicReponse.setTagList(tags);
+        basicReponse.setEnterprisePerson(enterpriseBasic.getEnterprisePerson());
+        basicReponse.setEnterprisePatent(enterpriseBasic.getEnterprisePatent());
+        basicReponse.setEnterpriseOutput(enterpriseBasic.getEnterpriseOutput());
+        basicReponse.setEnterprisePerformance(enterpriseBasic.getEnterprisePerformance());
+        basicReponse.setEnterpriseMarketvalue(enterpriseBasic.getEnterpriseMarketvalue());
+        basicReponse.setEnterpriseAppear(enterpriseBasic.getEnterpriseAppear());
+
+        return basicReponse;
+    }
+
+    @Override
+    public EnterpriseBusinessInformation getBusinessInformation(String enterpriseName) {
+
+        //通过企业名获取企业基本信息
+        QueryWrapper queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("enterprise_name",enterpriseName);
+        EnterpriseBasic enterpriseBasic = enterpriseMapper.selectOne(queryWrapper);
+
+        //取出企业Id
+        Integer enterpriseId = enterpriseBasic.getEnterpriseId();
+
+        //取出对应的企业工商信息
+        LambdaQueryWrapper<EnterpriseBusinessInformation> businessWrapper
+                                    = new LambdaQueryWrapper<>();
+        businessWrapper.eq(EnterpriseBusinessInformation::getEnterpriseId,enterpriseId);
+        EnterpriseBusinessInformation businessInformation =
+                businessInformationMapper.selectOne(businessWrapper);
+        System.out.println(businessInformation);
+        return businessInformation;
 
     }
 }
