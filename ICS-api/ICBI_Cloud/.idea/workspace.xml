@@ -4,14 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a2e2857e-0c0d-434a-8edd-748b82588b40" name="变更" comment="获取企业知识产权信息完成">
+    <list default="true" id="a2e2857e-0c0d-434a-8edd-748b82588b40" name="变更" comment="获取包装项目完成，企业详情服务完结">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/controller/EnterpriserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/controller/EnterpriserController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/service/EnterpriseService.java" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/service/EnterpriseService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/service/Impl/EnterpriseServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/service/Impl/EnterpriseServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/target/classes/com/team/enterprise/controller/EnterpriserController.class" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/target/classes/com/team/enterprise/controller/EnterpriserController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/target/classes/com/team/enterprise/service/EnterpriseService.class" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/target/classes/com/team/enterprise/service/EnterpriseService.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/target/classes/com/team/enterprise/service/Impl/EnterpriseServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/target/classes/com/team/enterprise/service/Impl/EnterpriseServiceImpl.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -153,7 +150,8 @@
       <updated>1719318074665</updated>
       <workItem from="1719318082070" duration="33000" />
       <workItem from="1719326888701" duration="10515000" />
-      <workItem from="1719372324008" duration="14628000" />
+      <workItem from="1719372324008" duration="14872000" />
+      <workItem from="1719397093006" duration="522000" />
     </task>
     <task id="LOCAL-00003" summary="filter修改">
       <created>1719328994138</created>
@@ -204,7 +202,14 @@
       <option name="project" value="LOCAL" />
       <updated>1719386385345</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="获取包装项目完成，企业详情服务完结">
+      <created>1719387125084</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1719387125084</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -241,7 +246,8 @@
     <MESSAGE value="获取企业基本信息和获取工商信息完成" />
     <MESSAGE value="获取企业核心配置完成" />
     <MESSAGE value="获取企业知识产权信息完成" />
-    <option name="LAST_COMMIT_MESSAGE" value="获取企业知识产权信息完成" />
+    <MESSAGE value="获取包装项目完成，企业详情服务完结" />
+    <option name="LAST_COMMIT_MESSAGE" value="获取包装项目完成，企业详情服务完结" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -60,7 +60,7 @@ public class EnterpriserController {
 
     //获取知识产权信息，获取专利信息
     @GetMapping("/property")
-    public Patent getPatent(
+    public List<Patent> getPatent(
             @RequestParam(name = "enterprise")String enterpriseName){
         return enterpriseService.getPatent(enterpriseName);
     }

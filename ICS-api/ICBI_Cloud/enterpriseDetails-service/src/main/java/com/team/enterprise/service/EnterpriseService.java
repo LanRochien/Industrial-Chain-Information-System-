@@ -19,7 +19,7 @@ public interface EnterpriseService extends IService<EnterpriseBasic> {
 
     String getCoreConfiguration(String enterpriseName);
 
-    Patent getPatent(String enterpriseName);
+    List<Patent> getPatent(String enterpriseName);
 
     String getWarp(String enterpriseName);
 }
