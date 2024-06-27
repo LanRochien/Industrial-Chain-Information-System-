@@ -68,7 +68,6 @@ function apiHandler(raw, flow) {
     return local
   }
   if (flow == 1) {
-
     return api
   }
 }
@@ -144,6 +143,7 @@ let tableForm = ref({
   output: '',
   performance: '',
   marketvalue: '',
+  industryName: ''
 })
 
 
@@ -153,23 +153,8 @@ const handleAdd = () => {
   dialogFormVisible.value = true;
   tableForm.value = {};
 
-  // 重置表单验证状态
-  if (ruleFormRef.value) {
-    ruleFormRef.value.resetFields();
-  }
-}
-
-//编辑操作
-const handleEdit = (index, row) => {
-  dialogFormVisible.value = true;
-  dialogTape.value = 'edit';
-  console.log(row);
-  tableForm.value = {...row};
-
-  // 重置表单验证状态
-  if (ruleFormRef.value) {
-    ruleFormRef.value.resetFields();
-  }
+  // 重置tag验证状态
+  dynamicTags.value = []
 }
 
 //变更
@@ -218,7 +203,7 @@ function handlePostAdd(data) {
     }
   }).then((res) => {
     if (res.data) {
-      console.log('测试添加响应：',res.data)
+      console.log('测试添加响应：', res.data)
       if (res.data.code == "200") {
         tableForm.value.id = res.data.addEnterprise.enterpriseId; // 设置 Id
         // 添加到tableData
@@ -249,7 +234,7 @@ function handlePostDelete(data) {
     }
   }).then((res) => {
     if (res.data) {
-      console.log('删除响应测试：',res.data)
+      console.log('删除响应测试：', res.data)
       if (res.data.msg == "删除成功") {
         ElMessage({
           message: '删除成功.',
@@ -370,6 +355,25 @@ const validateStatus = (rule, value, callback) => {
   }
 }
 
+const validateTag = (rule, value, callback) => {
+  console.log('tagtagtag',value)
+  if (value === undefined || value === '') {
+    callback(new Error('请添加标签'));
+  } else {
+    callback();
+  }
+}
+
+const validateIndustryName = (rule, value, callback) => {
+  console.log('产业名：',value)
+  if (value === undefined || value === '') {
+    callback(new Error('请添加标签'));
+  } else {
+    callback();
+  }
+}
+
+
 // 定义数据的验证规则
 //trigger: 'blur' -> 验证逻辑的触发方式:字段失去焦点时
 const rules = reactive({
@@ -378,10 +382,11 @@ const rules = reactive({
   email: [{validator: validateEmail, trigger: 'blur'}],
   site: [{validator: validateSite, trigger: 'blur'}],
   district: [{validator: validateDistrict, trigger: 'blur'}],
-  // tag: [{validator: validateTag, trigger: 'blur'}],
+  tag: [{validator: validateTag, trigger: 'blur'}],
   person: [{validator: validatePerson, trigger: 'blur'}],
   patent: [{validator: validatePatent, trigger: 'blur'}],
   output: [{validator: validateOutput, trigger: 'blur'}],
+  industryName: [{validator: validateIndustryName, trigger: 'blur'}],
   performance: [{validator: validatePerformance, trigger: 'blur'}],
   marketvalue: [{validator: validateMarketValue, trigger: 'blur'}],
   status: [{validator: validateStatus, trigger: 'blur'}],
@@ -397,6 +402,9 @@ const handleClose = (tag) => {
   const index = dynamicTags.value.indexOf(tag)
   if (index >= 0) {
     dynamicTags.value.splice(index, 1)
+    console.log('11111111',dynamicTags.value)
+    tableForm.value.tag = [...dynamicTags.value]; // 更新 tableForm.tag
+
   }
 }
 
@@ -412,6 +420,7 @@ const showInput = () => {
 const handleInputConfirm = () => {
   if (inputValue.value) {
     dynamicTags.value.push(inputValue.value)
+    tableForm.value.tag = [...dynamicTags.value]; // 更新 tableForm.tag
   }
   inputVisible.value = false
   inputValue.value = ''
@@ -442,6 +451,99 @@ function doSearch(key) {
   totalItems.value = currentTableData.value.length; // 更新总数据条数
 }
 
+
+//以下为产业选择
+
+const handleChange = (value) => {
+  console.log('cccccccccccc',value[1]);
+};
+
+const options = [
+  {
+    label: '上游',
+    children: [
+      {
+        value: '半导体材料',
+        label: '半导体材料',
+      },
+      {
+        value: '半导体设备',
+        label: '半导体设备',
+      },
+      {
+        value: 'IP设计',
+        label: 'IP设计',
+      },
+      {
+        value: '高精度温控系统',
+        label: '高精度温控系统',
+      },
+      {
+        value: '芯片托盘',
+        label: '芯片托盘',
+      },
+      {
+        value: '传动装置',
+        label: '传动装置',
+      },
+      {
+        value: '高精度温控系统',
+        label: '高精度温控系统',
+      },
+    ],
+  },
+  {
+    label: '中游',
+    children: [
+      {
+        value: 'IC制造',
+        label: 'IC制造',
+      },
+      {
+        value: '晶圆制造',
+        label: '晶圆制造',
+      },
+      {
+        value: '刻蚀设备',
+        label: '刻蚀设备',
+      },
+      {
+        value: '薄膜沉积设备',
+        label: '薄膜沉积设备',
+      },
+      {
+        value: '离子注入设备',
+        label: '离子注入设备',
+      },
+    ],
+  },
+  {
+    label: '下游',
+    children: [
+      {
+        value: 'IC封装测试',
+        label: 'IC封装测试',
+      },
+      {
+        value: 'IC模组',
+        label: 'IC模组',
+      },
+      {
+        value: '模拟电路',
+        label: '模拟电路',
+      },
+      {
+        value: '晶体管',
+        label: '晶体管',
+      },
+      {
+        value: '光电子器件',
+        label: '光电子器件',
+      },
+    ],
+  },
+]
+
 </script>
 
 <template>
@@ -462,6 +564,7 @@ function doSearch(key) {
       <el-table :data="currentTableData" size="large" style="margin-left: 1vh; width:99%;height:72vh">
         <el-table-column fixed prop="id" label="企业ID" width="80"/>
         <el-table-column fixed prop="enterprise" label="企业名" width="150"/>
+        <el-table-column prop="industryName" label="产业名" width="150"/>
         <el-table-column label="上市状态" prop="status" width="100">
           <template #default="scope">
             <span v-if="scope.row.status === '否'">未上市</span>
@@ -496,7 +599,9 @@ function doSearch(key) {
             </el-button>
           </template>
           <template #default="scope">
-            <el-button size="large" type="danger" style="width:15vh;margin-left: 5px" @click="handleDelete(scope.$index, scope.row)">删除</el-button>
+            <el-button size="large" type="danger" style="width:15vh;margin-left: 5px"
+                       @click="handleDelete(scope.$index, scope.row)">删除
+            </el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -514,7 +619,7 @@ function doSearch(key) {
 
 
   <!--  弹窗-->
-  <el-dialog v-model="dialogFormVisible" :title="dialogTape==='add'?'新增企业信息':'编辑企业信息'" width="100vh">
+  <el-dialog v-model="dialogFormVisible" destroy-on-close="true" top="8vh" title="新增企业信息" width="100vh">
     <el-form :model="tableForm" ref="ruleFormRef" :rules="rules">
       <el-form-item label="企业名" prop="enterprise" :label-width="formLabelWidth">
         <el-input v-model="tableForm.enterprise" placeholder="请输入企业名称" autocomplete="off"/>
@@ -546,38 +651,41 @@ function doSearch(key) {
       <el-form-item label="市值" prop="marketvalue" :label-width="formLabelWidth">
         <el-input v-model="tableForm.marketvalue" placeholder="请输入市值" autocomplete="off"/>
       </el-form-item>
+      <el-form-item label="所属产业" prop="industryName" :label-width="formLabelWidth">
+        <el-cascader v-model="tableForm.industryName" :options="options" @change="handleChange"/>
+      </el-form-item>
       <el-form-item label="上市状态" prop="status" :label-width="formLabelWidth">
         <el-radio-group v-model="tableForm.status" class="ml-4">
           <el-radio value="否">未上市</el-radio>
           <el-radio value="是">已上市</el-radio>
         </el-radio-group>
       </el-form-item>
-      <!--      <el-form-item label="标签" :label-width="formLabelWidth">-->
-      <!--        <div class="flex gap-2">-->
-      <!--          <el-tag-->
-      <!--              style="margin: auto 1vh"-->
-      <!--              v-for="tag in dynamicTags"-->
-      <!--              :key="tag"-->
-      <!--              closable-->
-      <!--              :disable-transitions="false"-->
-      <!--              @close="handleClose(tag)"-->
-      <!--          >-->
-      <!--            {{ tag }}-->
-      <!--          </el-tag>-->
-      <!--          <el-input-->
-      <!--              v-if="inputVisible"-->
-      <!--              ref="InputRef"-->
-      <!--              v-model="inputValue"-->
-      <!--              class="w-20"-->
-      <!--              size="small"-->
-      <!--              @keyup.enter="handleInputConfirm"-->
-      <!--              @blur="handleInputConfirm"-->
-      <!--          />-->
-      <!--          <el-button v-else class="button-new-tag" size="small" @click="showInput">-->
-      <!--            + New Tag-->
-      <!--          </el-button>-->
-      <!--        </div>-->
-      <!--      </el-form-item>-->
+      <el-form-item label="标签" prop="tag" :label-width="formLabelWidth">
+        <div class="flex gap-2">
+          <el-tag
+              style="margin: auto 1vh"
+              v-for="tag in dynamicTags"
+              :key="tag"
+              closable
+              :disable-transitions="false"
+              @close="handleClose(tag)"
+          >
+            {{ tag }}
+          </el-tag>
+          <el-input
+              v-if="inputVisible"
+              ref="InputRef"
+              v-model="inputValue"
+              class="w-20"
+              size="small"
+              @keyup.enter="handleInputConfirm"
+              @blur="handleInputConfirm"
+          />
+          <el-button v-else class="button-new-tag" size="small" @click="showInput">
+            + New Tag
+          </el-button>
+        </div>
+      </el-form-item>
     </el-form>
     <template #footer>
       <div class="dialog-footer">
