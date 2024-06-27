@@ -1,6 +1,6 @@
 <script setup>
 import {ref, nextTick, onMounted, reactive, watch} from "vue";
-import {ElInput} from 'element-plus'
+import {ElInput, ElMessage} from 'element-plus'
 import axios from "../../../api/api.js";
 
 const ruleFormRef = ref()
@@ -14,34 +14,34 @@ const totalItems = ref(tableData.value.length) //数据总条数
 const tables = ref([])
 
 
-function apiHandler(raw,flow){
+function apiHandler(raw, flow) {
   //flow=0 api转local
   // flow=1 local转api
-  let api={
-    enterpriseAppear:'',
-    enterpriseMarketvalue:'',
-    enterprisePerformance:'',
-    enterpriseOutput:'',
-    enterprisePatent:'',
-    enterprisePerson:'',
-    enterpriseAddress:'',
-    enterpriseWebsite:'',
-    enterpriseEmail:'',
-    enterprisePhone:'',
-    enterpriseName:'',
-    enterpriseId:'',
-    packagingProject:'',
-    enterpriseRating:'',
-    tag:[]
+  let api = {
+    enterpriseAppear: '',
+    enterpriseMarketvalue: '',
+    enterprisePerformance: '',
+    enterpriseOutput: '',
+    enterprisePatent: '',
+    enterprisePerson: '',
+    enterpriseAddress: '',
+    enterpriseWebsite: '',
+    enterpriseEmail: '',
+    enterprisePhone: '',
+    enterpriseName: '',
+    enterpriseId: '',
+    packagingProject: '',
+    enterpriseRating: '',
+    tag: []
   }
-  let local={
+  let local = {
     id: '',
     enterprise: '',
     phone: '',
     email: '',
     site: '',
     district: '',
-    status:'',
+    status: '',
     tag: [],
     person: '',
     patent: '',
@@ -49,29 +49,30 @@ function apiHandler(raw,flow){
     performance: '',
     marketvalue: '',
   }
-  if (flow==0){
-    api=raw
-    local.id=api.enterpriseId
-    local.enterprise=api.enterpriseName
-    local.email=api.enterpriseEmail
-    local.phone=api.enterprisePhone
-    local.site=api.enterpriseWebsite
-    local.district=api.enterpriseAddress
-    local.status=api.enterpriseAppear
-    local.tag=api.tag
-    local.person=api.enterprisePerson
-    local.patent=api.enterprisePatent
-    local.output=api.enterpriseOutput
-    local.performance=api.enterprisePerformance
-    local.marketvalue=api.enterpriseMarketvalue
+  if (flow == 0) {
+    api = raw
+    local.id = api.enterpriseId
+    local.enterprise = api.enterpriseName
+    local.email = api.enterpriseEmail
+    local.phone = api.enterprisePhone
+    local.site = api.enterpriseWebsite
+    local.district = api.enterpriseAddress
+    local.status = api.enterpriseAppear
+    local.tag = api.tag
+    local.person = api.enterprisePerson
+    local.patent = api.enterprisePatent
+    local.output = api.enterpriseOutput
+    local.performance = api.enterprisePerformance
+    local.marketvalue = api.enterpriseMarketvalue
 
     return local
   }
-  if (flow==1){
+  if (flow == 1) {
 
     return api
   }
 }
+
 //页码变化
 const handleCurrentChange = page => {
   currentPage.value = page;
@@ -103,20 +104,21 @@ const getData = async () => {
   }
   currentTableData.value = tables.value;
 }
-function handleEnterpriseData(){
-  let tempTableData=[]
-  axios({
-    method:'get',
-    url:'/api/manage/getEnterprise'
-  }).then((res)=>{
 
-    for (let item of res.data){
-      tempTableData.push(apiHandler(item,0))
+function handleEnterpriseData() {
+  let tempTableData = []
+  axios({
+    method: 'get',
+    url: '/api/manage/getEnterprise'
+  }).then((res) => {
+    for (let item of res.data) {
+      tempTableData.push(apiHandler(item, 0))
     }
-    tableData.value=tempTableData
+    tableData.value = tempTableData
   })
 }
-watch(tableData,getData)
+
+watch(tableData, getData)
 onMounted(async () => {
   handleEnterpriseData()
 })
@@ -134,7 +136,7 @@ let tableForm = ref({
   email: '',
   site: '',
   district: '',
-  status:'',
+  status: '',
   tag: [],
   person: '',
   patent: '',
@@ -142,7 +144,6 @@ let tableForm = ref({
   performance: '',
   marketvalue: '',
 })
-
 
 
 // 添加操作
@@ -170,40 +171,104 @@ const handleEdit = (index, row) => {
   }
 }
 
-const dialogConfirm = async () => {
+//变更
+const dialogConfirm = () => {
   if (!ruleFormRef.value) return
 
-  await ruleFormRef.value.validate(async (valid) => {
+  ruleFormRef.value.validate((valid) => {
     if (valid) {
       dialogFormVisible.value = false;
       // 判断是新增还是编辑
       if (dialogTape.value === 'add') {
-        // 添加到tableData
-        tableData.value.push({
-          ...tableForm.value,
-        })
+        handlePostAdd(tableForm.value)
+
       } else {
         let updateIndex = tableData.value.findIndex(item => item.id === tableForm.value.id)
-        console.log("editIndex:"+updateIndex);
+        console.log("editIndex:" + updateIndex);
         // 根据当前索引替换对应数据
         tableData.value[updateIndex] = tableForm.value
         console.log(tableData.value)
       }
-      totalItems.value = tableData.value.length; // 更新总数据条数
-      // 更新分页数据
-      handleCurrentChange(currentPage.value);
     } else {
       console.log('表单验证失败');
     }
   })
 }
 
+// 发送添加请求
+function handlePostAdd(data) {
+  axios({
+    method: 'post',
+    url: "/api/manage/addEnterprise",
+    params: {
+      enterprise: data.enterprise,
+      phone: data.phone,
+      email: data.email,
+      site: data.site,
+      district: data.district,
+      tag: data.tag,
+      person: data.person,
+      patent: data.patent,
+      output: data.output,
+      performance: data.performance,
+      marketvalue: data.marketvalue,
+      status: data.status,
+      industryName: data.industryName
+    }
+  }).then((res) => {
+    if (res.data) {
+      console.log('测试添加响应：',res.data)
+      if (res.data.code == "200") {
+        tableForm.value.id = res.data.addEnterprise.enterpriseId; // 设置 Id
+        // 添加到tableData
+        tableData.value.push({
+          ...tableForm.value,
+        })
+        totalItems.value = tableData.value.length;
+        handleCurrentChange(currentPage.value);
+        console.log(tableData.value)
+        ElMessage({
+          message: '添加成功.',
+          type: 'success',
+        })
+      } else if (res.data.code == '-1') {
+        ElMessage.error('添加失败，企业已存在')
+      }
+    }
+  })
+}
+
+// 发送删除请求
+function handlePostDelete(data) {
+  axios({
+    method: 'delete',
+    url: "/api/manage/delEnterprise",
+    params: {
+      enterprise: data.enterprise,
+    }
+  }).then((res) => {
+    if (res.data) {
+      console.log('删除响应测试：',res.data)
+      if (res.data.msg == "删除成功") {
+        ElMessage({
+          message: '删除成功.',
+          type: 'success',
+        })
+      } else {
+        ElMessage.error('错误')
+      }
+    }
+  })
+}
+
 // 删除操作
 const handleDelete = (index, row) => {
-  console.log(index, row.id);
+  console.log("删除操作所在行：", row);
   const deleteIndex = tableData.value.findIndex(item => item.id === row.id)
   if (deleteIndex !== -1) {
+    console.log("删除测试");
     tableData.value.splice(deleteIndex, 1);
+    handlePostDelete(row);
     totalItems.value = tableData.value.length; // 更新总数据条数
     // 更新分页数据
     handleCurrentChange(currentPage.value);
@@ -353,12 +418,12 @@ const handleInputConfirm = () => {
 
 
 // 以下为搜索
-const searchKey=ref()
-currentTableData.value=tableData.value
+const searchKey = ref()
+currentTableData.value = tableData.value
 
-watch(searchKey,()=>{
-  if (searchKey.value==''){
-    currentTableData.value=tableData.value
+watch(searchKey, () => {
+  if (searchKey.value == '') {
+    currentTableData.value = tableData.value
   }
 
   // // 使用 nextTick 确保视图更新
@@ -367,7 +432,7 @@ watch(searchKey,()=>{
   // });
 })
 
-function doSearch(key){
+function doSearch(key) {
   let data = tableData.value
 // fliter和正则表达式实现模糊搜索
   let reg = new RegExp(key)
@@ -413,15 +478,15 @@ function doSearch(key){
         <el-table-column prop="marketvalue" label="市值" width="100"/>
         <el-table-column prop="tag" label="标签" width="180">
           <template #default="scope">
-              <el-tag
-                  class="tag-margin"
-                  type="primary"
-                  v-for="(tag, index) in scope.row.tag"
-                  :key="index"
-                  @close="handleClose(tag)"
-              >
-                {{ tag }}
-              </el-tag>
+            <el-tag
+                class="tag-margin"
+                type="primary"
+                v-for="(tag, index) in scope.row.tag"
+                :key="index"
+                @close="handleClose(tag)"
+            >
+              {{ tag }}
+            </el-tag>
           </template>
         </el-table-column>
         <el-table-column fixed="right" width="180px" style="justify-content: center">
@@ -430,8 +495,7 @@ function doSearch(key){
             </el-button>
           </template>
           <template #default="scope">
-            <el-button size="large" @click="handleEdit(scope.$index, scope.row)">编辑</el-button>
-            <el-button size="large" type="danger" @click="handleDelete(scope.$index, scope.row)">删除</el-button>
+            <el-button size="large" type="danger" style="width:15vh;margin-left: 5px" @click="handleDelete(scope.$index, scope.row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -482,37 +546,37 @@ function doSearch(key){
         <el-input v-model="tableForm.marketvalue" placeholder="请输入市值" autocomplete="off"/>
       </el-form-item>
       <el-form-item label="上市状态" prop="status" :label-width="formLabelWidth">
-        <el-radio-group v-model="tableForm.type" class="ml-4">
+        <el-radio-group v-model="tableForm.status" class="ml-4">
           <el-radio value="否">未上市</el-radio>
           <el-radio value="是">已上市</el-radio>
         </el-radio-group>
       </el-form-item>
-<!--      <el-form-item label="标签" :label-width="formLabelWidth">-->
-<!--        <div class="flex gap-2">-->
-<!--          <el-tag-->
-<!--              style="margin: auto 1vh"-->
-<!--              v-for="tag in dynamicTags"-->
-<!--              :key="tag"-->
-<!--              closable-->
-<!--              :disable-transitions="false"-->
-<!--              @close="handleClose(tag)"-->
-<!--          >-->
-<!--            {{ tag }}-->
-<!--          </el-tag>-->
-<!--          <el-input-->
-<!--              v-if="inputVisible"-->
-<!--              ref="InputRef"-->
-<!--              v-model="inputValue"-->
-<!--              class="w-20"-->
-<!--              size="small"-->
-<!--              @keyup.enter="handleInputConfirm"-->
-<!--              @blur="handleInputConfirm"-->
-<!--          />-->
-<!--          <el-button v-else class="button-new-tag" size="small" @click="showInput">-->
-<!--            + New Tag-->
-<!--          </el-button>-->
-<!--        </div>-->
-<!--      </el-form-item>-->
+      <!--      <el-form-item label="标签" :label-width="formLabelWidth">-->
+      <!--        <div class="flex gap-2">-->
+      <!--          <el-tag-->
+      <!--              style="margin: auto 1vh"-->
+      <!--              v-for="tag in dynamicTags"-->
+      <!--              :key="tag"-->
+      <!--              closable-->
+      <!--              :disable-transitions="false"-->
+      <!--              @close="handleClose(tag)"-->
+      <!--          >-->
+      <!--            {{ tag }}-->
+      <!--          </el-tag>-->
+      <!--          <el-input-->
+      <!--              v-if="inputVisible"-->
+      <!--              ref="InputRef"-->
+      <!--              v-model="inputValue"-->
+      <!--              class="w-20"-->
+      <!--              size="small"-->
+      <!--              @keyup.enter="handleInputConfirm"-->
+      <!--              @blur="handleInputConfirm"-->
+      <!--          />-->
+      <!--          <el-button v-else class="button-new-tag" size="small" @click="showInput">-->
+      <!--            + New Tag-->
+      <!--          </el-button>-->
+      <!--        </div>-->
+      <!--      </el-form-item>-->
     </el-form>
     <template #footer>
       <div class="dialog-footer">
@@ -563,7 +627,7 @@ function doSearch(key){
   height: 5vh;
 }
 
-.tag-margin{
+.tag-margin {
   margin-left: 1vh;
   margin-top: 5px;
 }
@@ -571,6 +635,7 @@ function doSearch(key){
 .el-alert {
   margin: 20px 0 0;
 }
+
 .el-alert:first-child {
   margin: 0;
 }

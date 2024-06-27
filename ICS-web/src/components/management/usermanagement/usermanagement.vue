@@ -47,11 +47,14 @@ function handleUserData() {
     method: 'get',
     url: '/api/manage/getUser'
   }).then((res) => {
+
     for (let item of res.data.data) {
       tempTableData.push(item)
     }
     tableData.value = tempTableData
   })
+
+
 }
 
 watch(tableData, getData)
@@ -99,20 +102,14 @@ const handleEdit = (index, row) => {
 }
 
 // 变更
-const dialogConfirm = async () => {
+const dialogConfirm = () => {
   if (!ruleFormRef.value) return
-
-  await ruleFormRef.value.validate(async (valid) => {
+  ruleFormRef.value.validate((valid) => {
     if (valid) {
       dialogFormVisible.value = false;
       // 判断是新增还是编辑
       if (dialogTape.value == 'add') {
-        // 添加到tableData
-        tableData.value.push({
-          ...tableForm.value,
-        })
         handlePostAdd(tableForm.value)
-
       } else {
         let index = tableData.value.findIndex(item => item.id === tableForm.value.id)
         console.log(index);
@@ -120,9 +117,6 @@ const dialogConfirm = async () => {
         tableData.value[index] = tableForm.value
         handlePostEdit(tableForm.value)
       }
-      totalItems.value = tableData.value.length; // 更新总数据条数
-      // 更新分页数据
-      handleCurrentChange(currentPage.value);
     } else {
       console.log('表单验证失败');
     }
@@ -143,13 +137,15 @@ function handlePostEdit(data) {
     }
   }).then((res) => {
     if (res.data) {
-      console.log(res.data)
       if (res.data.msg == "修改信息成功") {
+        totalItems.value = tableData.value.length;
+        handleCurrentChange(currentPage.value);
+        console.log('修改响应测试：',res.data)
         ElMessage({
           message: '修改信息成功.',
           type: 'success',
         })
-      } else{
+      } else {
         ElMessage.error('错误')
       }
     }
@@ -169,8 +165,16 @@ function handlePostAdd(data) {
     }
   }).then((res) => {
     if (res.data) {
-      console.log(res)
+      console.log(res.data)
       if (res.data.msg == "添加成功") {
+        tableForm.value.id = res.data.data.userId; // 设置 userId
+        // 添加到tableData
+        tableData.value.push({
+          ...tableForm.value,
+        })
+        totalItems.value = tableData.value.length;
+        handleCurrentChange(currentPage.value);
+        console.log(tableData.value)
         ElMessage({
           message: '添加成功.',
           type: 'success',
@@ -192,14 +196,14 @@ function handlePostDelete(data) {
     }
   }).then((res) => {
     if (res.data) {
-      console.log(res.data)
+      console.log('删除响应测试：',res.data)
       if (res.data.msg == "删除成功") {
         ElMessage({
           message: '删除成功.',
           type: 'success',
         })
       } else {
-        ElMessage.error('删除操作失败')
+        ElMessage.error('错误')
       }
     }
   })
@@ -207,11 +211,12 @@ function handlePostDelete(data) {
 
 // 删除操作
 const handleDelete = (index, row) => {
-  console.log("行",row);
+  console.log("删除操作所在行：", row);
   const deleteIndex = tableData.value.findIndex(item => item.id === row.id)
   if (deleteIndex !== -1) {
+    console.log("删除测试");
     tableData.value.splice(deleteIndex, 1);
-    handlePostDelete(row)
+    handlePostDelete(row);
     totalItems.value = tableData.value.length; // 更新总数据条数
     // 更新分页数据
     handleCurrentChange(currentPage.value);

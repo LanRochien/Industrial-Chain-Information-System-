@@ -156,6 +156,8 @@ watch(() => route.query.enterpriseName, handleEnterpriseData, {immediate: true})
 
 .enterprise-image {
   border: 1px solid rgba(255, 255, 255, 0.8);
+  background-color: #d30c25;
+
 }
 
 .enterprise-information {
