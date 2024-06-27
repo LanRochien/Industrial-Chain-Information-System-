@@ -30,8 +30,8 @@ public class EnterpriseController {
 
     //获取全部企业的基本信息
     @RequestMapping("/getEnterprise")
-    public List<EnterpriseBasic> getAllEnterprise(){
-        return entepriseService.list();
+    public List<AddEnterprise> getAllEnterprise(){
+        return entepriseService.GetAllEnterprise();
     }
 
 

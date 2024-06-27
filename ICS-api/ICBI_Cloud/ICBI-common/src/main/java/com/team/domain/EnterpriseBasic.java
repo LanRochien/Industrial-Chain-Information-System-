@@ -42,7 +42,7 @@ public class EnterpriseBasic implements Serializable {
 
     private String enterpriseAppear;
 
-    private String tag;
+    private String imageUrl;
 
     private String packagingProject;
 

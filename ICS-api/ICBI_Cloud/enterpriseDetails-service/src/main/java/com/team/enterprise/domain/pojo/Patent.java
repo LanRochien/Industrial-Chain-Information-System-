@@ -19,7 +19,7 @@ public class Patent {
      * 同时与企业基本信息表的enterprise_id关联
      */
     @TableId(value = "enterprise_id")
-    private int enterpriseId;
+    private Integer enterpriseId;
 
     /**
      * 专利名称
