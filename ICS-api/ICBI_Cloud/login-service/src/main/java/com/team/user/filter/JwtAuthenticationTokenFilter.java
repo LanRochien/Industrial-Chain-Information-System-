@@ -38,13 +38,23 @@ public class JwtAuthenticationTokenFilter extends OncePerRequestFilter {
         }
 
         //解析token
-        String name;
+        String name = "";
         try {
             Claims claims = JwtUtil.parseJWT(token);
             name = claims.getSubject(); //获取生成的用户id
         } catch (Exception e) {
             e.printStackTrace();
-            throw new RuntimeException("token非法");
+            // 设置 HTTP 状态码为 403 Forbidden
+            response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+            // 设置响应内容类型为 JSON
+            response.setContentType("application/json;charset=UTF-8");
+            // 获取 PrintWriter 对象
+            PrintWriter writer = response.getWriter();
+            // 写入错误信息
+            writer.write("{\"error\":\"token非法\"}");
+            // 刷新并关闭 PrintWriter
+            writer.flush();
+            return;
         }
         //从redis中获取该用户信息
         String redisKey1 = "loginadmin:" + name; //匹配管理员存储的redis

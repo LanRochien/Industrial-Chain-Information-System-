@@ -39,7 +39,7 @@ public class EnterpriserController {
     //获取指定企业名的企业基本信息
     @GetMapping("/basic")
     public BasicReponse getEnterpriseBasic(
-            @RequestParam(name = "entprise")String enterpriseName){
+            @RequestParam(name = "enterprise")String enterpriseName){
         return enterpriseService.getEnterpriseBasic(enterpriseName);
     }
 

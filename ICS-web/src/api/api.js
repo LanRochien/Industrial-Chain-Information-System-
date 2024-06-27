@@ -2,21 +2,24 @@ import axios from 'axios';
 import {Message} from "@element-plus/icons-vue";
 
 
-axios.defaults.baseURL ='https://mock.apipark.cn/m1/4680660-4332085-default'; //配置请求地址
-axios.defaults.timeout = 50000; //超时终止请求
-axios.defaults.headers.post['Content-Type'] = 'application/x-www-form-urlencoded';
-axios.defaults.headers.post['Authorization']=''
+axios.defaults.baseURL ='http://localhost:10030'; //配置请求地址
+axios.defaults.timeout = 500000; //超时终止请求
+axios.defaults.headers.post['Content-Type'] = 'application/json';
+// axios.defaults.headers.post['Authorization']=''
+axios.defaults.headers.post['token']=''
+// axios.defaults.headers.post['Access-Control-Allow-Origin']='*'
 axios.defaults.withCredentials = true;
 
 axios.interceptors.request.use(config => {
     //Ajax请求执行该方法，请求带上token
-    // var token = localStorage.getItem('userToken');
-    var token = $cookies.get('userToken')
+    var token = localStorage.getItem('token');
+    // var token = $cookies.get('userToken')
+
     const refreshToken = localStorage.getItem('refreshToken');
 
 
-    if (token !== null && token !== undefined && token !== '') {
-        config.headers.Authorization = token;
+    if (token !== null && token !== undefined ) {
+        config.headers.token = token;
         var host = window.location.host;
         config.headers['appHost'] = host;
     }

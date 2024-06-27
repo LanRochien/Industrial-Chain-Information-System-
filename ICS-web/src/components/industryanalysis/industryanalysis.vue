@@ -89,7 +89,10 @@
     axios({
       methods:'get',
       url:'/api/industry/statistic',
-      data:data
+      params:{
+          industrychainName:chainName.value,
+          industrychainDivision:part.value
+      }
     }).then((res)=>{
       let enterprises=res.data.enterprise
       let performances=res.data.performance
@@ -119,10 +122,7 @@
   }
   function handlePartEnterprise(){
     let tempTable=[]
-    let tempItem={
-      name:'',
-      rate:''
-    }
+
     let data={
       industrychainName:chainName,
       industrychainDivision:part
@@ -130,10 +130,18 @@
     axios({
       methods:'get',
       url:'/api/recommend/industrychain/part',
-      data:data
+      params:{
+          industrychainName:chainName.value,
+          industrychainDivision:part.value
+      }
+
     }).then((res)=>{
         if (res.data){
           for (let item of res.data){
+              let tempItem={
+                  name:'',
+                  rate:''
+              }
             tempItem.name=item.enterpriseName
             tempItem.rate=item.enterpriseRating
             tempTable.push(tempItem)
@@ -144,45 +152,47 @@
   }
   function handleOtherRecommend(){
     let tempPointTable=[]
-    let tempPointItem={
-      name:'',
-      rate:''
-    }
+
     let templocalTable=[]
-    let templocalItem={
-      name:'',
-      rate:''
-    }
-    let point={
-      industrychainName:chainName,
-      industryName:chainName
-    }
-    let local={
-      industrychainName:chainName,
-      industryName:chainName
-    }
+
     //重点推荐请求
     axios({
       method:'get',
       url:'/api/recommend/enterprise/key_investment',
-      data:point
+      params: {
+          industrychainName:chainName.value,
+          industryName:industryName.value
+      }
     }).then((res)=>{
       if (res.data){
+
         for (let item of res.data){
+            let tempPointItem={
+                name:'',
+                rate:''
+            }
           tempPointItem.name=item.enterpriseName
           tempPointItem.rate=item.enterpriseRating
           tempPointTable.push(tempPointItem)
         }
         pointTableData.value=tempPointTable
+
       }
     })
     axios({
       method:'get',
       url:'/api/recommend/enterprise/local',
-      data:local
+      params:{
+          industrychainName:chainName.value,
+          industryName:industryName.value
+      }
     }).then((res)=>{
       if (res.data){
         for (let item of res.data){
+            let templocalItem={
+                name:'',
+                rate:''
+            }
           templocalItem.name=item.enterpriseName
           templocalItem.rate=item.enterpriseRating
           templocalTable.push(templocalItem)
@@ -194,13 +204,14 @@
     //获取和产业相关数据
   function handleIndustry(chain){
     let buttonList=[]
-
     if (chain)
-      for (let item in chain){//处理后端map数据
-        let buttonItem={}
-        buttonItem.name = item
-        buttonItem.count = chain[item]
+      for (let item of chain){//处理后端map数据
+          let buttonItem={}
+          for(let it in item){
+        buttonItem.name = it
+        buttonItem.count = item[it]
         buttonList.push(buttonItem)
+      }
       }
     return buttonList
   }
@@ -211,13 +222,16 @@
     axios({
       method: 'get',
       url: '/api/industrychain/information',
-      data: industrychainName,
+      params: {
+          industrychainName:chainName.value
+      }
     }).then((res)=>{
     if(res){
       let industry = res.data
-      topIndustry.value = handleIndustry(industry.top[0])
-      midIndustry.value = handleIndustry(industry.mid[0])
-      bottomIndustry.value = handleIndustry(industry.bottom[0])
+      topIndustry.value = handleIndustry(industry.top)
+      midIndustry.value = handleIndustry(industry.mid)
+      bottomIndustry.value = handleIndustry(industry.bottom)
+        industryName.value=topIndustry.value[0].name
       handleComparison()
     }
     })

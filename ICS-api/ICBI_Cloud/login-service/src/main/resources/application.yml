@@ -4,6 +4,14 @@ spring:
     username: root
     password: 123456
     driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      connection-timeout: 3000000
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      auto-commit: true
+      pool-name: HikariCP
   redis:
     host: 47.121.123.45
     port: 6379
@@ -23,7 +31,12 @@ spring:
     nacos:
       discovery:
         server-addr: 47.121.123.45:8848
+
 server:
+  servlet:
+    session:
+      # 配置会话超时
+      timeout: 500s
   port: 8080
 
 mybatis-plus: #配置打印Mybatis日志

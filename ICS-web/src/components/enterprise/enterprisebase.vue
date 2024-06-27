@@ -3,11 +3,10 @@ import Header from '../header/header.vue'
 import IndustrySelector from "../industryanalysis/industryselector/industryselector.vue";
 import ChainSelector from "../selector/chainselector.vue"
 import {ref ,watch,onMounted} from 'vue'
-import {useRoute, useRouter} from 'vue-router'
+import {useRoute } from 'vue-router'
 import {chainName, industryName} from "../selector/index.js";
 import axios from "../../api/api.js";
 
-const router=useRouter()
 const route=useRoute()
 const searchKey=ref()
 const enterpriseNum=ref('0')
@@ -48,16 +47,17 @@ function doSearch(key){
   enterpriseTable.value=data.filter(item => reg.test(item.name))
 }
 function handleIndustry(chain){
-  let buttonList=[]
-
-  if (chain)
-  for (let item in chain){//处理后端map数据
-    let buttonItem={}
-    buttonItem.name = item
-    buttonItem.count = chain[item]
-    buttonList.push(buttonItem)
-  }
-  return buttonList
+    let buttonList=[]
+    if (chain)
+        for (let item of chain){//处理后端map数据
+            let buttonItem={}
+            for(let it in item){
+                buttonItem.name = it
+                buttonItem.count = item[it]
+                buttonList.push(buttonItem)
+            }
+        }
+    return buttonList
 }
 function handleIndustries(){
   let industrychainName=chainName
@@ -66,26 +66,26 @@ function handleIndustries(){
   axios({
     method: 'get',
     url: '/api/industrychain/information',
-    data: industrychainName,
+      params: {industrychainName:industrychainName.value,}
   }).then((res)=>{
     if(res){
       let industry = res.data
-      topIndustry.value = handleIndustry(industry.top[0])
-      midIndustry.value = handleIndustry(industry.mid[0])
-      bottomIndustry.value = handleIndustry(industry.bottom[0])
+      topIndustry.value = handleIndustry(industry.top)
+      midIndustry.value = handleIndustry(industry.mid)
+      bottomIndustry.value = handleIndustry(industry.bottom)
     }
   })
 }
 function handleSwitchIndustry(industry){
   let tempEnterpriseList=[]
-  let data={
-    industrychainName:chainName,
-    industryName:industry
-  }
+
   axios({
     method:'get',
     url:'/api/enterprise/list',
-    data :data,
+    params:{
+        industrychainName:chainName.value,
+        industryName:industry.value
+    }
   }).then((res)=>{
       if(res.data){
 
@@ -126,7 +126,10 @@ function handleEnterpriseStatistic(){
 onMounted(()=>{
   updateChain()
 })
-
+const getRow=(row)=>{
+  console.log(row.enterpriseName)
+  return row
+}
 const tableRowClassName = ({row, rowIndex}) => {
   if (rowIndex % 2 == 0) {
     return "";
@@ -137,22 +140,6 @@ const tableRowClassName = ({row, rowIndex}) => {
 function getIndex(index){
   return index+1
 }
-
-const getRow=(row)=>{
-  console.log(row.enterpriseName)
-  navToEnterPriseInfo(row.enterpriseName)
-  return row
-}
-
-function navToEnterPriseInfo(enterpriseName){
-  router.push({
-    path:'enterprise_detail',
-    query:{
-      enterpriseName:enterpriseName
-    }
-  })
-}
-
 </script>
 
 <template>

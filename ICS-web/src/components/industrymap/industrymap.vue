@@ -49,24 +49,27 @@ watch(industrychainName,handleChainChange)
 
 
 function handleIndustry(chain){
-  let buttonList=[]
+    let buttonList=[]
+    if (chain)
+        for (let item of chain){//处理后端map数据
+            let buttonItem={}
+            for(let it in item){
 
-  if (chain)
-    for (let item in chain){//处理后端map数据
-      let buttonItem={}
-      buttonItem.name = item
-      buttonItem.count = chain[item]
-      buttonList.push(buttonItem)
-    }
-  return buttonList
+                buttonItem.name = it
+                buttonItem.count = item[it]
+                buttonList.push(buttonItem)
+            }
+        }
+    return buttonList
 }
 function handleTableData(enterprises,flag){
-  let tableItem={}
   let tableList=[]
   //flag=0 龙头企业数据获取
   if (flag==0){
     for (let data of enterprises){
-      tableItem.name=data.enterpriseName
+        let tableItem={}
+
+        tableItem.name=data.enterpriseName
       tableItem.rank=data.enterpriseRating
       tableItem.industry=data.industryName
       tableItem.value=data.enterprisePerformance
@@ -75,7 +78,9 @@ function handleTableData(enterprises,flag){
   }
   else {
     for (let data of enterprises) {
-      tableItem.name = data.enterpriseName
+        let tableItem={}
+
+        tableItem.name = data.enterpriseName
       tableItem.rank = data.enterpriseRating
       tableItem.industry = data.industryName
       tableItem.value = data.enterpriseMarketvalue
@@ -91,8 +96,7 @@ fetchData()
 
 }
 function handleRowClick(row){
-  navToEnterPriseInfo(row.name)
-console.log(row.name)
+console.log(row)
 }
 
 onMounted(()=>{
@@ -104,19 +108,19 @@ async function fetchData(){
     axios({
       method: 'get',
       url: '/api/industrychain/information',
-      data: industrychainName.value,
+      params: {industrychainName:industrychainName.value,}
     }).then((response) => {
       if (response.data) {
         let industry = response.data
-        upButtonNames.value = handleIndustry(industry.top[0])
-        midButtonNames.value = handleIndustry(industry.mid[0])
-        downButtonNames.value = handleIndustry(industry.bottom[0])
+        upButtonNames.value = handleIndustry(industry.top)
+        midButtonNames.value = handleIndustry(industry.mid)
+        downButtonNames.value = handleIndustry(industry.bottom)
       }
     })
    axios({
     method:'get',
     url:'/api/industrychain/statistic',
-    data:industrychainName.value
+    params: {industrychainName:industrychainName.value,}
   }).then((res)=>{
       if(res.data){
         companyTotal.value=res.data.enterprisetotal
@@ -128,7 +132,7 @@ async function fetchData(){
    axios({
     method:'get',
     url:'/api/recommend/enterprise/leader',
-    data:industrychainName.value
+       params: {industrychainName:industrychainName.value,}
   }).then((response)=>{
     if (response.data){
       leadingEnterprisesTableData.value=handleTableData(response.data,0)
@@ -138,29 +142,19 @@ async function fetchData(){
   axios({
     method:'get',
     url:'/api/recommend/enterprise/marketvalue',
-    data:industrychainName.value
+      params: {industrychainName:industrychainName.value,}
   }).then ((response)=>{
     if (response.data){
       valueRankTableData.value=handleTableData(response.data,1)
     }
   })
 }
-
 function navToIndustries(industry){
   // industryName.value=industry
   router.push({
     path:'enterprise_base',
     query:{
       industry:industry
-    }
-  })
-}
-
-function navToEnterPriseInfo(enterpriseName){
-  router.push({
-    path:'enterprise_detail',
-    query:{
-      enterpriseName:enterpriseName
     }
   })
 }
@@ -190,7 +184,7 @@ function navToEnterPriseInfo(enterpriseName){
             <div class="total-title">产业总量</div>
             <div class="total-grid-column">
               <div class="total-number">{{ industryTotal }}</div>
-              <div class="total-unit">亿</div>
+              <div class="total-unit">千万</div>
             </div>
           </div>
 
@@ -221,7 +215,7 @@ function navToEnterPriseInfo(enterpriseName){
             </div>
             <div class="all-chain-list">
               <div class="chain-list-button" v-if="midButtonNames.length>0" v-for="(item, index) in midButtonNames" >
-                <el-button color="#2358b4" @click="navToIndustries(item.name)"  size="large">{{ item.name }}({{item.count}})</el-button>
+                <el-button color="#2358b4" size="large">{{ item.name }}({{item.count}})</el-button>
               </div>
             </div>
           </div>
@@ -231,7 +225,7 @@ function navToEnterPriseInfo(enterpriseName){
             </div>
             <div class="all-chain-list">
               <div class="chain-list-button" v-if="downButtonNames.length>0" v-for="(item, index) in downButtonNames" >
-                <el-button color="#2358b4" @click="navToIndustries(item.name)"  size="large">{{ item.name }}({{item.count}})</el-button>
+                <el-button color="#2358b4" size="large">{{ item.name }}({{item.count}})</el-button>
               </div>
             </div>
           </div>
@@ -246,10 +240,10 @@ function navToEnterPriseInfo(enterpriseName){
             <el-table size="small" height="32vh" :data="leadingEnterprisesTableData"
                       :row-class-name="tableRowClassName"
                       @rowClick="handleRowClick">
-              <el-table-column width="40vh" prop="rank" label="排名" />
+              <el-table-column width="40vh" prop="rank" label="评分" />
               <el-table-column width="100vh" prop="name" label="企业名"/>
               <el-table-column width="130vh" prop="industry" label="相关产业"/>
-              <el-table-column width="80vh" prop="value" label="市值(千万)"/>
+              <el-table-column width="80vh" prop="value" label="产值(千万)"/>
             </el-table>
           </div>
           <div class="recommend-rank-header">
@@ -257,7 +251,7 @@ function navToEnterPriseInfo(enterpriseName){
           </div>
           <div class="recommend-rank-table">
             <el-table size="small" height="32vh" :data="valueRankTableData" :row-class-name="tableRowClassName" @cell-click="handleRowClick">
-              <el-table-column width="40vh" prop="rank" label="排名"/>
+              <el-table-column width="40vh" prop="rank" label="评分"/>
               <el-table-column width="100vh" prop="name" label="企业名"/>
               <el-table-column width="130vh" prop="industry" label="相关产业"/>
               <el-table-column width="80vh" prop="value" label="市值(千万)"/>

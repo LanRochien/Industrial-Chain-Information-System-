@@ -58,7 +58,6 @@ const submitForm = (formEl,role) => {
 //没有token怎么收？
   formEl.validate((valid) => {
     if (valid) {
-      console.log(ruleForm)
     if  (role==user)
       {
         let data={
@@ -67,12 +66,14 @@ const submitForm = (formEl,role) => {
         }
         data.userName=ruleForm.name
         data.password=ruleForm.pass
+
         axios({
           method: 'post',
           url: '/api/user/login',
           data: data,
 
         }).then((response) => {
+
           if(response.data.userid != -1)
           {
           if (timeVerification(response.data.expiration)){
@@ -89,8 +90,13 @@ const submitForm = (formEl,role) => {
             ruleForm.name=''
             ruleForm.pass=''
           }
-        }
-        )
+        }).catch ((error)=>{
+            console.log(error)
+              ElMessage.error('token错误.')
+              localStorage.removeItem('token')
+            setTimeout(()=>{location.reload()},3000)
+
+          })
       }
     else if(role == admin){
       let data={
@@ -106,7 +112,7 @@ const submitForm = (formEl,role) => {
         url: '/api/admin/login',
         data: data
       }).then((res) => {
-
+        console.log(res.data)
           if(res.data)
           {
             if (res.data.id!=-1){
