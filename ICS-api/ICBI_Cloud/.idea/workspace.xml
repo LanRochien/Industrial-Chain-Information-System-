@@ -5,19 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="a2e2857e-0c0d-434a-8edd-748b82588b40" name="变更" comment="前后端接口问题">
-      <change beforePath="$PROJECT_DIR$/../../.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/_2024_6_25_16_48____.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/_2024_6_25_16_48____.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/api/api.js" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/api/api.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/commerce/commerce.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/commerce/commerce.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/core/core.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/core/core.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/enterprisebase.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/enterprisebase.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/interpriseinfo.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/interpriseinfo.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/property/property.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/property/property.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/warp/warp.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/warp/warp.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/industrymap/industrymap.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/industrymap/industrymap.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/login/login.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/login/login.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/management/management.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/management/management.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/selector/chainselector.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/selector/chainselector.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/target/classes/com/team/enterprise/controller/EnterpriserController.class" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/target/classes/com/team/enterprise/controller/EnterpriserController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/ResponseResult/EnterpriseResponseResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/ResponseResult/EnterpriseResponseResult.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/pojo/AddEnterprise.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/pojo/AddEnterprise.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/EnterpriseServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/EnterpriseServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/config/CorsConfig.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/domain/ResponseResult/EnterpriseResponseResult.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/domain/ResponseResult/EnterpriseResponseResult.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/domain/pojo/AddEnterprise.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/domain/pojo/AddEnterprise.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/impl/EnterpriseServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/impl/EnterpriseServiceImpl.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -299,7 +296,7 @@
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/login-service/src/main/java/com/team/user/controller/User_LoginController.java</url>
           <line>21</line>
-          <properties class="com.team.user.controller.User_LoginController" method="login">
+          <properties class="com.team.user.controller.User_LoginController">
             <option name="EMULATED" value="true" />
             <option name="WATCH_EXIT" value="false" />
           </properties>

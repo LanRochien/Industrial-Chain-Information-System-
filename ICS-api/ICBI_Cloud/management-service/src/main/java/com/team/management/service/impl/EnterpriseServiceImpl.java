@@ -101,6 +101,8 @@ public class EnterpriseServiceImpl
 
         // 获取新插入的 enterpriseId
         Integer enterpriseId = enterpriseBasic.getEnterpriseId();
+        //将enterpriseId存入返回信息
+        addEnterprise.setEnterpriseId(enterpriseId);
 
         // 处理 tags
         List<String> tagList = addEnterprise.getTagList();
