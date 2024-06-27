@@ -52,11 +52,16 @@ public class EnterpriseServiceImpl
 
     @Override
     public List<EnterpriseList> getEnterpriseList(
-            String inindustrychainName, String industryName) {
+            String industrychainName, String industryName) {
 
         // 通过industryName查询industryId
         Industry industry = industryMapper.selectOne(
                 new QueryWrapper<Industry>().eq("industry_name", industryName));
+
+        System.out.println("==========================================");
+        System.out.println(industry);
+        System.out.println("==========================================");
+
         if (industry == null) {
             //产业不存在时返回-1
             EnterpriseList enterpriseList = new EnterpriseList(-1,"产业不存在");
@@ -95,7 +100,10 @@ public class EnterpriseServiceImpl
         //通过企业名获取企业基本信息
         QueryWrapper queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("enterprise_name",enterpriseName);
-        EnterpriseBasic enterpriseBasic = enterpriseMapper.selectOne(queryWrapper);
+        List<EnterpriseBasic> enterpriseBasicList  = enterpriseMapper.selectList(queryWrapper);
+        EnterpriseBasic enterpriseBasic = enterpriseBasicList.get(0);
+        System.out.println("===============================================");
+        System.out.println(enterpriseBasic);
 
         //取出企业Id
         Integer enterpriseId = enterpriseBasic.getEnterpriseId();
@@ -127,6 +135,7 @@ public class EnterpriseServiceImpl
         basicReponse.setEnterprisePerformance(enterpriseBasic.getEnterprisePerformance());
         basicReponse.setEnterpriseMarketvalue(enterpriseBasic.getEnterpriseMarketvalue());
         basicReponse.setEnterpriseAppear(enterpriseBasic.getEnterpriseAppear());
+        basicReponse.setImageUrl(enterpriseBasic.getImageUrl());
 
         return basicReponse;
     }
@@ -137,8 +146,8 @@ public class EnterpriseServiceImpl
         //通过企业名获取企业基本信息
         QueryWrapper queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("enterprise_name",enterpriseName);
-        EnterpriseBasic enterpriseBasic = enterpriseMapper.selectOne(queryWrapper);
-
+        List<EnterpriseBasic> enterpriseBasicList  = enterpriseMapper.selectList(queryWrapper);
+        EnterpriseBasic enterpriseBasic = enterpriseBasicList.get(0);
         //取出企业Id
         Integer enterpriseId = enterpriseBasic.getEnterpriseId();
 
@@ -158,7 +167,8 @@ public class EnterpriseServiceImpl
         //通过企业名获取企业基本信息
         QueryWrapper queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("enterprise_name",enterpriseName);
-        EnterpriseBasic enterpriseBasic = enterpriseMapper.selectOne(queryWrapper);
+        List<EnterpriseBasic> enterpriseBasicList  = enterpriseMapper.selectList(queryWrapper);
+        EnterpriseBasic enterpriseBasic = enterpriseBasicList.get(0);
 
         //取出企业Id
         Integer enterpriseId = enterpriseBasic.getEnterpriseId();
@@ -176,8 +186,8 @@ public class EnterpriseServiceImpl
         //通过企业名获取企业基本信息
         QueryWrapper queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("enterprise_name",enterpriseName);
-        EnterpriseBasic enterpriseBasic = enterpriseMapper.selectOne(queryWrapper);
-
+        List<EnterpriseBasic> enterpriseBasicList  = enterpriseMapper.selectList(queryWrapper);
+        EnterpriseBasic enterpriseBasic = enterpriseBasicList.get(0);
         //取出企业Id
         Integer enterpriseId = enterpriseBasic.getEnterpriseId();
 
@@ -194,7 +204,8 @@ public class EnterpriseServiceImpl
         //通过企业名获取企业基本信息
         QueryWrapper queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("enterprise_name",enterpriseName);
-        EnterpriseBasic enterpriseBasic = enterpriseMapper.selectOne(queryWrapper);
+        List<EnterpriseBasic> enterpriseBasicList  = enterpriseMapper.selectList(queryWrapper);
+        EnterpriseBasic enterpriseBasic = enterpriseBasicList.get(0);
 
         return enterpriseBasic.getPackagingProject();
     }

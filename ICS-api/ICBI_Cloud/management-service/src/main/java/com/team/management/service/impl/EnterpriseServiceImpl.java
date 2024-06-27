@@ -17,6 +17,7 @@ import com.team.management.service.EntepriseService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -43,6 +44,17 @@ public class EnterpriseServiceImpl
 
     @Autowired
     private IndustryName_EnterpriseNameMappper industryName_enterpriseNameMappper;
+
+
+    @Override
+    public List<AddEnterprise> GetAllEnterprise() {
+        List<AddEnterprise> enterprises = enterpriseMapper.getAllEnterprise();
+        for (AddEnterprise enterprise : enterprises) {
+            List<String> tags = enterpriseMapper.getTagsByEnterpriseId(enterprise.getEnterpriseId());
+            enterprise.setTagList(tags);
+        }
+        return enterprises;
+    }
 
 
 
@@ -139,4 +151,6 @@ public class EnterpriseServiceImpl
 
         return new EnterpriseResponseResult(200,"删除成功");
     }
+
+
 }

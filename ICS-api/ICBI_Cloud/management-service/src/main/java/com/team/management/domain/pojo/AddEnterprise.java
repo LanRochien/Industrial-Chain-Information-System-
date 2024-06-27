@@ -64,8 +64,6 @@ public class AddEnterprise {
     @JsonProperty("industryName")
     private String industryName;
 
-//
-//    private String packagingProject;
 
     private static final long serialVersionUID = 1L;
 }

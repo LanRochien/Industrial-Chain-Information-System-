@@ -4,16 +4,32 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a2e2857e-0c0d-434a-8edd-748b82588b40" name="变更" comment="前后端接口问题">
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/_2024_6_25_16_48____.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/_2024_6_25_16_48____.xml" afterDir="false" />
+    <list default="true" id="a2e2857e-0c0d-434a-8edd-748b82588b40" name="变更" comment="添加企业信息后，返回enterpriseId">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICBI-common/src/main/java/com/team/domain/EnterpriseBasic.java" beforeDir="false" afterPath="$PROJECT_DIR$/ICBI-common/src/main/java/com/team/domain/EnterpriseBasic.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ICBI-common/target/classes/com/team/domain/EnterpriseBasic.class" beforeDir="false" afterPath="$PROJECT_DIR$/ICBI-common/target/classes/com/team/domain/EnterpriseBasic.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/domain/ResponseReuslt/BasicReponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/domain/ResponseReuslt/BasicReponse.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/domain/ResponseReuslt/EnterpriseList.java" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/domain/ResponseReuslt/EnterpriseList.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/domain/pojo/Industry.java" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/domain/pojo/Industry.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/domain/pojo/Patent.java" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/domain/pojo/Patent.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/domain/pojo/Tag.java" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/domain/pojo/Tag.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/service/Impl/EnterpriseServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/service/Impl/EnterpriseServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/target/classes/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/target/classes/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/target/classes/com/team/enterprise/config/CorsConfig.class" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/target/classes/com/team/enterprise/controller/EnterpriserController.class" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/target/classes/com/team/enterprise/controller/EnterpriserController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/ResponseResult/EnterpriseResponseResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/ResponseResult/EnterpriseResponseResult.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/target/classes/com/team/enterprise/domain/ResponseReuslt/BasicReponse.class" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/target/classes/com/team/enterprise/domain/ResponseReuslt/BasicReponse.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/target/classes/com/team/enterprise/domain/pojo/Patent.class" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/target/classes/com/team/enterprise/domain/pojo/Patent.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/target/classes/com/team/enterprise/service/Impl/EnterpriseServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/target/classes/com/team/enterprise/service/Impl/EnterpriseServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/controller/EnterpriseController.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/controller/EnterpriseController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/pojo/AddEnterprise.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/pojo/AddEnterprise.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/mapper/EnterpriseMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/mapper/EnterpriseMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/EntepriseService.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/EntepriseService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/EnterpriseServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/EnterpriseServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/config/CorsConfig.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/domain/ResponseResult/EnterpriseResponseResult.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/domain/ResponseResult/EnterpriseResponseResult.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/domain/pojo/AddEnterprise.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/domain/pojo/AddEnterprise.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/controller/EnterpriseController.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/controller/EnterpriseController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/EntepriseService.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/EntepriseService.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/impl/EnterpriseServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/impl/EnterpriseServiceImpl.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -106,7 +122,7 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.ChainApplication">
+  <component name="RunManager" selected="Spring Boot.EnterpriseApplication">
     <configuration name="ChainApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
       <module name="IndustryChain-Service" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="com.team.chain.ChainApplication" />
@@ -151,11 +167,11 @@
     </configuration>
     <list>
       <item itemvalue="Spring Boot.ChainApplication" />
+      <item itemvalue="Spring Boot.EnterpriseApplication" />
       <item itemvalue="Spring Boot.GatewayApplication" />
       <item itemvalue="Spring Boot.RecommendApplication" />
       <item itemvalue="Spring Boot.TokenApplication" />
       <item itemvalue="Spring Boot.ManagementApplication" />
-      <item itemvalue="Spring Boot.EnterpriseApplication" />
     </list>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="应用程序级" UseSingleDictionary="true" transferred="true" />
@@ -189,6 +205,8 @@
       <workItem from="1719423977455" duration="3665000" />
       <workItem from="1719427702426" duration="922000" />
       <workItem from="1719453893823" duration="4142000" />
+      <workItem from="1719482320115" duration="4953000" />
+      <workItem from="1719488404235" duration="11692000" />
     </task>
     <task id="LOCAL-00003" summary="filter修改">
       <created>1719328994138</created>
@@ -246,7 +264,14 @@
       <option name="project" value="LOCAL" />
       <updated>1719455246518</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="添加企业信息后，返回enterpriseId">
+      <created>1719474789003</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1719474789003</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -283,7 +308,8 @@
     <MESSAGE value="跨域问题" />
     <MESSAGE value="企业细节" />
     <MESSAGE value="前后端接口问题" />
-    <option name="LAST_COMMIT_MESSAGE" value="前后端接口问题" />
+    <MESSAGE value="添加企业信息后，返回enterpriseId" />
+    <option name="LAST_COMMIT_MESSAGE" value="添加企业信息后，返回enterpriseId" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -292,6 +318,11 @@
           <url>file://$PROJECT_DIR$/management-service/src/main/java/com/team/management/controller/EnterpriseController.java</url>
           <line>54</line>
           <option name="timeStamp" value="27" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/service/Impl/EnterpriseServiceImpl.java</url>
+          <line>58</line>
+          <option name="timeStamp" value="31" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/login-service/src/main/java/com/team/user/controller/User_LoginController.java</url>

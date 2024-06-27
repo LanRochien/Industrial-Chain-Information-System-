@@ -99,6 +99,11 @@ public class BasicReponse {
      */
     private String enterpriseAppear;
 
+    /**
+    * 企业图标
+    * */
+    private String imageUrl;
+
     private static final long serialVersionUID = 1L;
 
 
