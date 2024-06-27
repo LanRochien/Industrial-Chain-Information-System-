@@ -2,12 +2,11 @@
 import {ref, watch} from 'vue'
 import axios from "axios";
 import {useRoute, useRouter} from 'vue-router'
-
 const router = useRouter()
 const route = useRoute()
 const tableData = ref({
   id: '',
-    enterpriseName: '',
+  enterpriseName: '',
   enterprisePhone: '',
   enterpriseEmail: '',
   enterpriseWebsite: '',
@@ -21,19 +20,20 @@ const tableData = ref({
   enterpriseAppear: '',
   tagList: [],
   project: '',
-    imageUrl:''
+  imageUrl: ''
 });
-const enterpriseName=ref()
+const enterpriseName = ref()
+
 function handleEnterpriseData(data) {
-  enterpriseName.value=data
+  enterpriseName.value = data
   axios({
     method: 'get',
     url: '/api/enterprise/basic',
     params: {
-        enterprise: data,
+      enterprise: data,
     }
   }).then((res) => {
-      console.log(res.data)
+    console.log(res.data)
     tableData.value = res.data
   })
 }
@@ -49,7 +49,7 @@ watch(() => route.query.enterpriseName, handleEnterpriseData, {immediate: true})
     <div class="content">
       <div class="top-content">
         <div class="enterprise-image">
-            <img :src="tableData.imageUrl" alt="图片加载">
+          <img :src="tableData.imageUrl" alt="图片加载" class="image-container">
         </div>
         <div class="enterprise-information">
           <div class="enterprise-title">
@@ -157,11 +157,17 @@ watch(() => route.query.enterpriseName, handleEnterpriseData, {immediate: true})
 }
 
 .enterprise-image {
-    /*margin: 10%;*/
-    width: fit-content;
-    height: fit-content;
+  margin-left: 12vh;
+  /*margin: 10%;*/
+  width: 20vh;
+  height: 20vh;
   background-color: #ffffff;
 
+}
+
+.image-container {
+  object-fit: cover;
+  height: 20vh;
 }
 
 .enterprise-information {
