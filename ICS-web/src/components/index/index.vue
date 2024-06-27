@@ -1,8 +1,5 @@
 <template>
   <div class="index-container">
-<!--    <div class="header">-->
-<!--      <div class="header-title">产业链智能分析及精准招商系统</div>-->
-<!--    </div>-->
     <Header>
       产业链智能分析及精准招商系统
     </Header>
@@ -51,10 +48,23 @@
   </div>
 </template>
 <script setup>
+import axios from '../../api/api.js'
+import {useRouter} from "vue-router";
 
-
+const router=useRouter()
 function logOut(){
-  console.log('logout')
+  axios({
+      method:'get',
+      url:'api/user/logout'
+  }).then((res)=> {
+          if (res.data) {
+
+              router.push({
+                  path:'/'
+              })
+          }
+      }
+  )
 }
 </script>
 <style scoped>

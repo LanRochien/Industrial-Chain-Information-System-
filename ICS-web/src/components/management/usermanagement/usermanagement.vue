@@ -47,8 +47,10 @@ function handleUserData() {
     method: 'get',
     url: '/api/manage/getUser'
   }).then((res) => {
-
-    for (let item of res.data.data) {
+      console.log(res.data)
+    for (let item of res.data) {
+        //处理密码
+        item.password='********'
       tempTableData.push(item)
     }
     tableData.value = tempTableData
@@ -316,7 +318,7 @@ function doSearch(key) {
 
     <div class="table-background">
       <el-table :data="currentTableData" size="large" style="margin-left: 2vh; width:98%;height:72vh">
-        <el-table-column width="200%" label="用户ID" prop="id"/>
+        <el-table-column  label="用户ID" prop="userId"/>
         <el-table-column width="auto" label="用户名" prop="userName"/>
         <el-table-column width="auto" label="密码" prop="password"/>
         <el-table-column label="类型" prop="type">

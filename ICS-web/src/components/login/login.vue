@@ -2,7 +2,6 @@
 import {reactive, ref} from 'vue'
 import axios from '../../api/api.js'
 import {useRouter} from "vue-router";
-import {ElMessage} from "element-plus";
 
 //定义路由
 const router=useRouter()
@@ -73,28 +72,29 @@ const submitForm = (formEl,role) => {
           data: data,
 
         }).then((response) => {
-
+          if(response.data.userid)
           if(response.data.userid != -1)
           {
+
           if (timeVerification(response.data.expiration)){
             //跳转
+              localStorage.setItem('username',response.data.username)
+              localStorage.setItem('expiration',response.data.expiration)
+
             router.push({
               path:'/index'
             })
           }
-          console.log(response.data)
         }
-          else {
+          if (response.data.code==-1) {
           //   用户名或密码错误,弹框
-            ElMessage.error('Oops, this is a error message.')
+              ElMessage.error('用户名或密码错误')
             ruleForm.name=''
             ruleForm.pass=''
           }
         }).catch ((error)=>{
-            console.log(error)
-              ElMessage.error('token错误.')
+            ElMessage.error('token错误.')
               localStorage.removeItem('token')
-            setTimeout(()=>{location.reload()},3000)
 
           })
       }
@@ -105,9 +105,7 @@ const submitForm = (formEl,role) => {
       }
       data.adminName=ruleForm.name
       data.password=ruleForm.pass
-
-      console.log(data)
-      axios({
+        axios({
         method: 'post',
         url: '/api/admin/login',
         data: data
@@ -115,9 +113,10 @@ const submitForm = (formEl,role) => {
         console.log(res.data)
           if(res.data)
           {
-            if (res.data.id!=-1){
-
-              router.push({
+            if (res.data.adminid!=-1){
+                localStorage.setItem('username',res.data.adminname)
+                localStorage.setItem('flag','false')
+                router.push({
                 path:'/management'
               })
               console.log(res.data)
@@ -129,6 +128,10 @@ const submitForm = (formEl,role) => {
             }
           }
         })
+            .catch ((error)=>{
+          ElMessage.error('token错误.')
+          localStorage.removeItem('token')
+      })
       }
     } else {
       console.log('error submit!');

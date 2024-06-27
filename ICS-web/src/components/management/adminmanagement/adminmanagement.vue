@@ -51,7 +51,8 @@ function handleAdminData() {
     method: 'get',
     url: '/api/manage/getAdmin'
   }).then((res) => {
-    for (let item of res.data.data) {
+    for (let item of res.data) {
+        item.password='********'
       tempTableData.push(item)
     }
     tableData.value = tempTableData
@@ -261,7 +262,7 @@ function doSearch(key) {
     </div>
     <div class="table-background">
       <el-table :data="currentTableData" size="large" style="margin-left: 2vh; width:98%;height:72vh">
-        <el-table-column width="200%" label="管理员ID" prop="id"/>
+        <el-table-column width="200%" label="管理员ID" prop="adminId"/>
         <el-table-column width="auto" label="管理员名" prop="name"/>
         <el-table-column label="密码" prop="password"/>
         <el-table-column fixed="right" width="180px" style="justify-content: center">

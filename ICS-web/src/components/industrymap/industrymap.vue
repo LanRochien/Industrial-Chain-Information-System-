@@ -265,7 +265,7 @@ function getIndex(index) {
             <div class="recommend-rank-title">企业市值排名列表</div>
           </div>
           <div class="recommend-rank-table">
-            <el-table size="small" height="32vh" :data="valueRankTableData" :row-class-name="tableRowClassName" @cell-click="handleRowClick">
+            <el-table size="small" height="32vh" :data="valueRankTableData" :row-class-name="tableRowClassName" @rowClick="handleRowClick">
                 <el-table-column  type="index" :index="getIndex" label="排名" />
                 <el-table-column width="40vh" prop="rank" label="评分"/>
               <el-table-column width="100vh" prop="name" label="企业名"/>

@@ -111,6 +111,7 @@ function handleEnterpriseData() {
     method: 'get',
     url: '/api/manage/getEnterprise'
   }).then((res) => {
+      console.log(res.data)
     for (let item of res.data) {
       tempTableData.push(apiHandler(item, 0))
     }

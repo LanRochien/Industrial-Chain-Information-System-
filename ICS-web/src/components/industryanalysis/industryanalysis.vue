@@ -1,6 +1,7 @@
 <script setup>
 import Header from '../header/header.vue'
 import {ref, watch, onMounted} from 'vue'
+import {useRouter} from "vue-router";
 import {chainName, industryName, part} from "../selector/index.js";
 import axios from '../../api/api.js'
 import PartSelector from "../selector/partselector.vue";
@@ -9,8 +10,8 @@ import doughnut from '../../echarts/doughnutcharts.vue'
 import regpolar from '../../echarts/regenterprisepolar.vue'
 import performancebar from '../../echarts/performancebar.vue'
 import patentbar from '../../echarts/patentbar.vue'
-import {useRouter} from "vue-router";
 
+const router=useRouter()
 
   const highIndustries=ref([])
   const middleIndustries=ref([])
@@ -281,7 +282,10 @@ function navToEnterPriseInfo(enterpriseName) {
     }
   })
 }
+function  handleRowClick(row){
+    navToEnterPriseInfo(row.name)
 
+}
 onMounted(() => {
   handleIndustries()
   handlePartEnterprise()
@@ -344,7 +348,7 @@ onMounted(() => {
             </div>
             <div class="table-container">
               <el-table size="small"  height="100%" :data="localTableData"
-                        :row-class-name="tableRowClassName">
+                        :row-class-name="tableRowClassName" @rowClick="handleRowClick">
                 <el-table-column  type="index" :index="getIndex" label="排名" />
                 <el-table-column  prop="name" label="企业名"/>
                 <el-table-column  prop="rate" label="推荐分"/>
@@ -360,7 +364,7 @@ onMounted(() => {
             </div>
             <div class="table-container">
               <el-table size="small"  height="100%" :data="pointTableData"
-                        :row-class-name="tableRowClassName">
+                        :row-class-name="tableRowClassName" @rowClick="handleRowClick">
                 <el-table-column  type="index" :index="getIndex"  label="排名" />
                 <el-table-column  prop="name" label="企业名"/>
                 <el-table-column  prop="rate" label="推荐分"/>
@@ -374,7 +378,7 @@ onMounted(() => {
 
           <div class="table-container">
             <el-table size="small"  height="100%" :data="partTableData"
-                      :row-class-name="tableRowClassName">
+                      :row-class-name="tableRowClassName" @rowClick="handleRowClick">
               <el-table-column type="index" :index="getIndex"  label="排名" />
               <el-table-column  prop="name" label="企业名"/>
               <el-table-column  prop="rate" label="推荐分"/>
@@ -551,7 +555,7 @@ onMounted(() => {
   --el-table-border: none;
   --el-table-text-color: rgba(255, 255, 255, 0.7);
   --el-table-header-text-color: rgba(255, 255, 255, 0.8);
-  --el-table-row-hover-bg-color: transparent;
+    --el-table-row-hover-bg-color: rgba(22, 75, 176, 0.5);
   --el-table-current-row-bg-color: transparent;
   --el-table-header-bg-color: transparent;
   --el-table-bg-color: transparent;

@@ -9,10 +9,11 @@
       <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/src/main/resources/application.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/target/classes/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/target/classes/application.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/utils/JwtUtil.class" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/classes/com/team/user/utils/JwtUtil.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/api/api.js" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/api/api.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/interpriseinfo.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/interpriseinfo.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/header/header.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/header/header.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/index/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/index/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/industryanalysis/industryanalysis.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/industryanalysis/industryanalysis.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/industrymap/industrymap.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/industrymap/industrymap.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/echarts/regenterprisepolar.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/echarts/regenterprisepolar.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/login/login.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/login/login.vue" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
