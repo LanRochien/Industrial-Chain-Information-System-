@@ -77,6 +77,13 @@ public class EnterpriseResponseResult<T>{
 
     }
 
+    public EnterpriseResponseResult(Integer code,String msg,EnterpriseBasic enterpriseBasic){
+        this.code = code;
+        this.msg = msg;
+        this.enterpriseBasic = enterpriseBasic;
+
+    }
+
     public EnterpriseResponseResult(Integer code,String msg,AddEnterprise addEnterprise){
         this.code = code;
         this.msg = msg;

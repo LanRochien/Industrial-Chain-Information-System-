@@ -5,6 +5,7 @@
     <file url="file://$PROJECT_DIR$/ICBI-common/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/IndustryChain-Service/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/IndustryChain-Service/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/enterpriseDetails-service/enterpriseDetails-service/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/enterpriseDetails-service/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/enterpriseDetails-service/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/icbi-getway/src/main/java" charset="UTF-8" />
@@ -17,5 +18,6 @@
     <file url="file://$PROJECT_DIR$/recommend-service/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/../../../../../../../maven-repository/org/springframework/boot/spring-boot-starter-parent/2.7.13/src/main/resources" charset="UTF-8" />
   </component>
 </project>

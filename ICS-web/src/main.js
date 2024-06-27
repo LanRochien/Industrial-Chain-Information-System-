@@ -9,6 +9,7 @@ import chainselector from "./components/selector/chainselector.vue";
 import partselector from "./components/selector/partselector.vue";
 import echarts from './echarts/echarts.js'
 
+
 // 创建应用实例，不立即挂载
 const app = createApp(App);
 app.provide("$echarts", echarts);

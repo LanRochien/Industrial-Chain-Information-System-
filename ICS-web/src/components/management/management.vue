@@ -5,7 +5,7 @@ import {Monitor, OfficeBuilding, User,} from '@element-plus/icons-vue';
 
 <template>
   <div class="full-screen-background">
-    <Header :visible=false>
+    <Header :visible=true>
       后台管理
     </Header>
     <el-row style="margin-top: 5vh" class="tac">

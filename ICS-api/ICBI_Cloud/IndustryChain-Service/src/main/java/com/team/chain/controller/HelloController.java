@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class HelloController {
 
-    @RequestMapping("/hello")
+    @RequestMapping("/api/industrychain/hello")
     @PreAuthorize("hasAuthority('admin')")
     public String hello(){
 

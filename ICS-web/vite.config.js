@@ -14,4 +14,13 @@ export default defineConfig({
           resolvers: [ElementPlusResolver()],
       })
   ],
+  server: {
+    proxy: {
+      '/api': { // 获取请求中带 /api 的请求
+        target: 'http://localhost:10030',  // 后台服务器的源
+        changeOrigin: true,   // 修改源
+      }
+    }
+  }
+
 })

@@ -5,11 +5,11 @@ import {useRouter} from "vue-router";
 import {ElMessage} from "element-plus";
 
 //定义路由
-const router = useRouter()
+const router=useRouter()
 const ruleFormRef = ref()
 
-const user = 1
-const admin = 0
+const user=1
+const admin=0
 
 // 验证用户名
 const validateName = (rule, value, callback) => {
@@ -53,56 +53,79 @@ const rules = reactive({
 
 
 //API: validate 任一表单项被校验后触发
-const submitForm = (formEl, role) => {
+const submitForm = (formEl,role) => {
   if (!formEl) return;
 //没有token怎么收？
   formEl.validate((valid) => {
     if (valid) {
-      console.log(ruleForm)
-      if (role == user) {
+    if  (role==user)
+      {
+        let data={
+          userName:'',
+          password:'',
+        }
+        data.userName=ruleForm.name
+        data.password=ruleForm.pass
+
         axios({
           method: 'post',
           url: '/api/user/login',
-          params: {
-            userName: ruleForm.name,
-            password: ruleForm.pass,
-          }
+          data: data,
+
         }).then((response) => {
-              if (response.data.userid != -1) {
-                if (timeVerification(response.data.expiration)) {
-                  //跳转
-                  router.push({
-                    path: '/index'
-                  })
-                }
-                console.log(response.data)
-              } else {
-                //   用户名或密码错误,弹框
-                ElMessage.error('Oops, this is a error message.')
-                ruleForm.name = ''
-                ruleForm.pass = ''
-              }
-            }
-        )
-      } else if (role == admin) {
-        axios({
-          method: 'post',
-          url: '/api/admin/login',
-          params: {
-            adminName: ruleForm.name,
-            password: ruleForm.pass,
+
+          if(response.data.userid != -1)
+          {
+          if (timeVerification(response.data.expiration)){
+            //跳转
+            router.push({
+              path:'/index'
+            })
           }
-        }).then((res) => {
-          if (res.data) {
-            if (res.data.id != -1) {
+          console.log(response.data)
+        }
+          else {
+          //   用户名或密码错误,弹框
+            ElMessage.error('Oops, this is a error message.')
+            ruleForm.name=''
+            ruleForm.pass=''
+          }
+        }).catch ((error)=>{
+            console.log(error)
+              ElMessage.error('token错误.')
+              localStorage.removeItem('token')
+            setTimeout(()=>{location.reload()},3000)
+
+          })
+      }
+    else if(role == admin){
+      let data={
+        adminName:'1',
+        password:'2'
+      }
+      data.adminName=ruleForm.name
+      data.password=ruleForm.pass
+
+      console.log(data)
+      axios({
+        method: 'post',
+        url: '/api/admin/login',
+        data: data
+      }).then((res) => {
+        console.log(res.data)
+          if(res.data)
+          {
+            if (res.data.id!=-1){
 
               router.push({
-                path: '/management'
+                path:'/management'
               })
               console.log(res.data)
 
-            } else {
+            }
+            else {
               ElMessage.error('请检查用户名和密码')
+
             }
           }
         })
@@ -205,21 +228,21 @@ const timeVerification = (responseTimestampStr) => {
           </div>
           <el-form-item>
 
-            <el-button color="#50c8be" class="form-submit" type="primary" @click="submitForm(ruleFormRef,user)">
-              登录
-            </el-button>
+          <el-button color="#50c8be" class="form-submit" type="primary" @click="submitForm(ruleFormRef,user)">
+            登录
+          </el-button>
 
-          </el-form-item>
-          <el-form-item>
+        </el-form-item>
+       <el-form-item>
 
-            <el-button color="#50c8be" class="form-submit" type="primary" @click="submitForm(ruleFormRef,admin)">
-              管理员登录
-            </el-button>
+         <el-button color="#50c8be" class="form-submit" type="primary" @click="submitForm(ruleFormRef,admin)">
+           管理员登录
+         </el-button>
 
-          </el-form-item>
-        </el-form>
+       </el-form-item>
+      </el-form>
 
-      </div>
+    </div>
       <div class="bottom-side">
         <img src="../../assets/login/bottomside.svg" alt="">
       </div>
@@ -229,8 +252,8 @@ const timeVerification = (responseTimestampStr) => {
 </template>
 
 <style scoped>
-.header {
-  color: #3cdcd2;
+.header{
+  color:#3cdcd2;
   font-weight: bold;
   font-size: 28px;
   margin: 20px auto;
@@ -256,57 +279,53 @@ const timeVerification = (responseTimestampStr) => {
 .form-container {
   background-image: url("../../assets/login/bg2.svg");
   width: 100%;
-  padding: 40px 40px;
+  padding:40px 40px ;
 
 }
-
-.form-head {
+.form-head{
   position: relative;
   display: flex;
   align-items: baseline;
-  color: #3cdcd2;
+  color:#3cdcd2 ;
   margin-bottom: 20px;
   padding-left: 18px;
 }
-
 .form-head::before {
   content: "";
   width: 8px;
-  height: 28px;
+  height:28px;
   position: absolute;
   top: 50%;
   left: 0;
-  transform: translatey(-40%);
+  transform:translatey(-40%);
   background: #3cdcd2;
 }
-
-.form-title {
+.form-title{
   font-size: 26px;
   font-weight: bold;
 
 }
-
-.form-subtitle {
+.form-subtitle{
   font-size: 18px;
   margin-left: 10px;
 }
-
-.form-submit {
+.form-submit{
   margin: 0 auto;
-  width: 100%;
+  width:100%;
 }
-
-.form-item {
+.form-item{
   display: flex;
   margin-bottom: 20px;
 }
-
-.item-input {
+.item-input{
   margin-left: 20px;
-  height: 40px;
+  height:40px;
   width: 80%;
 
 }
+
+
+
 
 
 </style>

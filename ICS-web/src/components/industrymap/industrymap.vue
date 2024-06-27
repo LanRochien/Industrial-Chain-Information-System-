@@ -1,26 +1,31 @@
 <script setup>
 
-import {ref, onMounted, watch} from "vue";
+import {ref,onMounted,watch} from "vue";
 import ChainSelector from "../selector/chainselector.vue";
 import axios from '../../api/api.js'
 import {useRouter} from "vue-router";
-import {chainName, industryName} from "../selector/index.js";
+import {chainName,industryName} from "../selector/index.js";
 
-const router = useRouter()
+const router=useRouter()
 
 // 公司总数
 const companyTotal = ref(0);
 const industryTotal = ref(0);
 const patentTotal = ref(0);
 //获取产业链名
-const industrychainName = chainName
+const industrychainName=chainName
 
 // 龙头企业表格
 const leadingEnterprisesTableData = ref([]);
 const valueRankTableData = ref([]);
 
 
+
 console.log(leadingEnterprisesTableData);
+
+
+
+
 console.log(valueRankTableData);
 
 // 设置斑马线
@@ -40,37 +45,42 @@ const midButtonNames = ref([]);
 
 const downButtonNames = ref([]);
 //产业链切换监听
-watch(industrychainName, handleChainChange)
+watch(industrychainName,handleChainChange)
 
 
-function handleIndustry(chain) {
-  let buttonList = []
+function handleIndustry(chain){
+    let buttonList=[]
+    if (chain)
+        for (let item of chain){//处理后端map数据
+            let buttonItem={}
+            for(let it in item){
 
-  if (chain)
-    for (let item in chain) {//处理后端map数据
-      let buttonItem = {}
-      buttonItem.name = item
-      buttonItem.count = chain[item]
-      buttonList.push(buttonItem)
-    }
-  return buttonList
+                buttonItem.name = it
+                buttonItem.count = item[it]
+                buttonList.push(buttonItem)
+            }
+        }
+    return buttonList
 }
-
-function handleTableData(enterprises, flag) {
-  let tableItem = {}
-  let tableList = []
+function handleTableData(enterprises,flag){
+  let tableList=[]
   //flag=0 龙头企业数据获取
-  if (flag == 0) {
-    for (let data of enterprises) {
-      tableItem.name = data.enterpriseName
-      tableItem.rank = data.enterpriseRating
-      tableItem.industry = data.industryName
-      tableItem.value = data.enterprisePerformance
+  if (flag==0){
+    for (let data of enterprises){
+        let tableItem={}
+
+        tableItem.name=data.enterpriseName
+      tableItem.rank=data.enterpriseRating
+      tableItem.industry=data.industryName
+      tableItem.value=data.enterprisePerformance
       tableList.push(tableItem)
     }
-  } else {
+  }
+  else {
     for (let data of enterprises) {
-      tableItem.name = data.enterpriseName
+        let tableItem={}
+
+        tableItem.name = data.enterpriseName
       tableItem.rank = data.enterpriseRating
       tableItem.industry = data.industryName
       tableItem.value = data.enterpriseMarketvalue
@@ -81,81 +91,72 @@ function handleTableData(enterprises, flag) {
 }
 
 
-function handleChainChange() {
-  fetchData()
+function handleChainChange(){
+fetchData()
 
 }
-
-function handleRowClick(row) {
+function handleRowClick(row){
   navToEnterPriseInfo(row.name)
-  console.log(row.name)
+console.log(row.name)
 }
 
-onMounted(() => {
+onMounted(()=>{
   fetchData()
 })
 
-async function fetchData() {
+async function fetchData(){
   // 获取产业链信息
-  axios({
-    method: 'get',
-    url: '/api/industrychain/information',
-    params: {
-      industrychainName: industrychainName.value,
-    }
-  }).then((response) => {
-    if (response.data) {
-      let industry = response.data
-      upButtonNames.value = handleIndustry(industry.top[0])
-      midButtonNames.value = handleIndustry(industry.mid[0])
-      downButtonNames.value = handleIndustry(industry.bottom[0])
-    }
-  })
-  axios({
-    method: 'get',
-    url: '/api/industrychain/statistic',
-    params:{
-      industrychainName: industrychainName.value,
-    }
-  }).then((res) => {
-    if (res.data) {
-      companyTotal.value = res.data.enterprisetotal
-      industryTotal.value = res.data.outputtotal
-      patentTotal.value = res.data.patenttotal
-    }
+    axios({
+      method: 'get',
+      url: '/api/industrychain/information',
+      params: {industrychainName:industrychainName.value,}
+    }).then((response) => {
+      if (response.data) {
+        let industry = response.data
+        upButtonNames.value = handleIndustry(industry.top)
+        midButtonNames.value = handleIndustry(industry.mid)
+        downButtonNames.value = handleIndustry(industry.bottom)
+      }
+    })
+   axios({
+    method:'get',
+    url:'/api/industrychain/statistic',
+    params: {industrychainName:industrychainName.value,}
+  }).then((res)=>{
+      if(res.data){
+        companyTotal.value=res.data.enterprisetotal
+        industryTotal.value=res.data.outputtotal
+        patentTotal.value=res.data.patenttotal
+      }
   })
   // 获取leader排行榜
-  axios({
-    method: 'get',
-    url: '/api/recommend/enterprise/leader',
-    params:{
-      industrychainName: industrychainName.value,
-    }
-  }).then((response) => {
-    if (response.data) {
-      leadingEnterprisesTableData.value = handleTableData(response.data, 0)
+   axios({
+    method:'get',
+    url:'/api/recommend/enterprise/leader',
+       params: {industrychainName:industrychainName.value,}
+  }).then((response)=>{
+    if (response.data){
+      leadingEnterprisesTableData.value=handleTableData(response.data,0)
     }
   })
   //获取市值排行榜
   axios({
-    method: 'get',
-    url: '/api/recommend/enterprise/marketvalue',
-    params:{
-      industrychainName: industrychainName.value,
-    }
-  }).then((response) => {
-    if (response.data) {
-      valueRankTableData.value = handleTableData(response.data, 1)
+    method:'get',
+    url:'/api/recommend/enterprise/marketvalue',
+      params: {industrychainName:industrychainName.value,}
+  }).then ((response)=>{
+    if (response.data){
+      valueRankTableData.value=handleTableData(response.data,1)
     }
   })
 }
 
-function navToIndustries(industry) {
+function navToIndustries(industry){
   // industryName.value=industry
   router.push({
-    path: 'enterprise_base',
-    query: {
-      industry: industry
+    path:'enterprise_base',
+    query:{
+      industry:industry
     }
   })
 }
@@ -214,11 +215,8 @@ function navToEnterPriseInfo(enterpriseName) {
               <div class="chain-text">上游产业</div>
             </div>
             <div class="all-chain-list">
-              <div class="chain-list-button" v-if="upButtonNames.length>0" v-for="(item, index) in upButtonNames">
-                <el-button color="#2358b4" @click="navToIndustries(item.name)" size="large">{{
-                    item.name
-                  }}({{ item.count }})
-                </el-button>
+              <div class="chain-list-button" v-if="upButtonNames.length>0" v-for="(item, index) in upButtonNames" >
+                <el-button color="#2358b4" @click="navToIndustries(item.name)" size="large">{{ item.name }}({{item.count}})</el-button>
               </div>
             </div>
           </div>
@@ -227,11 +225,8 @@ function navToEnterPriseInfo(enterpriseName) {
               <div class="chain-text">中游产业</div>
             </div>
             <div class="all-chain-list">
-              <div class="chain-list-button" v-if="midButtonNames.length>0" v-for="(item, index) in midButtonNames">
-                <el-button color="#2358b4" @click="navToIndustries(item.name)" size="large">{{
-                    item.name
-                  }}({{ item.count }})
-                </el-button>
+              <div class="chain-list-button" v-if="midButtonNames.length>0" v-for="(item, index) in midButtonNames" >
+                <el-button color="#2358b4" @click="navToIndustries(item.name)"  size="large">{{ item.name }}({{item.count}})</el-button>
               </div>
             </div>
           </div>
@@ -240,11 +235,8 @@ function navToEnterPriseInfo(enterpriseName) {
               <div class="chain-text">下游产业</div>
             </div>
             <div class="all-chain-list">
-              <div class="chain-list-button" v-if="downButtonNames.length>0" v-for="(item, index) in downButtonNames">
-                <el-button color="#2358b4" @click="navToIndustries(item.name)" size="large">{{
-                    item.name
-                  }}({{ item.count }})
-                </el-button>
+              <div class="chain-list-button" v-if="downButtonNames.length>0" v-for="(item, index) in downButtonNames" >
+                <el-button color="#2358b4" @click="navToIndustries(item.name)"  size="large">{{ item.name }}({{item.count}})</el-button>
               </div>
             </div>
           </div>
@@ -259,7 +251,7 @@ function navToEnterPriseInfo(enterpriseName) {
             <el-table size="small" height="32vh" :data="leadingEnterprisesTableData"
                       :row-class-name="tableRowClassName"
                       @rowClick="handleRowClick">
-              <el-table-column width="40vh" prop="rank" label="排名"/>
+              <el-table-column width="40vh" prop="rank" label="排名" />
               <el-table-column width="100vh" prop="name" label="企业名"/>
               <el-table-column width="130vh" prop="industry" label="相关产业"/>
               <el-table-column width="80vh" prop="value" label="市值(千万)"/>
@@ -269,8 +261,7 @@ function navToEnterPriseInfo(enterpriseName) {
             <div class="recommend-rank-title">企业市值排名列表</div>
           </div>
           <div class="recommend-rank-table">
-            <el-table size="small" height="32vh" :data="valueRankTableData" :row-class-name="tableRowClassName"
-                      @cell-click="handleRowClick">
+            <el-table size="small" height="32vh" :data="valueRankTableData" :row-class-name="tableRowClassName" @cell-click="handleRowClick">
               <el-table-column width="40vh" prop="rank" label="排名"/>
               <el-table-column width="100vh" prop="name" label="企业名"/>
               <el-table-column width="130vh" prop="industry" label="相关产业"/>

@@ -20,6 +20,8 @@ import java.util.List;
 @AllArgsConstructor
 public class AddEnterprise {
 
+    private  Integer enterpriseId;
+
     @JsonProperty("enterprise")
     private String enterpriseName;
 

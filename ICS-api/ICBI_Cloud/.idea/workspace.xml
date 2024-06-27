@@ -4,11 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a2e2857e-0c0d-434a-8edd-748b82588b40" name="变更" comment="获取包装项目完成，企业详情服务完结">
+    <list default="true" id="a2e2857e-0c0d-434a-8edd-748b82588b40" name="变更" comment="前后端接口问题">
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/_2024_6_25_16_48____.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/_2024_6_25_16_48____.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/controller/EnterpriserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/controller/EnterpriserController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/service/EnterpriseService.java" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/service/EnterpriseService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/service/Impl/EnterpriseServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/service/Impl/EnterpriseServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/target/classes/com/team/enterprise/controller/EnterpriserController.class" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/target/classes/com/team/enterprise/controller/EnterpriserController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/ResponseResult/EnterpriseResponseResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/ResponseResult/EnterpriseResponseResult.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/pojo/AddEnterprise.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/pojo/AddEnterprise.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/EnterpriseServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/EnterpriseServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/config/CorsConfig.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/domain/ResponseResult/EnterpriseResponseResult.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/domain/ResponseResult/EnterpriseResponseResult.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/domain/pojo/AddEnterprise.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/domain/pojo/AddEnterprise.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/impl/EnterpriseServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/impl/EnterpriseServiceImpl.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -34,6 +40,15 @@
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHome" value="$PROJECT_DIR$/../../../../../../../Web/java/apache-maven-3.8.8" />
+        <option name="useMavenConfig" value="true" />
+        <option name="userSettingsFile" value="D:\Web\java\apache-maven-3.8.8\conf\settings.xml" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
   </component>
@@ -46,6 +61,7 @@
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent">
+    <property name="ASKED_ADD_EXTERNAL_FILES" value="true" />
     <property name="RequestMappingsPanelOrder0" value="0" />
     <property name="RequestMappingsPanelOrder1" value="1" />
     <property name="RequestMappingsPanelWidth0" value="75" />
@@ -53,18 +69,34 @@
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="settings.editor.selected.configurable" value="preferences.pluginManager" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise" />
+    <property name="node.js.detected.package.eslint" value="true" />
+    <property name="node.js.detected.package.tslint" value="true" />
+    <property name="node.js.selected.package.eslint" value="(autodetect)" />
+    <property name="node.js.selected.package.tslint" value="(autodetect)" />
+    <property name="project.structure.last.edited" value="模块" />
+    <property name="project.structure.proportion" value="0.0" />
+    <property name="project.structure.side.proportion" value="0.0" />
+    <property name="service.view.auto.scroll.to.source" value="true" />
+    <property name="settings.editor.selected.configurable" value="MavenSettings" />
   </component>
   <component name="ReactorSettings">
     <option name="notificationShown" value="true" />
   </component>
+  <component name="ReaderModeSettings">
+    <option name="enabled" value="false" />
+  </component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\A-大学\大三\小学期\Code\industrial-chain-based-intelligent-accurate-attract-investment-system\ICS-api\ICBI_Cloud\enterpriseDetails-service\src\main\java\com\team\enterprise" />
+      <recent name="D:\A-大学\大三\小学期\Code\industrial-chain-based-intelligent-accurate-attract-investment-system\ICS-api\ICBI_Cloud\icbi-getway\src\main\java\com\team" />
+    </key>
     <key name="CopyClassDialog.RECENTS_KEY">
-      <recent name="com.team.enterprise.mapper" />
-      <recent name="com.team.enterprise.domain.ResponseReuslt" />
-      <recent name="com.team.enterprise.domain.pojo" />
+      <recent name="com.team.user.config" />
+      <recent name="com.team.gateway.handler" />
+      <recent name="com.team.enterprise.handler" />
+      <recent name="com.team.management.handler" />
       <recent name="com.team.management.mapper" />
-      <recent name="com.team.management.domain.pojo" />
     </key>
   </component>
   <component name="RunDashboard">
@@ -74,7 +106,7 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.EnterpriseApplication">
+  <component name="RunManager" selected="Spring Boot.ChainApplication">
     <configuration name="ChainApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
       <module name="IndustryChain-Service" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="com.team.chain.ChainApplication" />
@@ -119,11 +151,11 @@
     </configuration>
     <list>
       <item itemvalue="Spring Boot.ChainApplication" />
-      <item itemvalue="Spring Boot.EnterpriseApplication" />
-      <item itemvalue="Spring Boot.ManagementApplication" />
       <item itemvalue="Spring Boot.GatewayApplication" />
       <item itemvalue="Spring Boot.RecommendApplication" />
       <item itemvalue="Spring Boot.TokenApplication" />
+      <item itemvalue="Spring Boot.ManagementApplication" />
+      <item itemvalue="Spring Boot.EnterpriseApplication" />
     </list>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="应用程序级" UseSingleDictionary="true" transferred="true" />
@@ -149,9 +181,14 @@
       <option name="presentableId" value="Default" />
       <updated>1719318074665</updated>
       <workItem from="1719318082070" duration="33000" />
-      <workItem from="1719326888701" duration="10515000" />
-      <workItem from="1719372324008" duration="14872000" />
-      <workItem from="1719397093006" duration="522000" />
+      <workItem from="1719326888701" duration="9768000" />
+      <workItem from="1719383232539" duration="14811000" />
+      <workItem from="1719400999806" duration="19118000" />
+      <workItem from="1719421800506" duration="997000" />
+      <workItem from="1719422826635" duration="1121000" />
+      <workItem from="1719423977455" duration="3665000" />
+      <workItem from="1719427702426" duration="922000" />
+      <workItem from="1719453893823" duration="4142000" />
     </task>
     <task id="LOCAL-00003" summary="filter修改">
       <created>1719328994138</created>
@@ -174,40 +211,40 @@
       <option name="project" value="LOCAL" />
       <updated>1719333383470</updated>
     </task>
-    <task id="LOCAL-00006" summary="企业删除实现，企业管理完结">
-      <created>1719337133382</created>
+    <task id="LOCAL-00006" summary="跨域问题">
+      <created>1719410629106</created>
       <option name="number" value="00006" />
       <option name="presentableId" value="LOCAL-00006" />
       <option name="project" value="LOCAL" />
-      <updated>1719337133382</updated>
+      <updated>1719410629106</updated>
     </task>
-    <task id="LOCAL-00007" summary="获取企业基本信息和获取工商信息完成">
-      <created>1719383785919</created>
+    <task id="LOCAL-00007" summary="企业细节">
+      <created>1719411410130</created>
       <option name="number" value="00007" />
       <option name="presentableId" value="LOCAL-00007" />
       <option name="project" value="LOCAL" />
-      <updated>1719383785919</updated>
+      <updated>1719411410130</updated>
     </task>
-    <task id="LOCAL-00008" summary="获取企业核心配置完成">
-      <created>1719385429225</created>
+    <task id="LOCAL-00008" summary="企业细节">
+      <created>1719411468311</created>
       <option name="number" value="00008" />
       <option name="presentableId" value="LOCAL-00008" />
       <option name="project" value="LOCAL" />
-      <updated>1719385429225</updated>
+      <updated>1719411468311</updated>
     </task>
-    <task id="LOCAL-00009" summary="获取企业知识产权信息完成">
-      <created>1719386385345</created>
+    <task id="LOCAL-00009" summary="企业细节">
+      <created>1719412383449</created>
       <option name="number" value="00009" />
       <option name="presentableId" value="LOCAL-00009" />
       <option name="project" value="LOCAL" />
-      <updated>1719386385345</updated>
+      <updated>1719412383449</updated>
     </task>
-    <task id="LOCAL-00010" summary="获取包装项目完成，企业详情服务完结">
-      <created>1719387125084</created>
+    <task id="LOCAL-00010" summary="前后端接口问题">
+      <created>1719455246518</created>
       <option name="number" value="00010" />
       <option name="presentableId" value="LOCAL-00010" />
       <option name="project" value="LOCAL" />
-      <updated>1719387125084</updated>
+      <updated>1719455246518</updated>
     </task>
     <option name="localTasksCounter" value="11" />
     <servers />
@@ -226,7 +263,7 @@
                   <entry key="branch">
                     <value>
                       <list>
-                        <option value="origin/management" />
+                        <option value="management" />
                       </list>
                     </value>
                   </entry>
@@ -239,38 +276,31 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
+    <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
     <MESSAGE value="企业详情服务，获取企业列表实现，后台管理服务，添加企业待修改" />
     <MESSAGE value="filter修改" />
     <MESSAGE value="企业增加修改完成，增加产业名" />
-    <MESSAGE value="企业删除实现，企业管理完结" />
-    <MESSAGE value="获取企业基本信息和获取工商信息完成" />
-    <MESSAGE value="获取企业核心配置完成" />
-    <MESSAGE value="获取企业知识产权信息完成" />
-    <MESSAGE value="获取包装项目完成，企业详情服务完结" />
-    <option name="LAST_COMMIT_MESSAGE" value="获取包装项目完成，企业详情服务完结" />
+    <MESSAGE value="跨域问题" />
+    <MESSAGE value="企业细节" />
+    <MESSAGE value="前后端接口问题" />
+    <option name="LAST_COMMIT_MESSAGE" value="前后端接口问题" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/controller/EnterpriserController.java</url>
-          <line>35</line>
-          <option name="timeStamp" value="22" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/service/Impl/EnterpriseServiceImpl.java</url>
-          <line>59</line>
-          <option name="timeStamp" value="25" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/EnterpriseServiceImpl.java</url>
-          <line>129</line>
-          <option name="timeStamp" value="26" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/management-service/src/main/java/com/team/management/controller/EnterpriseController.java</url>
-          <line>47</line>
+          <line>54</line>
           <option name="timeStamp" value="27" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-method">
+          <url>file://$PROJECT_DIR$/login-service/src/main/java/com/team/user/controller/User_LoginController.java</url>
+          <line>21</line>
+          <properties class="com.team.user.controller.User_LoginController">
+            <option name="EMULATED" value="true" />
+            <option name="WATCH_EXIT" value="false" />
+          </properties>
+          <option name="timeStamp" value="30" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

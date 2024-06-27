@@ -185,7 +185,7 @@ public class EnterpriseServiceImpl
         LambdaQueryWrapper<Patent> patentWrapper = new LambdaQueryWrapper<>();
         patentWrapper.eq(Patent::getEnterpriseId,enterpriseId);
         List<Patent> patents = patentMapper.selectList(patentWrapper);
-
+        
         return patents;
     }
 
