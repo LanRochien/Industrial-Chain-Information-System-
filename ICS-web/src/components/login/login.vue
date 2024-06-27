@@ -80,7 +80,7 @@ const submitForm = (formEl,role) => {
             //跳转
               localStorage.setItem('username',response.data.username)
               localStorage.setItem('expiration',response.data.expiration)
-
+              localStorage.setItem('flag','true')
             router.push({
               path:'/index'
             })

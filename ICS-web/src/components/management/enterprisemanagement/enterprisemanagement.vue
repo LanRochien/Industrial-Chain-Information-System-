@@ -3,74 +3,16 @@ import {ref, nextTick, onMounted, reactive, watch} from "vue";
 import {ElInput, ElMessage} from 'element-plus'
 import axios from "../../../api/api.js";
 
+const isLoading=ref('true')
 const ruleFormRef = ref()
 // 企业管理列表
 const tableData = ref([]);
 // 列表分页
 const currentTableData = ref([])  //当前列表数据
 const currentPage = ref(1)  //当前页码
-const pageSize = 9;
-const totalItems = ref(tableData.value.length) //数据总条数
+const pageSize = 10;
+const totalItems = ref() //数据总条数
 const tables = ref([])
-
-
-function apiHandler(raw, flow) {
-  //flow=0 api转local
-  // flow=1 local转api
-  let api = {
-    enterpriseAppear: '',
-    enterpriseMarketvalue: '',
-    enterprisePerformance: '',
-    enterpriseOutput: '',
-    enterprisePatent: '',
-    enterprisePerson: '',
-    enterpriseAddress: '',
-    enterpriseWebsite: '',
-    enterpriseEmail: '',
-    enterprisePhone: '',
-    enterpriseName: '',
-    enterpriseId: '',
-    packagingProject: '',
-    enterpriseRating: '',
-    tag: []
-  }
-  let local = {
-    id: '',
-    enterprise: '',
-    phone: '',
-    email: '',
-    site: '',
-    district: '',
-    status: '',
-    tag: [],
-    person: '',
-    patent: '',
-    output: '',
-    performance: '',
-    marketvalue: '',
-  }
-  if (flow == 0) {
-    api = raw
-    local.id = api.enterpriseId
-    local.enterprise = api.enterpriseName
-    local.email = api.enterpriseEmail
-    local.phone = api.enterprisePhone
-    local.site = api.enterpriseWebsite
-    local.district = api.enterpriseAddress
-    local.status = api.enterpriseAppear
-    local.tag = api.tag
-    local.person = api.enterprisePerson
-    local.patent = api.enterprisePatent
-    local.output = api.enterpriseOutput
-    local.performance = api.enterprisePerformance
-    local.marketvalue = api.enterpriseMarketvalue
-
-    return local
-  }
-  if (flow == 1) {
-    return api
-  }
-}
 
 //页码变化
 const handleCurrentChange = page => {
@@ -112,13 +54,19 @@ function handleEnterpriseData() {
   }).then((res) => {
       console.log(res.data)
     for (let item of res.data) {
-      tempTableData.push(apiHandler(item, 0))
+      tempTableData.push(item)
     }
+
     tableData.value = tempTableData
+
+      isLoading.value=false
   })
 }
 
-watch(tableData, getData)
+watch(tableData, ()=> {
+    totalItems.value=tableData.value.length
+    handleCurrentChange(1)
+})
 onMounted(async () => {
   handleEnterpriseData()
 })
@@ -436,10 +384,7 @@ watch(searchKey, () => {
     currentTableData.value = tableData.value
   }
 
-  // // 使用 nextTick 确保视图更新
-  // this.$nextTick(() => {
-  //   handleCurrentChange(currentPage.value); // 重新计算分页
-  // });
+
 })
 
 function doSearch(key) {
@@ -561,8 +506,8 @@ const options = [
       </el-button>
     </div>
     <div class="table-background">
-      <el-table :data="currentTableData" size="large" style="margin-left: 1vh; width:99%;height:72vh">
-        <el-table-column fixed prop="id" label="企业ID" width="80"/>
+      <el-table :data="currentTableData" size="large" style="margin-left: 1vh; width:99%;height:72vh" v-loading="isLoading" element-loading-background="rgba(0, 0, 0, 0.8)">
+        <el-table-column fixed prop="enterpriseId" label="企业ID" width="80"/>
         <el-table-column fixed prop="enterprise" label="企业名" width="150"/>
         <el-table-column prop="industryName" label="产业名" width="150"/>
         <el-table-column label="上市状态" prop="status" width="100">

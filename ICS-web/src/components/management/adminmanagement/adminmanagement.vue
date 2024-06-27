@@ -3,6 +3,8 @@ import {ref, onMounted, reactive, watch} from "vue";
 import {ElInput, ElMessage} from 'element-plus';
 import axios from "../../../api/api.js";
 
+const isLoading=ref(true)
+
 const ruleFormRef = ref();
 const tableData = ref([]);
 
@@ -56,6 +58,7 @@ function handleAdminData() {
       tempTableData.push(item)
     }
     tableData.value = tempTableData
+      isLoading.value=false
   })
 }
 
@@ -261,7 +264,7 @@ function doSearch(key) {
       </el-button>
     </div>
     <div class="table-background">
-      <el-table :data="currentTableData" size="large" style="margin-left: 2vh; width:98%;height:72vh">
+      <el-table :data="currentTableData" size="large" style="margin-left: 2vh; width:98%;height:72vh"  v-loading="isLoading" element-loading-background="rgba(0, 0, 0, 0.8)">
         <el-table-column width="200%" label="管理员ID" prop="adminId"/>
         <el-table-column width="auto" label="管理员名" prop="name"/>
         <el-table-column label="密码" prop="password"/>

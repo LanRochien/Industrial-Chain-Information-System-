@@ -4,17 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a2e2857e-0c0d-434a-8edd-748b82588b40" name="变更" comment="添加企业信息后，返回enterpriseId">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/src/main/resources/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/enterpriseDetails-service/target/classes/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/enterpriseDetails-service/target/classes/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/login-service/target/classes/com/team/user/utils/JwtUtil.class" beforeDir="false" afterPath="$PROJECT_DIR$/login-service/target/classes/com/team/user/utils/JwtUtil.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/header/header.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/header/header.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/index/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/index/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/industryanalysis/industryanalysis.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/industryanalysis/industryanalysis.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/industrymap/industrymap.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/industrymap/industrymap.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/login/login.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/login/login.vue" afterDir="false" />
-    </list>
+    <list default="true" id="a2e2857e-0c0d-434a-8edd-748b82588b40" name="变更" comment="添加企业信息后，返回enterpriseId" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />

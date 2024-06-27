@@ -4,6 +4,7 @@ import {ElInput, ElMessage} from 'element-plus'
 
 import axios from '../../../api/api.js'
 
+const isLoading=ref(true)
 const ruleFormRef = ref();
 const tableData = ref([]);
 
@@ -54,6 +55,7 @@ function handleUserData() {
       tempTableData.push(item)
     }
     tableData.value = tempTableData
+      isLoading.value=false
   })
 
 
@@ -317,7 +319,7 @@ function doSearch(key) {
 
 
     <div class="table-background">
-      <el-table :data="currentTableData" size="large" style="margin-left: 2vh; width:98%;height:72vh">
+      <el-table :data="currentTableData" size="large" style="margin-left: 2vh; width:98%;height:72vh"  v-loading="isLoading" element-loading-background="rgba(0, 0, 0, 0.8)">
         <el-table-column  label="用户ID" prop="userId"/>
         <el-table-column width="auto" label="用户名" prop="userName"/>
         <el-table-column width="auto" label="密码" prop="password"/>

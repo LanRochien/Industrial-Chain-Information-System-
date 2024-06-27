@@ -50,7 +50,7 @@ onUnmounted(()=>{
             {{currentTimes}}
         </div>
       <slot/>
-        <div class="user-info" v-if="flag">
+        <div class="user-info" v-if="flag=='true'">
             您好， {{username}} ! 使用时间至 {{expiration}}
         </div>
         <div class="user-info" v-else >
