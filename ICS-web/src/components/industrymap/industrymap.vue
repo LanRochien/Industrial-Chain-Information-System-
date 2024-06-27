@@ -169,6 +169,9 @@ function navToEnterPriseInfo(enterpriseName) {
     }
   })
 }
+function getIndex(index) {
+    return index + 1
+}
 </script>
 
 
@@ -251,9 +254,10 @@ function navToEnterPriseInfo(enterpriseName) {
             <el-table size="small" height="32vh" :data="leadingEnterprisesTableData"
                       :row-class-name="tableRowClassName"
                       @rowClick="handleRowClick">
-              <el-table-column width="40vh" prop="rank" label="排名" />
+                <el-table-column  type="index" :index="getIndex" label="排名" />
+              <el-table-column width="40vh" prop="rank" label="评分" />
               <el-table-column width="100vh" prop="name" label="企业名"/>
-              <el-table-column width="130vh" prop="industry" label="相关产业"/>
+              <el-table-column width="65vh" prop="industry" label="相关产业"/>
               <el-table-column width="80vh" prop="value" label="市值(千万)"/>
             </el-table>
           </div>
@@ -262,9 +266,10 @@ function navToEnterPriseInfo(enterpriseName) {
           </div>
           <div class="recommend-rank-table">
             <el-table size="small" height="32vh" :data="valueRankTableData" :row-class-name="tableRowClassName" @cell-click="handleRowClick">
-              <el-table-column width="40vh" prop="rank" label="排名"/>
+                <el-table-column  type="index" :index="getIndex" label="排名" />
+                <el-table-column width="40vh" prop="rank" label="评分"/>
               <el-table-column width="100vh" prop="name" label="企业名"/>
-              <el-table-column width="130vh" prop="industry" label="相关产业"/>
+              <el-table-column width="65vh" prop="industry" label="相关产业"/>
               <el-table-column width="80vh" prop="value" label="市值(千万)"/>
             </el-table>
           </div>
@@ -300,9 +305,7 @@ function navToEnterPriseInfo(enterpriseName) {
 }
 
 
-.main-option {
-  margin-left: 10vh;
-}
+
 
 .total {
   margin-left: 5vh;
@@ -417,12 +420,14 @@ function navToEnterPriseInfo(enterpriseName) {
   --el-table-border: none;
   --el-table-text-color: rgba(255, 255, 255, 0.7);
   --el-table-header-text-color: rgba(255, 255, 255, 0.8);
-  --el-table-row-hover-bg-color: transparent;
+  --el-table-row-hover-bg-color: rgba(22, 75, 176, 0.5);
   --el-table-current-row-bg-color: transparent;
   --el-table-header-bg-color: transparent;
   --el-table-bg-color: transparent;
   --el-table-tr-bg-color: rgba(0, 0, 0, 0);
   --el-table-expanded-cell-bg-color: transparent;
+
+
 }
 
 /* // 表格斑马自定义颜色 */
@@ -455,7 +460,8 @@ function navToEnterPriseInfo(enterpriseName) {
 }
 
 .recommend-table, .recommend-rank-table {
-  width: 40vh;
+    cursor:pointer ;
+    width: 40vh;
   margin: 0vh auto;
 }
 

@@ -1,18 +1,20 @@
 <script setup>
-import {ref, computed, onMounted} from 'vue';
+import {ref, computed, onMounted, watch} from 'vue';
 import axios from "axios";
+import {useRoute} from "vue-router";
+
+const route = useRoute()
 
 let project = ref();
 
-function handleWarpData() {
+function handleWarpData(data) {
   // data应该为企业名字
 
-  let data = '111';
   axios({
     method: 'get',
     url: '/api/enterprise/warp',
     params: {
-      enterpriseName: data
+      enterprise: data
     }
   }).then((res) => {
     console.log(res);
@@ -28,9 +30,10 @@ const formattedConfiguration = computed(() => {
     return '';
   }
 });
+watch(() => route.query.enterpriseName, handleWarpData, {immediate: true})
 
 onMounted(() => {
-  handleWarpData()
+
 })
 
 </script>

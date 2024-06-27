@@ -11,7 +11,7 @@ function handleCoreData(data) {
     method: 'get',
     url: '/api/enterprise/core',
     params: {
-      enterpriseName: data
+      enterprise: data
     }
   }).then((res) => {
     console.log(res);

@@ -30,7 +30,7 @@ function handleCommerceData(data) {
     method: 'get',
     url: '/api/enterprise/commerce',
     params: {
-      enterpriseName: data
+      enterprise: data
     }
   }).then((res) => {
     businessInformationTable.value = res.data

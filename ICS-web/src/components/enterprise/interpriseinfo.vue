@@ -7,7 +7,7 @@ const router = useRouter()
 const route = useRoute()
 const tableData = ref({
   id: '',
-  enterpriseName: '',
+    enterpriseName: '',
   enterprisePhone: '',
   enterpriseEmail: '',
   enterpriseWebsite: '',
@@ -21,16 +21,19 @@ const tableData = ref({
   enterpriseAppear: '',
   tagList: [],
   project: '',
+    imageUrl:''
 });
-
+const enterpriseName=ref()
 function handleEnterpriseData(data) {
+  enterpriseName.value=data
   axios({
     method: 'get',
     url: '/api/enterprise/basic',
     params: {
-      enterprise: data,
+        enterprise: data,
     }
   }).then((res) => {
+      console.log(res.data)
     tableData.value = res.data
   })
 }
@@ -46,12 +49,12 @@ watch(() => route.query.enterpriseName, handleEnterpriseData, {immediate: true})
     <div class="content">
       <div class="top-content">
         <div class="enterprise-image">
-          <h3 style="color: white">此处为图像</h3>
+            <img :src="tableData.imageUrl" alt="图片加载">
         </div>
         <div class="enterprise-information">
           <div class="enterprise-title">
             <div class="title">
-              {{ tableData.enterpriseName }}
+              {{ enterpriseName }}
             </div>
           </div>
           <div class="enterprise-information-tag">
@@ -143,7 +146,6 @@ watch(() => route.query.enterpriseName, handleEnterpriseData, {immediate: true})
   margin-left: 1.5vh;
   font-size: 3vh;
   display: inline-block; /* 设置为内联块级元素 */
-  border: 1px solid rgba(255, 255, 255, 0.8);
   padding: 10px;
   white-space: nowrap; /* 防止文字换行 */
 }
@@ -155,8 +157,10 @@ watch(() => route.query.enterpriseName, handleEnterpriseData, {immediate: true})
 }
 
 .enterprise-image {
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  background-color: #d30c25;
+    /*margin: 10%;*/
+    width: fit-content;
+    height: fit-content;
+  background-color: #ffffff;
 
 }
 

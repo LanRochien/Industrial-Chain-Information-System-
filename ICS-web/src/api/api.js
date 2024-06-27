@@ -48,7 +48,8 @@ axios.interceptors.response.use(response=> {
         var token = response.data.token;
         if (token) {
           // 如果 header 中存在 token，那么触发 refreshToken 方法，替换本地的 token
-          $cookies.set('userToken', token);
+            localStorage.setItem('token',token)
+          // $cookies.set('userToken', token);
         }
         return response;
     },

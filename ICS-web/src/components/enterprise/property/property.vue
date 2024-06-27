@@ -21,7 +21,7 @@ function handlePropertyData(data) {
     method: 'get',
     url: '/api/enterprise/property',
     params: {
-      enterpriseName: data
+      enterprise: data
     }
   }).then((res) => {
     console.log(res.data)

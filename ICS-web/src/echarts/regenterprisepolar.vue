@@ -14,7 +14,7 @@ const minReg=ref()
  function getTableData(){
 
   maxReg.value=Math.max(datas.data.count)
-  minReg.value=Math.min(datas.data.count)
+  minReg.value=0
   enterpriseName.value=datas.data.name
   enterpriseCount.value=datas.data.count
 }
@@ -22,8 +22,13 @@ function tableRefresh(){
   getTableData()
   regPolarCharts.setOption({
     radiusAxis: {
-      min:maxReg.value,
-      max:minReg.value
+        axisLabel:{                     //坐标轴刻度标签的相关设置
+            show:false,                  //是否显示
+            interval:"auto",            //坐标轴刻度标签的显示间隔，在类目轴中有效。默认会采用标签不重叠的策略间隔显示标签。可以设置成 0 强制显示所有标签。如果设置为 1，表示『隔一个标签显示一个标签』，如果值为 2，表示隔两个标签显示一个标签，以此类推
+            inside:false,               //刻度标签是否朝内，默认朝外
+            margin:8,                   //刻度标签与轴线之间的距离
+
+        },
     },
     angleAxis:{
       data:enterpriseName.value
@@ -53,12 +58,15 @@ onMounted(()=>{
 
     },
     polar: {
-      radius: [35, '90%']
+      radius: [30, '80%']
     },
     radiusAxis: {
-      min:0,
-      max:0
+
+        max:'dataMax',
+        min:0
+
     },
+
     angleAxis: {
       type: 'category',
       data: [],
