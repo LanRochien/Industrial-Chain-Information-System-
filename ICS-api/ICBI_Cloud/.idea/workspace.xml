@@ -4,7 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a2e2857e-0c0d-434a-8edd-748b82588b40" name="变更" comment="添加企业信息后，返回enterpriseId" />
+    <list default="true" id="a2e2857e-0c0d-434a-8edd-748b82588b40" name="变更" comment="添加企业信息后，返回enterpriseId">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/enterprisebase.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/enterprisebase.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/interpriseinfo.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/interpriseinfo.vue" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />

@@ -166,7 +166,8 @@ watch(() => route.query.enterpriseName, handleEnterpriseData, {immediate: true})
 }
 
 .image-container {
-  object-fit: cover;
+    width: 100%;
+  /*object-fit: cover;*/
   height: 20vh;
 }
 

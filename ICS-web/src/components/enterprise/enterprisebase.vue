@@ -7,6 +7,7 @@ import {useRoute, useRouter} from 'vue-router'
 import {chainName, industryName} from "../selector/index.js";
 import axios from "../../api/api.js";
 
+const isLoading =ref(true)
 const router = useRouter()
 const route = useRoute()
 const searchKey = ref()
@@ -37,8 +38,8 @@ watch(searchKey,()=>{
 })
 watch(chainName,updateChain)
 watch(()=>route.query.industry,handleSwitchIndustry,{immediate:true})
-function updateChain(){
-  handleIndustries()
+ function updateChain(){
+   handleIndustries()
   handleEnterpriseStatistic()
 }
 function doSearch(key){
@@ -61,35 +62,35 @@ function handleIndustry(chain){
     return buttonList
 }
 function handleIndustries(){
-  let industrychainName=chainName
 
   // 获取产业链信息
   axios({
     method: 'get',
     url: '/api/industrychain/information',
-      params: {industrychainName:industrychainName.value,}
+      params: {industrychainName:chainName.value,}
   }).then((res)=>{
     if(res){
       let industry = res.data
       topIndustry.value = handleIndustry(industry.top)
       midIndustry.value = handleIndustry(industry.mid)
       bottomIndustry.value = handleIndustry(industry.bottom)
+        industryName.value=industry.top[0].industryName
+        handleSwitchIndustry(topIndustry.value[0].name)
     }
   })
 }
 function handleSwitchIndustry(industry){
   let tempEnterpriseList=[]
-
+  isLoading.value=true
   axios({
     method:'get',
     url:'/api/enterprise/list',
     params:{
         industrychainName:chainName.value,
-        industryName:industry.value
+        industryName:industry
     }
   }).then((res)=>{
       if(res.data){
-
         let industries=res.data
         let tempEnterprise={}
         for( let industry of industries){
@@ -99,6 +100,7 @@ function handleSwitchIndustry(industry){
       }
     enterpriseList.value=tempEnterpriseList
     enterpriseTable.value=enterpriseList.value
+      isLoading.value=false
   })
 
 }
@@ -109,7 +111,7 @@ function handleEnterpriseStatistic() {
     method: 'get',
     url: '/api/industry/enterprisestatistics',
     params: {
-      industrychainName: chainName.value
+      industrychainName: chainName.value,
     }
   }).then((res) => {
     if (res.data) {
@@ -212,7 +214,7 @@ function navToEnterPriseInfo(enterpriseName){
         <div class="base-content">
           <div class="table-container">
             <el-table size="small"  height="100%" :data="enterpriseTable"
-                      :row-class-name="tableRowClassName" @row-click="getRow">
+                      :row-class-name="tableRowClassName" @row-click="getRow" v-loading="isLoading" element-loading-background="rgba(0, 0, 0, 0.8)">
               <el-table-column type="index" label="序号" :index=getIndex />
               <el-table-column  prop="enterpriseName" label="企业名"/>
               <el-table-column  prop="industryName" label="相关产业"/>
@@ -298,25 +300,14 @@ function navToEnterPriseInfo(enterpriseName){
 }
 .base-content{
 
-  width: 100%;
+  /*width: 100%;*/
 
 }
 .table-container{
   margin-left: 10px;
   margin-right: 10px;
 }
-.el-table {
-  --el-table-border-color: transparent;
-  --el-table-border: none;
-  --el-table-text-color: rgba(255, 255, 255, 0.7);
-  --el-table-header-text-color: rgba(255, 255, 255, 0.8);
-  --el-table-row-hover-bg-color: transparent;
-  --el-table-current-row-bg-color: transparent;
-  --el-table-header-bg-color: transparent;
-  --el-table-bg-color: transparent;
-  --el-table-tr-bg-color: rgba(0, 0, 0, 0);
-  --el-table-expanded-cell-bg-color: transparent;
-}
+
 /* // 表格斑马自定义颜色 */
 :deep(.el-table__row.warning-row) {
   background: rgba(19, 56, 100, 0.8);

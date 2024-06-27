@@ -12,3 +12,15 @@
     font-family: NUMBER;
     src: url(../assets/font/Number.ttf);
 }
+.el-table {
+    --el-table-border-color: transparent;
+    --el-table-border: none;
+    --el-table-text-color: rgba(255, 255, 255, 0.7);
+    --el-table-header-text-color: rgba(255, 255, 255, 0.8);
+    --el-table-row-hover-bg-color: rgba(22, 75, 176, 0.5);
+    --el-table-current-row-bg-color: transparent;
+    --el-table-header-bg-color: transparent;
+    --el-table-bg-color: transparent;
+    --el-table-tr-bg-color: rgba(0, 0, 0, 0);
+    --el-table-expanded-cell-bg-color: transparent;
+}
