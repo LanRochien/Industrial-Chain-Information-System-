@@ -3,6 +3,7 @@ package com.team.management.controller;
 import com.team.domain.EnterpriseBasic;
 import com.team.management.domain.ResponseResult.EnterpriseResponseResult;
 import com.team.management.domain.pojo.AddEnterprise;
+import com.team.management.domain.utils.PageResult;
 import com.team.management.service.EntepriseService;
 import org.apache.ibatis.annotations.Delete;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,8 +31,10 @@ public class EnterpriseController {
 
     //获取全部企业的基本信息
     @RequestMapping("/getEnterprise")
-    public List<AddEnterprise> getAllEnterprise(){
-        return entepriseService.GetAllEnterprise();
+    public PageResult getAllEnterprise(
+            @RequestParam(name = "start")Integer start,
+            @RequestParam(name = "limit")Integer limit){
+        return entepriseService.GetAllEnterprise(start,limit);
     }
 
 

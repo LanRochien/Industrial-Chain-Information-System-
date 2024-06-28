@@ -4,10 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a2e2857e-0c0d-434a-8edd-748b82588b40" name="变更" comment="添加企业信息后，返回enterpriseId">
+    <list default="true" id="a2e2857e-0c0d-434a-8edd-748b82588b40" name="变更" comment="企业增加图片url完成，企业管理修改完成">
+      <change afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/config/MyBatisConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/utils/PageResult.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/_2024_6_25_16_48____.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/_2024_6_25_16_48____.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/enterprisebase.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/enterprisebase.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/interpriseinfo.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/interpriseinfo.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/controller/EnterpriseController.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/controller/EnterpriseController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/mapper/EnterpriseMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/mapper/EnterpriseMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/EntepriseService.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/EntepriseService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/EnterpriseServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/EnterpriseServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/controller/EnterpriseController.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/controller/EnterpriseController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/EntepriseService.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/EntepriseService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/impl/EnterpriseServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/impl/EnterpriseServiceImpl.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -99,7 +108,7 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.EnterpriseApplication">
+  <component name="RunManager" selected="Spring Boot.ManagementApplication">
     <configuration name="ChainApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
       <module name="IndustryChain-Service" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="com.team.chain.ChainApplication" />
@@ -183,7 +192,8 @@
       <workItem from="1719427702426" duration="922000" />
       <workItem from="1719453893823" duration="4142000" />
       <workItem from="1719482320115" duration="4953000" />
-      <workItem from="1719488404235" duration="11692000" />
+      <workItem from="1719488404235" duration="13351000" />
+      <workItem from="1719548359003" duration="391000" />
     </task>
     <task id="LOCAL-00003" summary="filter修改">
       <created>1719328994138</created>
@@ -293,7 +303,7 @@
       <breakpoints>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/management-service/src/main/java/com/team/management/controller/EnterpriseController.java</url>
-          <line>54</line>
+          <line>55</line>
           <option name="timeStamp" value="27" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
