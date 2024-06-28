@@ -126,7 +126,7 @@ function handlePostDelete(data) {
         }
     })
 }
-watch(tableData, ()=>handleCurrentChange(1))
+watch(tableData, ()=>handleCurrentChange(currentPage.value))
 onMounted(() => {
   handleUserData()
 })

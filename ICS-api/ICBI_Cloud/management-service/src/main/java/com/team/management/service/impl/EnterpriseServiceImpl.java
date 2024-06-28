@@ -113,8 +113,11 @@ public class EnterpriseServiceImpl
         //enterpriseAppears是否上市
         enterpriseBasic.setEnterpriseAppear(addEnterprise.getEnterpriseAppear());
 
-        //packaging_project包装项目，先置为null
-        enterpriseBasic.setPackagingProject(null);
+        //packaging_project包装项目，先置为可添加
+        enterpriseBasic.setPackagingProject("可添加");
+
+        //img_usr设置为默认值待添加
+        enterpriseBasic.setImageUrl("待添加");
 
         //判断是否已经存在一个相同的企业，即企业名不能重复
         QueryWrapper<EnterpriseBasic> wrapper = new QueryWrapper<>();

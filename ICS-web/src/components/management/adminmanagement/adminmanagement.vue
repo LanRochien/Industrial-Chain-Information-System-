@@ -62,12 +62,73 @@ function handleAdminData() {
   })
 }
 
-watch(tableData, getData)
+
+
+
+// 发送添加请求
+function handlePostAdd(data) {
+    let admin={
+        adminName:data.name,
+        password:data.password
+    }
+    axios({
+        method: 'post',
+        url: "/api/manage/addAdmin",
+        data:admin
+
+    }).then((res) => {
+        if (res.data) {
+            console.log(res.data)
+            if (res.data.msg == "添加成功") {
+                tableForm.value.adminId = res.data.data.adminId; // 设置 userId
+                // 添加到tableData
+                tableData.value.push({
+                    ...tableForm.value,
+                })
+                totalItems.value = tableData.value.length;
+                handleCurrentChange(currentPage.value);
+                console.log(tableData.value)
+                ElMessage({
+                    message: '添加成功.',
+                    type: 'success',
+                })
+            } else {
+                ElMessage.error('错误')
+            }
+        }
+    })
+}
+watch(tableData, ()=>(handleCurrentChange(currentPage.value)))
 
 onMounted(() => {
-  handleAdminData()
+    handleAdminData()
 })
+// 发送删除请求
+function handlePostDelete(data) {
+    let tempTableData = []
 
+    axios({
+        method: 'delete',
+        url: `/api/manage/delAdmin/${data}`,
+    }).then((res) => {
+        if (res.data) {
+            console.log('删除响应测试：', res.data)
+            if (res.data.msg == "删除成功") {
+                ElMessage({
+                    message: '删除成功.',
+                    type: 'success',
+                })
+                for (let item of res.data.data) {
+                    item.password='********'
+                    tempTableData.push(item)
+                }
+                tableData.value = tempTableData
+            } else {
+                ElMessage.error('错误')
+            }
+        }
+    })
+}
 // 下面为增加、编辑弹窗
 // 添加弹窗
 const formLabelWidth = '140px'; //宽度
@@ -80,8 +141,10 @@ let tableForm = ref({
 })
 
 
+
+
 // 添加操作
-const handleAdd = () => {
+const handleAdd = (data) => {
   dialogTape.value = 'add';
   dialogFormVisible.value = true;
   tableForm.value = {};
@@ -89,6 +152,7 @@ const handleAdd = () => {
   if (ruleFormRef.value) {
     ruleFormRef.value.resetFields();
   }
+
 }
 
 //编辑操作
@@ -125,60 +189,7 @@ const dialogConfirm = () => {
   })
 }
 
-// 发送添加请求
-function handlePostAdd(data) {
-  axios({
-    method: 'post',
-    url: "/api/manage/addAdmin",
-    params: {
-      adminName: data.adminName,
-      password: data.password,
-    }
-  }).then((res) => {
-    if (res.data) {
-      console.log(res.data)
-      if (res.data.msg == "添加成功") {
-        tableForm.value.id = res.data.data.adminId; // 设置 userId
-        // 添加到tableData
-        tableData.value.push({
-          ...tableForm.value,
-        })
-        totalItems.value = tableData.value.length;
-        handleCurrentChange(currentPage.value);
-        console.log(tableData.value)
-        ElMessage({
-          message: '添加成功.',
-          type: 'success',
-        })
-      } else {
-        ElMessage.error('错误')
-      }
-    }
-  })
-}
 
-// 发送删除请求
-function handlePostDelete(data) {
-  axios({
-    method: 'delete',
-    url: "/api/manage/delAdmin/{id}",
-    params: {
-      id: data.id,
-    }
-  }).then((res) => {
-    if (res.data) {
-      console.log('删除响应测试：', res.data)
-      if (res.data.msg == "删除成功") {
-        ElMessage({
-          message: '删除成功.',
-          type: 'success',
-        })
-      } else {
-        ElMessage.error('错误')
-      }
-    }
-  })
-}
 
 // 删除操作
 const handleDelete = (index, row) => {
@@ -186,8 +197,8 @@ const handleDelete = (index, row) => {
   const deleteIndex = tableData.value.findIndex(item => item.id === row.id)
   if (deleteIndex !== -1) {
     console.log("删除测试");
-    tableData.value.splice(deleteIndex, 1);
-    handlePostDelete(row)
+    // tableData.value.splice(deleteIndex, 1);
+    handlePostDelete(row.adminId)
     totalItems.value = tableData.value.length; // 更新总数据条数
     // 更新分页数据
     handleCurrentChange(currentPage.value);
@@ -224,7 +235,7 @@ const validatePass = (rule, value, callback) => {
 // 定义数据的验证规则
 //trigger: 'blur' -> 验证逻辑的触发方式:字段失去焦点时
 const rules = reactive({
-  name: [{validator: validateName, trigger: 'blur'}],
+    adminId: [{validator: validateName, trigger: 'blur'}],
   password: [{validator: validatePass, trigger: 'blur'}],
 })
 

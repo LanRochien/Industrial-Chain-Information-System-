@@ -11,22 +11,22 @@ const tableData = ref([]);
 const currentTableData = ref([])  //当前列表数据
 const currentPage = ref(1)  //当前页码
 const pageSize = 10;
-const totalItems = ref() //数据总条数
+const totalItems = ref(1) //数据总条数
 const tables = ref([])
 
 //页码变化
-const handleCurrentChange = page => {
-  let index = pageSize * (page - 1);
-  const nums = pageSize * page;
+ function handleCurrentChange ( page ) {
+    currentPage.value=page
+  // let index = pageSize * (page - 1);
+  // const nums = pageSize * page;
   tables.value = [];
-  console.log(index, nums, tableData.value.length);
-  for (let i = index; i < nums && i < tableData.value.length; i++) {
+  for (let i = 0; i < pageSize; i++) {
     if (tableData.value[i]) {
       tables.value.push(tableData.value[i]);
     }
   }
-  console.log(tables);
   currentTableData.value = tables.value;
+     console.log(tables.value,currentTableData.value)
 
   // 更新总页数
   const totalPages = Math.ceil(totalItems.value / pageSize);
@@ -38,31 +38,95 @@ const handleCurrentChange = page => {
 // 获取数据
 
 function handleEnterpriseData(page) {
+    isLoading.value=true
   let tempTableData = []
-    currentPage.value = page;
-
   axios({
     method: 'get',
     url: '/api/manage/getEnterprise',
       params:{
-        start:currentPage.value-1,
+        start:page-1,
           limit:pageSize
       }
   }).then((res) => {
-      console.log(res.data)
-    for (let item of res.data) {
+      totalItems.value=res.data.total
+      for (let item of res.data.enterprises) {
       tempTableData.push(item)
     }
-
     tableData.value = tempTableData
-    handleCurrentChange(currentPage.value)
+      handleCurrentChange(page)
       isLoading.value=false
   })
 }
 
-watch(tableData, ()=> {
-    totalItems.value=tableData.value.length
-})
+// 发送添加请求
+function handlePostAdd(data) {
+    console.log(data.tag);
+    axios({
+        method: 'post',
+        url: "/api/manage/addEnterprise",
+        data: {
+            enterprise: data.enterprise,
+            phone: data.phone,
+            email: data.email,
+            site: data.site,
+            district: data.district,
+            tag: data.tag,
+            person: data.person,
+            patent: data.patent,
+            output: data.output,
+            performance: data.performance,
+            marketvalue: data.marketvalue,
+            status: data.status,
+            industryName: data.industryName
+        }
+    }).then((res) => {
+        if (res.data) {
+            console.log('测试添加响应：', res.data)
+            if (res.data.code == "200") {
+                tableForm.value.enterpriseId = res.data.addEnterprise.enterpriseId; // 设置 Id
+                console.log('企业ID测试',tableForm.value.id);
+                // 添加到tableData
+                tableData.value.push({
+                    ...tableForm.value,
+                })
+                console.log('添加产业名测试',tableForm.value.industryName);
+                // totalItems.value = tableData.value.length;
+                handleCurrentChange(currentPage.value);
+                console.log(tableData.value)
+                ElMessage({
+                    message: '添加成功.',
+                    type: 'success',
+                })
+            } else if (res.data.code == '-1') {
+                ElMessage.error('添加失败，企业已存在')
+            }
+        }
+    })
+}
+
+// 发送删除请求
+function handlePostDelete(data) {
+    axios({
+        method: 'delete',
+        url: "/api/manage/delEnterprise",
+        params: {
+            enterprise: data.enterprise,
+        }
+    }).then((res) => {
+        if (res.data) {
+            console.log('删除响应测试：', res.data)
+            if (res.data.msg == "删除成功") {
+                ElMessage({
+                    message: '删除成功.',
+                    type: 'success',
+                })
+            } else {
+                ElMessage.error('错误')
+            }
+        }
+    })
+}
+
 onMounted(async () => {
   handleEnterpriseData(1)
 })
@@ -89,6 +153,7 @@ let tableForm = ref({
   marketvalue: '',
   industryName: ''
 })
+
 
 
 // 添加操作
@@ -125,81 +190,18 @@ const dialogConfirm = () => {
   })
 }
 
-// 发送添加请求
-function handlePostAdd(data) {
-  axios({
-    method: 'post',
-    url: "/api/manage/addEnterprise",
-    params: {
-      enterprise: data.enterprise,
-      phone: data.phone,
-      email: data.email,
-      site: data.site,
-      district: data.district,
-      tag: data.tag,
-      person: data.person,
-      patent: data.patent,
-      output: data.output,
-      performance: data.performance,
-      marketvalue: data.marketvalue,
-      status: data.status,
-      industryName: data.industryName
-    }
-  }).then((res) => {
-    if (res.data) {
-      console.log('测试添加响应：', res.data)
-      if (res.data.code == "200") {
-        tableForm.value.id = res.data.addEnterprise.enterpriseId; // 设置 Id
-        // 添加到tableData
-        tableData.value.push({
-          ...tableForm.value,
-        })
-        totalItems.value = tableData.value.length;
-        handleCurrentChange(currentPage.value);
-        console.log(tableData.value)
-        ElMessage({
-          message: '添加成功.',
-          type: 'success',
-        })
-      } else if (res.data.code == '-1') {
-        ElMessage.error('添加失败，企业已存在')
-      }
-    }
-  })
-}
 
-// 发送删除请求
-function handlePostDelete(data) {
-  axios({
-    method: 'delete',
-    url: "/api/manage/delEnterprise",
-    params: {
-      enterprise: data.enterprise,
-    }
-  }).then((res) => {
-    if (res.data) {
-      console.log('删除响应测试：', res.data)
-      if (res.data.msg == "删除成功") {
-        ElMessage({
-          message: '删除成功.',
-          type: 'success',
-        })
-      } else {
-        ElMessage.error('错误')
-      }
-    }
-  })
-}
 
 // 删除操作
 const handleDelete = (index, row) => {
   console.log("删除操作所在行：", row);
-  const deleteIndex = tableData.value.findIndex(item => item.id === row.id)
+  const deleteIndex = tableData.value.findIndex(item => item.enterpriseId === row.enterpriseId)
+    console.log('删除操作所在索引',deleteIndex);
   if (deleteIndex !== -1) {
-    console.log("删除测试");
+    console.log("删除测试",tableData.value);
     tableData.value.splice(deleteIndex, 1);
     handlePostDelete(row);
-    totalItems.value = tableData.value.length; // 更新总数据条数
+    // totalItems.value = tableData.value.length; // 更新总数据条数
     // 更新分页数据
     handleCurrentChange(currentPage.value);
   }
@@ -396,7 +398,7 @@ function doSearch(key) {
 //以下为产业选择
 
 const handleChange = (value) => {
-  console.log('cccccccccccc',value[1]);
+  console.log('产业名测试',value);
 };
 
 const options = [
@@ -550,7 +552,7 @@ const options = [
       <div class="pagination">
         <el-pagination class="pagination" background
                        layout="prev, pager, next" :total="totalItems"
-                       v-model:current-page="currentPage" @current-change="handleCurrentChange"
+                       v-model:current-page="currentPage" @current-change="handleEnterpriseData"
                        size="large" style=""
                        :page-size="pageSize"
         />
@@ -593,7 +595,7 @@ const options = [
         <el-input v-model="tableForm.marketvalue" placeholder="请输入市值" autocomplete="off"/>
       </el-form-item>
       <el-form-item label="所属产业" prop="industryName" :label-width="formLabelWidth">
-        <el-cascader v-model="tableForm.industryName" :options="options" @change="handleChange"/>
+        <el-cascader v-model="tableForm.industryName" :options="options" :props="{emitPath:false}" @change="handleChange"/>
       </el-form-item>
       <el-form-item label="上市状态" prop="status" :label-width="formLabelWidth">
         <el-radio-group v-model="tableForm.status" class="ml-4">
