@@ -4,10 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a2e2857e-0c0d-434a-8edd-748b82588b40" name="变更" comment="添加企业信息后，返回enterpriseId">
+    <list default="true" id="a2e2857e-0c0d-434a-8edd-748b82588b40" name="变更" comment="前后端接口问题">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/enterprisebase.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/enterprisebase.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/interpriseinfo.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../../ICS-web/src/components/enterprise/interpriseinfo.vue" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -184,6 +182,7 @@
       <workItem from="1719453893823" duration="4142000" />
       <workItem from="1719482320115" duration="4953000" />
       <workItem from="1719488404235" duration="11692000" />
+      <workItem from="1719542364754" duration="4392000" />
     </task>
     <task id="LOCAL-00003" summary="filter修改">
       <created>1719328994138</created>
@@ -300,6 +299,16 @@
           <url>file://$PROJECT_DIR$/enterpriseDetails-service/src/main/java/com/team/enterprise/service/Impl/EnterpriseServiceImpl.java</url>
           <line>58</line>
           <option name="timeStamp" value="31" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/management-service/src/main/java/com/team/management/controller/UsersController.java</url>
+          <line>43</line>
+          <option name="timeStamp" value="33" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/UserManagementServiceImpl.java</url>
+          <line>74</line>
+          <option name="timeStamp" value="34" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/login-service/src/main/java/com/team/user/controller/User_LoginController.java</url>

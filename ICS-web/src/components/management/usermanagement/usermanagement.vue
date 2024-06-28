@@ -11,18 +11,18 @@ const tableData = ref([]);
 // 列表分页
 const currentTableData = ref([])  //当前列表数据
 const currentPage = ref(1)  //当前页码
-const pageSize = 9;
+const pageSize = 10;
 const totalItems = ref(tableData.value.length) //数据总条数
 const tables = ref([])
 
 
 //页码变化
 const handleCurrentChange = page => {
+    totalItems.value=tableData.value.length
   currentPage.value = page;
   let index = pageSize * (page - 1);
   const nums = pageSize * page;
   tables.value = [];
-  console.log(index, nums, tableData.value.length);
   for (let i = index; i < nums && i < tableData.value.length; i++) {
     if (tableData.value[i]) {
       tables.value.push(tableData.value[i]);
@@ -33,14 +33,6 @@ const handleCurrentChange = page => {
 }
 
 // 获取数据
-const getData = () => {
-  for (let i = 0; i < pageSize; i++) {
-    if (tableData.value[i]) {
-      tables.value.push(tableData.value[i]);
-    }
-  }
-  currentTableData.value = tables.value;
-}
 
 function handleUserData() {
   let tempTableData = []
@@ -48,20 +40,93 @@ function handleUserData() {
     method: 'get',
     url: '/api/manage/getUser'
   }).then((res) => {
-      console.log(res.data)
     for (let item of res.data) {
         //处理密码
         item.password='********'
       tempTableData.push(item)
     }
     tableData.value = tempTableData
+      handleCurrentChange(1)
       isLoading.value=false
   })
-
-
+}
+// 发送编辑请求
+function handlePostEdit(data) {
+    axios({
+        method: 'put',
+        url: "/api/manage/editUser",
+        data:data
+    }).then((res) => {
+        if (res.data) {
+            if (res.data.msg == "修改信息成功") {
+                handleCurrentChange(currentPage.value);
+                console.log('修改响应测试：',res.data)
+                ElMessage({
+                    message: '修改信息成功.',
+                    type: 'success',
+                })
+            } else {
+                ElMessage.error('错误')
+            }
+        }
+    })
 }
 
-watch(tableData, getData)
+// 发送添加请求
+function handlePostAdd(data) {
+    axios({
+        method: 'post',
+        url: "/api/manage/addUser",
+        data:data
+    }).then((res) => {
+        if (res.data) {
+            console.log(res.data)
+            if (res.data.msg == "添加成功") {
+                tableForm.value.id = res.data.data.userId; // 设置 userId
+                // 添加到tableData
+                tableData.value.push({
+                    ...tableForm.value,
+                })
+                totalItems.value = tableData.value.length;
+                handleCurrentChange(currentPage.value);
+                console.log(tableData.value)
+                ElMessage({
+                    message: '添加成功.',
+                    type: 'success',
+                })
+            } else if (res.data.msg == '-1') {
+                ElMessage.error('用户名已存在,不能重复')
+            }
+        }
+    }).catch((error)=>{
+        console.log(error)
+    })
+}
+
+// 发送删除请求
+function handlePostDelete(data) {
+    axios({
+        method: 'delete',
+        url: `/api/manage/delUser/${data}`,
+        // params: {
+        //     id: data.id,
+        // }
+    }).then((res) => {
+        if (res.data) {
+            if (res.data.msg == "删除成功") {
+
+                ElMessage({
+                    message: '删除成功.',
+                    type: 'success',
+                })
+                handleUserData()
+            } else {
+                ElMessage.error('错误')
+            }
+        }
+    })
+}
+watch(tableData, ()=>handleCurrentChange(1))
 onMounted(() => {
   handleUserData()
 })
@@ -127,103 +192,19 @@ const dialogConfirm = () => {
   })
 }
 
-// 发送编辑请求
-function handlePostEdit(data) {
-  axios({
-    method: 'put',
-    url: "/api/manage/editUser",
-    params: {
-      id: data.id,
-      userName: data.userName,
-      password: data.password,
-      type: data.type,
-      expiration: data.expiration
-    }
-  }).then((res) => {
-    if (res.data) {
-      if (res.data.msg == "修改信息成功") {
-        totalItems.value = tableData.value.length;
-        handleCurrentChange(currentPage.value);
-        console.log('修改响应测试：',res.data)
-        ElMessage({
-          message: '修改信息成功.',
-          type: 'success',
-        })
-      } else {
-        ElMessage.error('错误')
-      }
-    }
-  })
-}
 
-// 发送添加请求
-function handlePostAdd(data) {
-  axios({
-    method: 'post',
-    url: "/api/manage/addUser",
-    params: {
-      userName: data.userName,
-      password: data.password,
-      type: data.type,
-      expiration: data.expiration
-    }
-  }).then((res) => {
-    if (res.data) {
-      console.log(res.data)
-      if (res.data.msg == "添加成功") {
-        tableForm.value.id = res.data.data.userId; // 设置 userId
-        // 添加到tableData
-        tableData.value.push({
-          ...tableForm.value,
-        })
-        totalItems.value = tableData.value.length;
-        handleCurrentChange(currentPage.value);
-        console.log(tableData.value)
-        ElMessage({
-          message: '添加成功.',
-          type: 'success',
-        })
-      } else if (res.data.msg == '-1') {
-        ElMessage.error('用户名已存在,不能重复')
-      }
-    }
-  })
-}
-
-// 发送删除请求
-function handlePostDelete(data) {
-  axios({
-    method: 'delete',
-    url: "/api/manage/delUser/{id}",
-    params: {
-      id: data.id,
-    }
-  }).then((res) => {
-    if (res.data) {
-      console.log('删除响应测试：',res.data)
-      if (res.data.msg == "删除成功") {
-        ElMessage({
-          message: '删除成功.',
-          type: 'success',
-        })
-      } else {
-        ElMessage.error('错误')
-      }
-    }
-  })
-}
 
 // 删除操作
 const handleDelete = (index, row) => {
   console.log("删除操作所在行：", row);
-  const deleteIndex = tableData.value.findIndex(item => item.id === row.id)
+  const deleteIndex = tableData.value.findIndex(item => item.userId === row.userId)
   if (deleteIndex !== -1) {
-    console.log("删除测试");
-    tableData.value.splice(deleteIndex, 1);
-    handlePostDelete(row);
-    totalItems.value = tableData.value.length; // 更新总数据条数
-    // 更新分页数据
-    handleCurrentChange(currentPage.value);
+    console.log(deleteIndex)
+      console.log(row.userId)
+    handlePostDelete(row.userId);
+      tableData.value.splice(deleteIndex, 1);
+      totalItems.value = tableData.value.length; // 更新总数据条数
+
   }
 };
 

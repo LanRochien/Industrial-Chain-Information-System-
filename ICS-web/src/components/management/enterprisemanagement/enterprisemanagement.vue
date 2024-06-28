@@ -16,7 +16,6 @@ const tables = ref([])
 
 //页码变化
 const handleCurrentChange = page => {
-  currentPage.value = page;
   let index = pageSize * (page - 1);
   const nums = pageSize * page;
   tables.value = [];
@@ -37,20 +36,18 @@ const handleCurrentChange = page => {
 }
 
 // 获取数据
-const getData = async () => {
-  for (let i = 0; i < pageSize; i++) {
-    if (tableData.value[i]) {
-      tables.value.push(tableData.value[i]);
-    }
-  }
-  currentTableData.value = tables.value;
-}
 
-function handleEnterpriseData() {
+function handleEnterpriseData(page) {
   let tempTableData = []
+    currentPage.value = page;
+
   axios({
     method: 'get',
-    url: '/api/manage/getEnterprise'
+    url: '/api/manage/getEnterprise',
+      params:{
+        start:currentPage.value-1,
+          limit:pageSize
+      }
   }).then((res) => {
       console.log(res.data)
     for (let item of res.data) {
@@ -58,17 +55,16 @@ function handleEnterpriseData() {
     }
 
     tableData.value = tempTableData
-
+    handleCurrentChange(currentPage.value)
       isLoading.value=false
   })
 }
 
 watch(tableData, ()=> {
     totalItems.value=tableData.value.length
-    handleCurrentChange(1)
 })
 onMounted(async () => {
-  handleEnterpriseData()
+  handleEnterpriseData(1)
 })
 
 
