@@ -17,8 +17,6 @@ public class Industry implements Serializable {
 
     private String industryName;
 
-    private String industrychainName;
-
     private String industrychainDivision;
 
     private Integer industrychainId;

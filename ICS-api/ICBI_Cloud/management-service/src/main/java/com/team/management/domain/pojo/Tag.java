@@ -11,7 +11,7 @@ import lombok.Data;
  * @author:lhj
  * @datatime:2024-06-25 11:07
  */
-@TableName(value = "tags")
+@TableName(value = "tag")
 @Data
 public class Tag {
 

@@ -8,8 +8,8 @@
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/pojo/Industry.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/pojo/Industry.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/pojo/Tag.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/domain/pojo/Tag.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/EnterpriseServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/src/main/java/com/team/management/service/impl/EnterpriseServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/impl/EnterpriseServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/service/impl/EnterpriseServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/domain/pojo/Industry.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/domain/pojo/Industry.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/management-service/target/classes/com/team/management/domain/pojo/Tag.class" beforeDir="false" afterPath="$PROJECT_DIR$/management-service/target/classes/com/team/management/domain/pojo/Tag.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -186,7 +186,7 @@
       <workItem from="1719453893823" duration="4142000" />
       <workItem from="1719482320115" duration="4953000" />
       <workItem from="1719488404235" duration="11692000" />
-      <workItem from="1719542364754" duration="15680000" />
+      <workItem from="1719542364754" duration="16921000" />
     </task>
     <task id="LOCAL-00003" summary="filter修改">
       <created>1719328994138</created>
