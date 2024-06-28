@@ -3,38 +3,42 @@ import {ref, computed, onMounted, watch} from 'vue';
 import axios from "axios";
 import {useRoute} from "vue-router";
 
+// 使用 useRoute 获取当前路由信息
 const route = useRoute()
 
+// 定义响应式变量 project，用于存储企业信息
 let project = ref();
 
+// 处理获取企业信息的函数，根据传入的企业名称 data 发起请求
 function handleWarpData(data) {
-  // data应该为企业名字
-
   axios({
     method: 'get',
     url: '/api/enterprise/warp',
     params: {
-      enterprise: data
+      enterprise: data  // 传入企业名称作为参数
     }
   }).then((res) => {
-    console.log(res);
-    project.value = res.data;
+    console.log(res);  // 打印返回的数据
+    project.value = res.data;  // 将返回的企业信息存储在 project 中
   })
 }
 
-// 添加文本缩进
+// 添加文本缩进的 computed 属性
 const formattedConfiguration = computed(() => {
   if (project.value && project.value) {
+    // 如果 project.value 存在且不为空
     return project.value.split('\n').map(line => '        ' + line).join('\n');
+    // 对项目描述文本进行逐行缩进处理
   } else {
-    return '';
+    return '';  // 如果 project.value 为空，则返回空字符串
   }
 });
-watch(() => route.query.enterpriseName, handleWarpData, {immediate: true})
 
-onMounted(() => {
+// 监听 route.query.enterpriseName 的变化，调用 handleWarpData 函数获取企业信息（立即执行）
+watch(() => route.query.enterpriseName, handleWarpData, { immediate: true })
 
-})
+
+
 
 </script>
 

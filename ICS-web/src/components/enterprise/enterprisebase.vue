@@ -7,118 +7,140 @@ import {useRoute, useRouter} from 'vue-router'
 import {chainName, industryName} from "../selector/index.js";
 import axios from "../../api/api.js";
 
-const isLoading =ref(true)
+// 使用 Vue Router
 const router = useRouter()
+
+// 使用 useRoute 获取当前路由信息
 const route = useRoute()
+
+// 定义响应式变量 isLoading，用于表示数据加载状态
+const isLoading = ref(true)
+
+// 定义响应式变量 searchKey，用于存储搜索关键字
 const searchKey = ref()
+
+// 定义响应式变量 enterpriseNum 和 enterpriseValue，分别用于存储企业总数和产值总数
 const enterpriseNum = ref('0')
 const enterpriseValue = ref('0')
 
-const enterpriseList=ref([
-  { enterpriseName: '13',
+// 定义企业列表的响应式变量 enterpriseList，初始值包含一个示例企业对象
+const enterpriseList = ref([
+  {
+    enterpriseName: '13',
     industryName: '2',
     enterprisePerson: '33',
     enterprisePhone: '33',
-    enterpriseRating:'dfd'
+    enterpriseRating: 'dfd'
   },
-
 ])
-const enterpriseTable=ref()
-enterpriseTable.value=enterpriseList.value
 
-const topIndustry = ref([]);
-const midIndustry =ref([])
-const bottomIndustry= ref([])
+// 定义响应式变量 enterpriseTable，并初始化为 enterpriseList 的值
+const enterpriseTable = ref()
+enterpriseTable.value = enterpriseList.value
 
-watch(searchKey,()=>{
+// 定义响应式变量 topIndustry、midIndustry 和 bottomIndustry，用于存储产业链的顶部、中部和底部数据
+const topIndustry = ref([])
+const midIndustry = ref([])
+const bottomIndustry = ref([])
 
-  if (searchKey.value==''){
-  enterpriseTable.value=enterpriseList.value
+// 监听 searchKey 变化，实现搜索功能
+watch(searchKey, () => {
+  if (searchKey.value === '') {
+    enterpriseTable.value = enterpriseList.value
+  } else {
+    doSearch(searchKey.value)
   }
 })
-watch(chainName,updateChain)
-watch(()=>route.query.industry,handleSwitchIndustry,{immediate:true})
- function updateChain(){
-   handleIndustries()
+
+// 监听 chainName 变化，更新产业链数据和企业统计信息
+watch(chainName, updateChain)
+
+// 监听 route.query.industry 变化，根据行业切换更新企业列表（立即执行）
+watch(() => route.query.industry, handleSwitchIndustry, { immediate: true })
+
+// 更新产业链数据和企业统计信息
+function updateChain() {
+  handleIndustries()
   handleEnterpriseStatistic()
 }
-function doSearch(key){
-  let data=enterpriseList.value
-// fliter和正则表达式实现模糊搜索
-  let reg=new RegExp(key)
-  enterpriseTable.value=data.filter(item => reg.test(item.name))
-}
-function handleIndustry(chain){
-    let buttonList=[]
-    if (chain)
-        for (let item of chain){//处理后端map数据
-            let buttonItem={}
-            for(let it in item){
-                buttonItem.name = it
-                buttonItem.count = item[it]
-                buttonList.push(buttonItem)
-            }
-        }
-    return buttonList
-}
-function handleIndustries(){
 
-  // 获取产业链信息
+// 执行搜索功能，根据关键字 key 进行模糊搜索
+function doSearch(key) {
+  let data = enterpriseList.value
+  let reg = new RegExp(key, 'i') // 不区分大小写的正则表达式
+  enterpriseTable.value = data.filter(item => reg.test(item.enterpriseName))
+}
+
+// 处理产业链数据，根据 chain 参数处理后端返回的产业链数据
+function handleIndustry(chain) {
+  let buttonList = []
+  if (chain) {
+    for (let item of chain) {
+      let buttonItem = {}
+      for (let it in item) {
+        buttonItem.name = it
+        buttonItem.count = item[it]
+        buttonList.push(buttonItem)
+      }
+    }
+  }
+  return buttonList
+}
+
+// 获取产业链信息
+function handleIndustries() {
   axios({
     method: 'get',
     url: '/api/industrychain/information',
-      params: {industrychainName:chainName.value,}
-  }).then((res)=>{
-    if(res){
+    params: { industrychainName: chainName.value }
+  }).then((res) => {
+    if (res.data) {
       let industry = res.data
       topIndustry.value = handleIndustry(industry.top)
       midIndustry.value = handleIndustry(industry.mid)
       bottomIndustry.value = handleIndustry(industry.bottom)
-        industryName.value=industry.top[0].industryName
-        handleSwitchIndustry(topIndustry.value[0].name)
+      industryName.value = industry.top[0].industryName // 假设 industryName 是全局变量
+      handleSwitchIndustry(topIndustry.value[0].name) // 切换到顶部产业链第一个按钮对应的行业
     }
   })
 }
-function handleSwitchIndustry(industry){
-  let tempEnterpriseList=[]
-  isLoading.value=true
+
+// 根据行业切换更新企业列表
+function handleSwitchIndustry(industry) {
+  let tempEnterpriseList = []
+  isLoading.value = true
   axios({
-    method:'get',
-    url:'/api/enterprise/list',
-    params:{
-        industrychainName:chainName.value,
-        industryName:industry
+    method: 'get',
+    url: '/api/enterprise/list',
+    params: {
+      industrychainName: chainName.value,
+      industryName: industry
     }
-  }).then((res)=>{
-      if(res.data){
-        let industries=res.data
-        let tempEnterprise={}
-        for( let industry of industries){
-          tempEnterprise=industry
-          tempEnterpriseList.push(tempEnterprise)
-        }
+  }).then((res) => {
+    if (res.data) {
+      let industries = res.data
+      let tempEnterprise = {}
+      for (let industry of industries) {
+        tempEnterprise = industry
+        tempEnterpriseList.push(tempEnterprise)
       }
-    enterpriseList.value=tempEnterpriseList
-    enterpriseTable.value=enterpriseList.value
-      isLoading.value=false
+    }
+    enterpriseList.value = tempEnterpriseList
+    enterpriseTable.value = enterpriseList.value
+    isLoading.value = false
   })
-
 }
 
-// 企业统计
+// 获取企业统计信息
 function handleEnterpriseStatistic() {
   axios({
     method: 'get',
     url: '/api/industry/enterprisestatistics',
-    params: {
-      industrychainName: chainName.value,
-    }
+    params: { industrychainName: chainName.value }
   }).then((res) => {
     if (res.data) {
       let industry = res.data
-      //企业总数
       let ecount = 0
-      // 产值总数
       let mcount = 0
       for (let item of industry) {
         ecount += item.enterprisetotal
@@ -129,33 +151,35 @@ function handleEnterpriseStatistic() {
     }
   })
 }
-onMounted(()=>{
+
+// 组件挂载时执行初始化
+onMounted(() => {
   updateChain()
 })
 
-const tableRowClassName = ({row, rowIndex}) => {
-  if (rowIndex % 2 == 0) {
-    return "";
-  } else {
-    return "warning-row";
-  }
+// 表格行样式控制函数，偶数行为空，奇数行添加 'warning-row' 样式
+const tableRowClassName = ({ row, rowIndex }) => {
+  return rowIndex % 2 == 0 ? "" : "warning-row";
 };
 
+// 获取索引值的函数，传入索引值 index，返回 index + 1
 function getIndex(index) {
   return index + 1
 }
 
-const getRow=(row)=>{
+// 点击表格行跳转到企业详情页面
+const getRow = (row) => {
   console.log(row.enterpriseName)
   navToEnterPriseInfo(row.enterpriseName)
   return row
 }
 
-function navToEnterPriseInfo(enterpriseName){
+// 导航到企业详情页面
+function navToEnterPriseInfo(enterpriseName) {
   router.push({
-    path:'enterprise_detail',
-    query:{
-      enterpriseName:enterpriseName
+    path: 'enterprise_detail',
+    query: {
+      enterpriseName: enterpriseName
     }
   })
 }

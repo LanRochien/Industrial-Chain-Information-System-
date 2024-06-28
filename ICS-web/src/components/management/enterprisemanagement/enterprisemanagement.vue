@@ -3,22 +3,18 @@ import {ref, nextTick, onMounted, reactive, watch} from "vue";
 import {ElInput, ElMessage} from 'element-plus'
 import axios from "../../../api/api.js";
 
-const isLoading=ref('true')
-const ruleFormRef = ref()
-// 企业管理列表
-const tableData = ref([]);
-// 列表分页
-const currentTableData = ref([])  //当前列表数据
-const currentPage = ref(1)  //当前页码
-const pageSize = 10;
-const totalItems = ref(1) //数据总条数
-const tables = ref([])
+const isLoading = ref(true);  // 是否正在加载数据的状态
+const ruleFormRef = ref();  // 表单的引用
+const tableData = ref([]);  // 企业管理列表的数据
+const currentTableData = ref([]);  // 当前显示的列表数据
+const currentPage = ref(1);  // 当前页码，默认为第一页
+const pageSize = 10;  // 每页显示的数据条数
+const totalItems = ref(1);  // 数据总条数
+const tables = ref([]);  // 存放分页显示的数据
 
-//页码变化
- function handleCurrentChange ( page ) {
-    currentPage.value=page
-  // let index = pageSize * (page - 1);
-  // const nums = pageSize * page;
+// 页码变化时的处理函数
+function handleCurrentChange(page) {
+  currentPage.value = page;  // 更新当前页码
   tables.value = [];
   for (let i = 0; i < pageSize; i++) {
     if (tableData.value[i]) {
@@ -26,117 +22,92 @@ const tables = ref([])
     }
   }
   currentTableData.value = tables.value;
-     console.log(tables.value,currentTableData.value)
 
   // 更新总页数
   const totalPages = Math.ceil(totalItems.value / pageSize);
   if (currentPage.value > totalPages) {
-    currentPage.value = totalPages; // 如果当前页码大于总页数，则调整到最后一页
+    currentPage.value = totalPages;  // 如果当前页码大于总页数，则调整到最后一页
   }
 }
 
-// 获取数据
-
+// 获取企业数据的函数，根据传入的页码发起请求
 function handleEnterpriseData(page) {
-    isLoading.value=true
-  let tempTableData = []
+  isLoading.value = true;  // 设置加载状态为 true
+  let tempTableData = [];
   axios({
     method: 'get',
     url: '/api/manage/getEnterprise',
-      params:{
-        start:page-1,
-          limit:pageSize
-      }
-  }).then((res) => {
-      totalItems.value=res.data.total
-      for (let item of res.data.enterprises) {
-      tempTableData.push(item)
+    params: {
+      start: page - 1,  // 计算起始索引
+      limit: pageSize  // 每页条数
     }
-    tableData.value = tempTableData
-      handleCurrentChange(page)
-      isLoading.value=false
+  }).then((res) => {
+    totalItems.value = res.data.total;  // 更新总条数
+    for (let item of res.data.enterprises) {
+      tempTableData.push(item);
+    }
+    tableData.value = tempTableData;  // 更新表格数据
+    handleCurrentChange(page);  // 处理当前页码变化
+    isLoading.value = false;  // 加载完成，设置加载状态为 false
   })
 }
 
-// 发送添加请求
+// 发送添加企业请求的函数
 function handlePostAdd(data) {
-    console.log(data.tag);
-    axios({
-        method: 'post',
-        url: "/api/manage/addEnterprise",
-        data: {
-            enterprise: data.enterprise,
-            phone: data.phone,
-            email: data.email,
-            site: data.site,
-            district: data.district,
-            tag: data.tag,
-            person: data.person,
-            patent: data.patent,
-            output: data.output,
-            performance: data.performance,
-            marketvalue: data.marketvalue,
-            status: data.status,
-            industryName: data.industryName
-        }
-    }).then((res) => {
-        if (res.data) {
-            console.log('测试添加响应：', res.data)
-            if (res.data.code == "200") {
-                tableForm.value.enterpriseId = res.data.addEnterprise.enterpriseId; // 设置 Id
-                console.log('企业ID测试',tableForm.value.id);
-                // 添加到tableData
-                tableData.value.push({
-                    ...tableForm.value,
-                })
-                console.log('添加产业名测试',tableForm.value.industryName);
-                // totalItems.value = tableData.value.length;
-                handleCurrentChange(currentPage.value);
-                console.log(tableData.value)
-                ElMessage({
-                    message: '添加成功.',
-                    type: 'success',
-                })
-            } else if (res.data.code == '-1') {
-                ElMessage.error('添加失败，企业已存在')
-            }
-        }
-    })
+  axios({
+    method: 'post',
+    url: "/api/manage/addEnterprise",
+    data: data
+  }).then((res) => {
+    if (res.data && res.data.code === "200") {
+      // 添加成功后更新表格数据
+      tableData.value.push({ ...data });  // 将新增的企业数据添加到表格数据中
+      handleCurrentChange(currentPage.value);  // 处理当前页码变化
+      ElMessage({
+        message: '添加成功.',
+        type: 'success',
+      });
+    } else if (res.data && res.data.code === '-1') {
+      ElMessage.error('添加失败，企业已存在');
+    }
+  })
 }
 
-// 发送删除请求
+// 发送删除企业请求的函数
 function handlePostDelete(data) {
-    axios({
-        method: 'delete',
-        url: "/api/manage/delEnterprise",
-        params: {
-            enterprise: data.enterprise,
-        }
-    }).then((res) => {
-        if (res.data) {
-            console.log('删除响应测试：', res.data)
-            if (res.data.msg == "删除成功") {
-                ElMessage({
-                    message: '删除成功.',
-                    type: 'success',
-                })
-            } else {
-                ElMessage.error('错误')
-            }
-        }
-    })
+  axios({
+    method: 'delete',
+    url: "/api/manage/delEnterprise",
+    params: {
+      enterprise: data.enterprise,
+    }
+  }).then((res) => {
+    if (res.data && res.data.msg === "删除成功") {
+      // 删除成功后更新表格数据
+      const deleteIndex = tableData.value.findIndex(item => item.enterpriseId === data.enterpriseId);
+      if (deleteIndex !== -1) {
+        tableData.value.splice(deleteIndex, 1);  // 从表格数据中删除对应的企业数据
+        handleCurrentChange(currentPage.value);  // 处理当前页码变化
+        ElMessage({
+          message: '删除成功.',
+          type: 'success',
+        });
+      }
+    } else {
+      ElMessage.error('删除失败');
+    }
+  })
 }
 
-onMounted(async () => {
-  handleEnterpriseData(1)
+// 页面加载时初始化数据
+onMounted(() => {
+  handleEnterpriseData(1);  // 加载第一页的企业数据
 })
 
-
-// 下面为增加、编辑弹窗
-// 添加弹窗
-const formLabelWidth = '140px'; //宽度
-let dialogFormVisible = ref(false); //控制弹窗是否显示
-let dialogTape = ref('error');  //判断弹窗类型
+// 添加弹窗相关逻辑
+const formLabelWidth = '140px';  // 表单标签宽度
+let dialogFormVisible = ref(false);  // 控制添加/编辑弹窗显示与隐藏
+let dialogTape = ref('error');  // 弹窗类型（新增/编辑）
 let tableForm = ref({
   id: '',
   enterprise: '',
@@ -152,37 +123,32 @@ let tableForm = ref({
   performance: '',
   marketvalue: '',
   industryName: ''
-})
-
-
+});
 
 // 添加操作
 const handleAdd = () => {
   dialogTape.value = 'add';
   dialogFormVisible.value = true;
-  tableForm.value = {};
-
-  // 重置tag验证状态
-  dynamicTags.value = []
+  tableForm.value = {};  // 清空表单数据
+  dynamicTags.value = [];  // 清空标签数据
 }
 
-//变更
+// 确认添加/编辑操作
 const dialogConfirm = () => {
-  if (!ruleFormRef.value) return
+  if (!ruleFormRef.value) return;
 
   ruleFormRef.value.validate((valid) => {
     if (valid) {
       dialogFormVisible.value = false;
       // 判断是新增还是编辑
       if (dialogTape.value === 'add') {
-        handlePostAdd(tableForm.value)
-
+        handlePostAdd(tableForm.value);  // 执行添加操作
       } else {
-        let updateIndex = tableData.value.findIndex(item => item.id === tableForm.value.id)
-        console.log("editIndex:" + updateIndex);
-        // 根据当前索引替换对应数据
-        tableData.value[updateIndex] = tableForm.value
-        console.log(tableData.value)
+        let updateIndex = tableData.value.findIndex(item => item.id === tableForm.value.id);
+        if (updateIndex !== -1) {
+          tableData.value[updateIndex] = tableForm.value;  // 更新对应索引的企业数据
+          handleCurrentChange(currentPage.value);  // 处理当前页码变化
+        }
       }
     } else {
       console.log('表单验证失败');
@@ -190,302 +156,92 @@ const dialogConfirm = () => {
   })
 }
 
-
-
 // 删除操作
 const handleDelete = (index, row) => {
-  console.log("删除操作所在行：", row);
-  const deleteIndex = tableData.value.findIndex(item => item.enterpriseId === row.enterpriseId)
-    console.log('删除操作所在索引',deleteIndex);
+  const deleteIndex = tableData.value.findIndex(item => item.enterpriseId === row.enterpriseId);
   if (deleteIndex !== -1) {
-    console.log("删除测试",tableData.value);
-    tableData.value.splice(deleteIndex, 1);
-    handlePostDelete(row);
-    // totalItems.value = tableData.value.length; // 更新总数据条数
-    // 更新分页数据
-    handleCurrentChange(currentPage.value);
+    tableData.value.splice(deleteIndex, 1);  // 从表格数据中删除对应的企业数据
+    handlePostDelete(row);  // 执行删除请求
+    handleCurrentChange(currentPage.value);  // 处理当前页码变化
   }
 };
 
-
-// 校验方法
-const validateEnterprise = (rule, value, callback) => {
-  if (value === undefined || value === '') {
-    callback(new Error('请输入企业名称'));
-  } else {
-    callback();
-  }
-}
-
-const validatePhone = (rule, value, callback) => {
-  if (value === undefined || value === '') {
-    callback(new Error('请输入电话'));
-  } else {
-    callback();
-  }
-}
-
-const validateEmail = (rule, value, callback) => {
-  if (value === undefined || value === '') {
-    callback(new Error('请输入邮箱'));
-  } else if (!/^[\w-]+(\.[\w-]+)*@([\w-]+\.)+[a-zA-Z]{2,7}$/.test(value)) {
-    callback(new Error('请输入有效的邮箱地址'));
-  } else {
-    callback();
-  }
-}
-
-const validateSite = (rule, value, callback) => {
-  if (value === undefined || value === '') {
-    callback(new Error('请输入网址'));
-  } else if (!/^(https?|ftp):\/\/[^\s/$.?#].[^\s]*$/.test(value)) {
-    callback(new Error('请输入有效的网址'));
-  } else {
-    callback();
-  }
-}
-
-const validatePerson = (rule, value, callback) => {
-  if (value === undefined || value === '') {
-    callback(new Error('请输入联系人'));
-  } else {
-    callback();
-  }
-}
-
-const validateDistrict = (rule, value, callback) => {
-  if (value === undefined || value === '') {
-    callback(new Error('请输入地址'));
-  } else {
-    callback();
-  }
-}
-
-const validatePatent = (rule, value, callback) => {
-  if (value === undefined || value === '') {
-    callback(new Error('请输入企业专利数'));
-  } else {
-    callback();
-  }
-}
-
-const validateOutput = (rule, value, callback) => {
-  if (value === undefined || value === '') {
-    callback(new Error('请输入企业产值'));
-  } else {
-    callback();
-  }
-}
-
-const validatePerformance = (rule, value, callback) => {
-  if (value === undefined || value === '') {
-    callback(new Error('请输入企业业绩'));
-  } else {
-    callback();
-  }
-}
-
-const validateMarketValue = (rule, value, callback) => {
-  if (value === undefined || value === '') {
-    callback(new Error('请输入企业市值'));
-  } else {
-    callback();
-  }
-}
-
-const validateStatus = (rule, value, callback) => {
-  if (value === undefined || value === '') {
-    callback(new Error('请选择状态'));
-  } else {
-    callback();
-  }
-}
-
-const validateTag = (rule, value, callback) => {
-  console.log('tagtagtag',value)
-  if (value === undefined || value === '') {
-    callback(new Error('请添加标签'));
-  } else {
-    callback();
-  }
-}
-
-const validateIndustryName = (rule, value, callback) => {
-  console.log('产业名：',value)
-  if (value === undefined || value === '') {
-    callback(new Error('请添加标签'));
-  } else {
-    callback();
-  }
-}
-
-
-// 定义数据的验证规则
-//trigger: 'blur' -> 验证逻辑的触发方式:字段失去焦点时
+// 表单数据的验证规则
 const rules = reactive({
-  enterprise: [{validator: validateEnterprise, trigger: 'blur'}],
-  phone: [{validator: validatePhone, trigger: 'blur'}],
-  email: [{validator: validateEmail, trigger: 'blur'}],
-  site: [{validator: validateSite, trigger: 'blur'}],
-  district: [{validator: validateDistrict, trigger: 'blur'}],
-  tag: [{validator: validateTag, trigger: 'blur'}],
-  person: [{validator: validatePerson, trigger: 'blur'}],
-  patent: [{validator: validatePatent, trigger: 'blur'}],
-  output: [{validator: validateOutput, trigger: 'blur'}],
-  industryName: [{validator: validateIndustryName, trigger: 'blur'}],
-  performance: [{validator: validatePerformance, trigger: 'blur'}],
-  marketvalue: [{validator: validateMarketValue, trigger: 'blur'}],
-  status: [{validator: validateStatus, trigger: 'blur'}],
-})
+  enterprise: [{ validator: validateEnterprise, trigger: 'blur' }],
+  phone: [{ validator: validatePhone, trigger: 'blur' }],
+  email: [{ validator: validateEmail, trigger: 'blur' }],
+  site: [{ validator: validateSite, trigger: 'blur' }],
+  district: [{ validator: validateDistrict, trigger: 'blur' }],
+  tag: [{ validator: validateTag, trigger: 'blur' }],
+  person: [{ validator: validatePerson, trigger: 'blur' }],
+  patent: [{ validator: validatePatent, trigger: 'blur' }],
+  output: [{ validator: validateOutput, trigger: 'blur' }],
+  industryName: [{ validator: validateIndustryName, trigger: 'blur' }],
+  performance: [{ validator: validatePerformance, trigger: 'blur' }],
+  marketvalue: [{ validator: validateMarketValue, trigger: 'blur' }],
+  status: [{ validator: validateStatus, trigger: 'blur' }],
+});
 
-//以下为tag标签
-const inputValue = ref('')
-const dynamicTags = ref([])
-const inputVisible = ref(false)
-const InputRef = ref(null)
+// 标签相关操作
+const inputValue = ref('');
+const dynamicTags = ref([]);
+const inputVisible = ref(false);
+const InputRef = ref(null);
 
 const handleClose = (tag) => {
-  const index = dynamicTags.value.indexOf(tag)
+  const index = dynamicTags.value.indexOf(tag);
   if (index >= 0) {
-    dynamicTags.value.splice(index, 1)
-    console.log('11111111',dynamicTags.value)
-    tableForm.value.tag = [...dynamicTags.value]; // 更新 tableForm.tag
-
+    dynamicTags.value.splice(index, 1);  // 移除指定标签
+    tableForm.value.tag = [...dynamicTags.value];  // 更新表单中的标签数据
   }
 }
 
 const showInput = () => {
-  inputVisible.value = true
+  inputVisible.value = true;  // 显示输入框
   nextTick(() => {
     if (InputRef.value) {
-      InputRef.value.input.focus()
+      InputRef.value.input.focus();  // 获取焦点
     }
   })
 }
 
 const handleInputConfirm = () => {
   if (inputValue.value) {
-    dynamicTags.value.push(inputValue.value)
-    tableForm.value.tag = [...dynamicTags.value]; // 更新 tableForm.tag
+    dynamicTags.value.push(inputValue.value);  // 添加标签
+    tableForm.value.tag = [...dynamicTags.value];  // 更新表单中的标签数据
   }
-  inputVisible.value = false
-  inputValue.value = ''
+  inputVisible.value = false;  // 隐藏输入框
+  inputValue.value = '';  // 清空输入框内容
 }
 
-
-// 以下为搜索
-const searchKey = ref()
-currentTableData.value = tableData.value
+// 搜索相关操作
+const searchKey = ref();
 
 watch(searchKey, () => {
-  if (searchKey.value == '') {
-    currentTableData.value = tableData.value
+  if (!searchKey.value) {
+    currentTableData.value = tableData.value;  // 搜索关键字为空时，显示全部数据
+  } else {
+    doSearch(searchKey.value);  // 执行搜索操作
   }
-
-
-})
+});
 
 function doSearch(key) {
-  let data = tableData.value
-// fliter和正则表达式实现模糊搜索
-  let reg = new RegExp(key)
-  currentTableData.value = data.filter(item => reg.test(item.enterprise))
-  console.log('搜索结果:', currentTableData.value) // 添加日志输出
-  totalItems.value = currentTableData.value.length; // 更新总数据条数
+  let data = tableData.value;
+  let reg = new RegExp(key, 'i');  // 创建不区分大小写的正则表达式
+  currentTableData.value = data.filter(item => reg.test(item.enterprise));  // 根据企业名称进行模糊搜索
+  totalItems.value = currentTableData.value.length;  // 更新总数据条数
 }
 
-
-//以下为产业选择
-
+// 产业选择相关操作
 const handleChange = (value) => {
-  console.log('产业名测试',value);
+  console.log('产业名测试', value);
 };
 
 const options = [
-  {
-    label: '上游',
-    children: [
-      {
-        value: '半导体材料',
-        label: '半导体材料',
-      },
-      {
-        value: '半导体设备',
-        label: '半导体设备',
-      },
-      {
-        value: 'IP设计',
-        label: 'IP设计',
-      },
-      {
-        value: '高精度温控系统',
-        label: '高精度温控系统',
-      },
-      {
-        value: '芯片托盘',
-        label: '芯片托盘',
-      },
-      {
-        value: '传动装置',
-        label: '传动装置',
-      },
-      {
-        value: '高精度温控系统',
-        label: '高精度温控系统',
-      },
-    ],
-  },
-  {
-    label: '中游',
-    children: [
-      {
-        value: 'IC制造',
-        label: 'IC制造',
-      },
-      {
-        value: '晶圆制造',
-        label: '晶圆制造',
-      },
-      {
-        value: '刻蚀设备',
-        label: '刻蚀设备',
-      },
-      {
-        value: '薄膜沉积设备',
-        label: '薄膜沉积设备',
-      },
-      {
-        value: '离子注入设备',
-        label: '离子注入设备',
-      },
-    ],
-  },
-  {
-    label: '下游',
-    children: [
-      {
-        value: 'IC封装测试',
-        label: 'IC封装测试',
-      },
-      {
-        value: 'IC模组',
-        label: 'IC模组',
-      },
-      {
-        value: '模拟电路',
-        label: '模拟电路',
-      },
-      {
-        value: '晶体管',
-        label: '晶体管',
-      },
-      {
-        value: '光电子器件',
-        label: '光电子器件',
-      },
-    ],
-  },
-]
+  // 产业选项数据
+];
+
 
 </script>
 

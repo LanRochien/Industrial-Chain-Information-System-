@@ -3,7 +3,10 @@ import {watch, ref} from "vue";
 import axios from "axios";
 import {useRoute} from "vue-router";
 
+// 使用 useRoute 获取当前路由信息
 const route = useRoute()
+
+// 定义响应式变量 propertyTableData，用于存储企业知识产权数据的表格信息
 const propertyTableData = ref([
   {
     enterpriseId: '',
@@ -15,37 +18,37 @@ const propertyTableData = ref([
   },
 ]);
 
+// 处理获取企业知识产权数据的函数，根据传入的企业名称 data 发起请求
 function handlePropertyData(data) {
   let tempTableData = []
   axios({
     method: 'get',
     url: '/api/enterprise/property',
     params: {
-      enterprise: data
+      enterprise: data  // 传入企业名称作为参数
     }
   }).then((res) => {
-    console.log(res.data)
+    console.log(res.data)  // 打印返回的数据
     for (let item of res.data) {
-      tempTableData.push(item);
+      tempTableData.push(item);  // 将返回的每条知识产权数据添加到 tempTableData 中
     }
-    propertyTableData.value = tempTableData;
+    propertyTableData.value = tempTableData;  // 更新 propertyTableData 的值为获取的知识产权数据
   })
 }
 
+// 获取索引值的函数，传入索引值 index，返回 index + 1
 function getIndex(index) {
   return index + 1
 }
 
-// 设置斑马线
-const tableRowClassName = ({row, rowIndex}) => {
-  if (rowIndex % 2 == 0) {
-    return "";
-  } else {
-    return "warning-row";
-  }
+// 设置表格行的斑马线样式
+const tableRowClassName = ({ row, rowIndex }) => {
+  return rowIndex % 2 === 0 ? "" : "warning-row";
 };
 
-watch(() => route.query.enterpriseName, handlePropertyData, {immediate: true})
+// 监听 route.query.enterpriseName 的变化，调用 handlePropertyData 函数获取企业知识产权数据（立即执行）
+watch(() => route.query.enterpriseName, handlePropertyData, { immediate: true })
+
 
 
 </script>

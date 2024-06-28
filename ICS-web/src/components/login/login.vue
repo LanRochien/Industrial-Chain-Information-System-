@@ -3,135 +3,116 @@ import {reactive, ref} from 'vue'
 import axios from '../../api/api.js'
 import {useRouter} from "vue-router";
 
-//定义路由
-const router=useRouter()
-const ruleFormRef = ref()
+// 定义路由
+const router = useRouter(); // 使用Vue Router
+const ruleFormRef = ref(); // 创建ref对象，用于引用表单元素
 
-const user=1
-const admin=0
+const user = 1; // 用户角色
+const admin = 0; // 管理员角色
 
 // 验证用户名
 const validateName = (rule, value, callback) => {
   if (value === '') {
-    callback(new Error('请输入用户名称'));
+    callback(new Error('请输入用户名称')); // 用户名为空时的错误提示
   } else if (value.length < 3 || value.length > 20) {
-    callback(new Error('用户名长度应在3到20个字符之间'));
+    callback(new Error('用户名长度应在3到20个字符之间')); // 用户名长度不符合要求时的错误提示
   } else if (!/^\w+$/.test(value)) {
-    callback(new Error('用户名只能包含字母、数字和下划线'));
+    callback(new Error('用户名只能包含字母、数字和下划线')); // 用户名格式不符合要求时的错误提示
   } else {
-    callback();
+    callback(); // 验证通过
   }
 };
 
 // 验证密码
 const validatePass = (rule, value, callback) => {
   if (value === '') {
-    callback(new Error('请输入登录密码'));
+    callback(new Error('请输入登录密码')); // 密码为空时的错误提示
   } else if (value.length < 6 || value.length > 20) {
-    callback(new Error('密码长度应在6到20个字符之间'));
+    callback(new Error('密码长度应在6到20个字符之间')); // 密码长度不符合要求时的错误提示
   } else if (!/(?=.*[a-zA-Z])(?=.*\d)/.test(value)) {
-    callback(new Error('密码应包含至少一个字母和一个数字'));
+    callback(new Error('密码应包含至少一个字母和一个数字')); // 密码格式不符合要求时的错误提示
   } else {
-    callback();
+    callback(); // 验证通过
   }
 };
 
+// 创建响应式的表单数据对象
 const ruleForm = reactive({
   name: '',
   pass: ''
-})
+});
 
-// 定义数据的验证规则，响应式
-//trigger: 'blur' -> 验证逻辑的触发方式:字段失去焦点时
+// 定义表单数据的验证规则，响应式
 const rules = reactive({
-  name: [{validator: validateName, trigger: 'blur'}],
-  pass: [{validator: validatePass, trigger: 'blur'}],
-})
+  name: [{ validator: validateName, trigger: 'blur' }], // 用户名验证规则
+  pass: [{ validator: validatePass, trigger: 'blur' }], // 密码验证规则
+});
 
-//有效期判断
-
-
-//API: validate 任一表单项被校验后触发
-const submitForm = (formEl,role) => {
+// 表单提交函数，根据用户角色提交表单
+const submitForm = (formEl, role) => {
   if (!formEl) return;
-//没有token怎么收？
+
   formEl.validate((valid) => {
     if (valid) {
-    if  (role==user)
-      {
-        let data={
-          userName:'',
-          password:'',
-        }
-        data.userName=ruleForm.name
-        data.password=ruleForm.pass
+      if (role == user) {
+        let data = {
+          userName: '',
+          password: '',
+        };
+        data.userName = ruleForm.name;
+        data.password = ruleForm.pass;
 
         axios({
           method: 'post',
           url: '/api/user/login',
           data: data,
-
         }).then((response) => {
-          if(response.data.userid)
-          if(response.data.userid != -1)
-          {
-
-          if (timeVerification(response.data.expiration)){
-            //跳转
-              localStorage.setItem('username',response.data.username)
-              localStorage.setItem('expiration',response.data.expiration)
-              localStorage.setItem('flag','true')
-            router.push({
-              path:'/index'
-            })
+          if (response.data.userid && response.data.userid != -1) {
+            if (timeVerification(response.data.expiration)) {
+              // 跳转
+              localStorage.setItem('username', response.data.username);
+              localStorage.setItem('expiration', response.data.expiration);
+              localStorage.setItem('flag', 'true');
+              router.push({
+                path: '/index',
+              });
+            }
+          } else if (response.data.code == -1) {
+            // 用户名或密码错误，弹框
+            ElMessage.error('用户名或密码错误');
+            ruleForm.name = '';
+            ruleForm.pass = '';
           }
-        }
-          if (response.data.code==-1) {
-          //   用户名或密码错误,弹框
-              ElMessage.error('用户名或密码错误')
-            ruleForm.name=''
-            ruleForm.pass=''
-          }
-        }).catch ((error)=>{
-            ElMessage.error('token错误.')
-              localStorage.removeItem('token')
+        }).catch((error) => {
+          ElMessage.error('token错误.');
+          localStorage.removeItem('token');
+        });
+      } else if (role == admin) {
+        let data = {
+          adminName: '1',
+          password: '2',
+        };
+        data.adminName = ruleForm.name;
+        data.password = ruleForm.pass;
 
-          })
-      }
-    else if(role == admin){
-      let data={
-        adminName:'1',
-        password:'2'
-      }
-      data.adminName=ruleForm.name
-      data.password=ruleForm.pass
         axios({
-        method: 'post',
-        url: '/api/admin/login',
-        data: data
-      }).then((res) => {
-        console.log(res.data)
-          if(res.data)
-          {
-            if (res.data.adminid!=-1){
-                localStorage.setItem('username',res.data.adminname)
-                localStorage.setItem('flag','false')
-                router.push({
-                path:'/management'
-              })
-              console.log(res.data)
-
-            }
-            else {
-              ElMessage.error('请检查用户名和密码')
-
-            }
+          method: 'post',
+          url: '/api/admin/login',
+          data: data,
+        }).then((res) => {
+          if (res.data && res.data.adminid != -1) {
+            localStorage.setItem('username', res.data.adminname);
+            localStorage.setItem('flag', 'false');
+            router.push({
+              path: '/management',
+            });
+          } else {
+            ElMessage.error('请检查用户名和密码');
           }
-        })
-            .catch ((error)=>{
-          ElMessage.error('token错误.')
-          localStorage.removeItem('token')
-      })
+        }).catch((error) => {
+          ElMessage.error('token错误.');
+          localStorage.removeItem('token');
+        });
       }
     } else {
       console.log('error submit!');
@@ -142,25 +123,23 @@ const submitForm = (formEl,role) => {
 // 字符串转时间戳函数
 const charToTime = (dateStr) => {
   let date = dateStr.substring(0, 19);
-  // 把字符串 - 替换为 /
+  // 把字符串中的 - 替换为 /
   date = date.replace(/\-/g, "/");
-  return new Date(date).getTime();
+  return new Date(date).getTime(); // 返回时间戳
 };
 
-// 时间检验函数
+// 时间验证函数
 const timeVerification = (responseTimestampStr) => {
   const responseTimestamp = charToTime(responseTimestampStr);
   const currentTimestamp = new Date().getTime();
   const expirationTime = responseTimestamp - currentTimestamp;
-  // 控制台输出测试
+
   console.log(`返回时间戳: ${responseTimestamp}`);
   console.log(`当前时间戳: ${currentTimestamp}`);
-  if (expirationTime < 0) {
-    return false;
-  } else {
-    return true;
-  }
-}
+
+  return expirationTime >= 0; // 如果时间差为负，返回false；否则返回true
+};
+
 
 </script>
 

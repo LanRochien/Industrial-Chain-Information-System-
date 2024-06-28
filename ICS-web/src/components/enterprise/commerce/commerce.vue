@@ -3,41 +3,44 @@ import {ref, watch} from "vue";
 import axios from "axios";
 import {useRoute} from "vue-router";
 
+// 使用 useRoute 获取当前路由信息
 const route = useRoute()
 
-const businessInformationTable = ref(
-    {
-      enterpriseId: '',
-      legalRepresentative: '',
-      businessRegistrationNumber: '',
-      companyType: '',
-      registrationStatus: '',
-      establishmentDate: '',
-      registeredCapital: '',
-      englishName: '',
-      registeredAddress: '',
-      paidInCapital: '',
-      organizationCode: '',
-      businessScope: '',
-    }
-)
+// 定义响应式变量 businessInformationTable，用于存储企业商务信息的表格数据
+const businessInformationTable = ref({
+  enterpriseId: '',
+  legalRepresentative: '',
+  businessRegistrationNumber: '',
+  companyType: '',
+  registrationStatus: '',
+  establishmentDate: '',
+  registeredCapital: '',
+  englishName: '',
+  registeredAddress: '',
+  paidInCapital: '',
+  organizationCode: '',
+  businessScope: '',
+});
 
+// 定义非响应式变量 enterpriseName，用于存储当前企业名称
 let enterpriseName = '';
 
+// 处理获取企业商务信息的函数，根据传入的企业名称 data 发起请求
 function handleCommerceData(data) {
-  enterpriseName = data
+  enterpriseName = data;  // 存储当前企业名称
   axios({
     method: 'get',
     url: '/api/enterprise/commerce',
     params: {
-      enterprise: data
+      enterprise: data  // 传入企业名称作为参数
     }
   }).then((res) => {
-    businessInformationTable.value = res.data
+    businessInformationTable.value = res.data;  // 将返回的企业商务信息更新到 businessInformationTable 中
   })
 }
 
-watch(() => route.query.enterpriseName, handleCommerceData, {immediate: true})
+// 监听 route.query.enterpriseName 的变化，调用 handleCommerceData 函数获取企业商务信息（立即执行）
+watch(() => route.query.enterpriseName, handleCommerceData, { immediate: true })
 
 </script>
 

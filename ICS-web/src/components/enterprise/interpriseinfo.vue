@@ -2,8 +2,12 @@
 import {ref, watch} from 'vue'
 import axios from "axios";
 import {useRoute, useRouter} from 'vue-router'
+// 使用 Vue Router
 const router = useRouter()
+// 使用 useRoute 获取当前路由信息
 const route = useRoute()
+
+// 定义响应式变量 tableData，用于存储企业详细信息的数据对象
 const tableData = ref({
   id: '',
   enterpriseName: '',
@@ -22,8 +26,11 @@ const tableData = ref({
   project: '',
   imageUrl: ''
 });
+
+// 定义响应式变量 enterpriseName，用于存储企业名称
 const enterpriseName = ref()
 
+// 处理企业数据的函数，根据传入的企业名称获取企业详细信息
 function handleEnterpriseData(data) {
   enterpriseName.value = data
   axios({
@@ -33,10 +40,11 @@ function handleEnterpriseData(data) {
       enterprise: data,
     }
   }).then((res) => {
-    console.log(res.data)
-    tableData.value = res.data
+    console.log(res.data) // 打印返回的企业数据
+    tableData.value = res.data // 更新 tableData 的值为返回的企业详细信息
   })
 }
+
 
 watch(() => route.query.enterpriseName, handleEnterpriseData, {immediate: true})
 </script>

@@ -3,25 +3,38 @@
 import {watch ,ref,onMounted} from "vue";
 import {chainName,industryName} from "../../selector/index.js";
 
-const parts=defineProps(['top','mid','bottom'])
-const emit = defineEmits(['to-industries'])
-const topIndustry = ref();
-const midIndustry=ref();
-const bottomIndustry=ref();
-watch(parts,getIndustries)
-function getIndustries(){
-  console.log(parts.top)
-  topIndustry.value=parts.top
-  midIndustry.value=parts.mid
-  bottomIndustry.value=parts.bottom
-}
-function getIndustry(industry){
-  industryName.value=industry
+// 定义组件的 props，包含 'top'，'mid' 和 'bottom' 三个部分
+const parts = defineProps(['top', 'mid', 'bottom'])
 
+// 定义组件的事件，包含 'to-industries' 事件
+const emit = defineEmits(['to-industries'])
+
+// 定义三个响应式变量，用来存储顶部、中部和底部的行业数据
+const topIndustry = ref();
+const midIndustry = ref();
+const bottomIndustry = ref();
+
+// 监听 parts 对象的变化，一旦发生变化就调用 getIndustries 函数
+watch(parts, getIndustries)
+
+// 获取行业数据并更新相应的响应式变量
+function getIndustries() {
+  console.log(parts.top)  // 打印 parts 对象的 top 属性值
+  topIndustry.value = parts.top
+  midIndustry.value = parts.mid
+  bottomIndustry.value = parts.bottom
 }
-onMounted(()=>{
+
+// 更新 industryName 的值
+function getIndustry(industry) {
+  industryName.value = industry
+}
+
+// 组件挂载时调用 getIndustries 函数，初始化响应式变量的值
+onMounted(() => {
   getIndustries()
 })
+
 
 </script>
 

@@ -6,81 +6,70 @@ import axios from '../../api/api.js'
 import {useRouter} from "vue-router";
 import {chainName,industryName} from "../selector/index.js";
 
-const router=useRouter()
+// 使用 Vue Router
+const router = useRouter()
 
-// 公司总数
+// 定义响应式变量来存储公司总数、行业总数和专利总数
 const companyTotal = ref(0);
 const industryTotal = ref(0);
 const patentTotal = ref(0);
-//获取产业链名
-const industrychainName=chainName
 
-// 龙头企业表格
+// 获取产业链名
+const industrychainName = chainName
+
+// 定义响应式变量来存储龙头企业表格数据和市值排名表格数据
 const leadingEnterprisesTableData = ref([]);
 const valueRankTableData = ref([]);
 
-
-
 console.log(leadingEnterprisesTableData);
-
-
-
-
 console.log(valueRankTableData);
 
-// 设置斑马线
-const tableRowClassName = ({row, rowIndex}) => {
-  if (rowIndex % 2 == 0) {
-    return "";
-  } else {
-    return "warning-row";
-  }
+// 设置表格行的样式，奇数行应用 "warning-row" 样式
+const tableRowClassName = ({ row, rowIndex }) => {
+  return rowIndex % 2 == 0 ? "" : "warning-row";
 };
 
-
-// 生成多个产业按钮
+// 生成多个产业按钮的名称列表
 const upButtonNames = ref([]);
-
 const midButtonNames = ref([]);
-
 const downButtonNames = ref([]);
-//产业链切换监听
-watch(industrychainName,handleChainChange)
 
+// 监听产业链名的变化，触发 handleChainChange 函数
+watch(industrychainName, handleChainChange)
 
-function handleIndustry(chain){
-    let buttonList=[]
-    if (chain)
-        for (let item of chain){//处理后端map数据
-            let buttonItem={}
-            for(let it in item){
-
-                buttonItem.name = it
-                buttonItem.count = item[it]
-                buttonList.push(buttonItem)
-            }
-        }
-    return buttonList
-}
-function handleTableData(enterprises,flag){
-  let tableList=[]
-  //flag=0 龙头企业数据获取
-  if (flag==0){
-    for (let data of enterprises){
-        let tableItem={}
-
-        tableItem.name=data.enterpriseName
-      tableItem.rank=data.enterpriseRating
-      tableItem.industry=data.industryName
-      tableItem.value=data.enterprisePerformance
-      tableList.push(tableItem)
+// 处理从后端获取的产业链数据，生成按钮列表
+function handleIndustry(chain) {
+  let buttonList = []
+  if (chain) {
+    for (let item of chain) { // 遍历链数据
+      let buttonItem = {}
+      for (let it in item) { // 处理每个链数据项
+        buttonItem.name = it
+        buttonItem.count = item[it]
+        buttonList.push(buttonItem)
+      }
     }
   }
-  else {
-    for (let data of enterprises) {
-        let tableItem={}
+  return buttonList
+}
 
-        tableItem.name = data.enterpriseName
+// 处理企业数据，生成表格数据列表
+function handleTableData(enterprises, flag) {
+  let tableList = []
+  // flag=0 获取龙头企业数据
+  if (flag == 0) {
+    for (let data of enterprises) {
+      let tableItem = {}
+      tableItem.name = data.enterpriseName
+      tableItem.rank = data.enterpriseRating
+      tableItem.industry = data.industryName
+      tableItem.value = data.enterprisePerformance
+      tableList.push(tableItem)
+    }
+  } else { // 获取市值排名数据
+    for (let data of enterprises) {
+      let tableItem = {}
+      tableItem.name = data.enterpriseName
       tableItem.rank = data.enterpriseRating
       tableItem.industry = data.industryName
       tableItem.value = data.enterpriseMarketvalue
@@ -90,77 +79,85 @@ function handleTableData(enterprises,flag){
   return tableList
 }
 
-
-function handleChainChange(){
-fetchData()
-
+// 处理产业链名变化，触发数据获取
+function handleChainChange() {
+  fetchData()
 }
-function handleRowClick(row){
+
+// 处理表格行点击事件，导航到企业详情页面
+function handleRowClick(row) {
   navToEnterPriseInfo(row.name)
-console.log(row.name)
+  console.log(row.name)
 }
 
-onMounted(()=>{
+// 组件挂载时调用 fetchData 函数，初始化数据
+onMounted(() => {
   fetchData()
 })
 
-async function fetchData(){
+// 异步获取数据
+async function fetchData() {
   // 获取产业链信息
-    axios({
-      method: 'get',
-      url: '/api/industrychain/information',
-      params: {industrychainName:industrychainName.value,}
-    }).then((response) => {
-      if (response.data) {
-        let industry = response.data
-        upButtonNames.value = handleIndustry(industry.top)
-        midButtonNames.value = handleIndustry(industry.mid)
-        downButtonNames.value = handleIndustry(industry.bottom)
-      }
-    })
-   axios({
-    method:'get',
-    url:'/api/industrychain/statistic',
-    params: {industrychainName:industrychainName.value,}
-  }).then((res)=>{
-      if(res.data){
-        companyTotal.value=res.data.enterprisetotal
-        industryTotal.value=res.data.outputtotal
-        patentTotal.value=res.data.patenttotal
-      }
-  })
-  // 获取leader排行榜
-   axios({
-    method:'get',
-    url:'/api/recommend/enterprise/leader',
-       params: {industrychainName:industrychainName.value,}
-  }).then((response)=>{
-    if (response.data){
-      leadingEnterprisesTableData.value=handleTableData(response.data,0)
-    }
-  })
-  //获取市值排行榜
   axios({
-    method:'get',
-    url:'/api/recommend/enterprise/marketvalue',
-      params: {industrychainName:industrychainName.value,}
-  }).then ((response)=>{
-    if (response.data){
-      valueRankTableData.value=handleTableData(response.data,1)
+    method: 'get',
+    url: '/api/industrychain/information',
+    params: { industrychainName: industrychainName.value }
+  }).then((response) => {
+    if (response.data) {
+      let industry = response.data
+      upButtonNames.value = handleIndustry(industry.top)
+      midButtonNames.value = handleIndustry(industry.mid)
+      downButtonNames.value = handleIndustry(industry.bottom)
+    }
+  })
+
+  // 获取统计数据
+  axios({
+    method: 'get',
+    url: '/api/industrychain/statistic',
+    params: { industrychainName: industrychainName.value }
+  }).then((res) => {
+    if (res.data) {
+      companyTotal.value = res.data.enterprisetotal
+      industryTotal.value = res.data.outputtotal
+      patentTotal.value = res.data.patenttotal
+    }
+  })
+
+  // 获取龙头企业排行榜数据
+  axios({
+    method: 'get',
+    url: '/api/recommend/enterprise/leader',
+    params: { industrychainName: industrychainName.value }
+  }).then((response) => {
+    if (response.data) {
+      leadingEnterprisesTableData.value = handleTableData(response.data, 0)
+    }
+  })
+
+  // 获取市值排行榜数据
+  axios({
+    method: 'get',
+    url: '/api/recommend/enterprise/marketvalue',
+    params: { industrychainName: industrychainName.value }
+  }).then((response) => {
+    if (response.data) {
+      valueRankTableData.value = handleTableData(response.data, 1)
     }
   })
 }
 
-function navToIndustries(industry){
-  // industryName.value=industry
+// 导航到产业页面
+function navToIndustries(industry) {
   router.push({
-    path:'enterprise_base',
-    query:{
-      industry:industry
+    path: 'enterprise_base',
+    query: {
+      industry: industry
     }
   })
 }
 
+// 导航到企业详情页面
 function navToEnterPriseInfo(enterpriseName) {
   router.push({
     path: 'enterprise_detail',
@@ -169,9 +166,12 @@ function navToEnterPriseInfo(enterpriseName) {
     }
   })
 }
+
+// 获取索引值
 function getIndex(index) {
-    return index + 1
+  return index + 1
 }
+
 </script>
 
 

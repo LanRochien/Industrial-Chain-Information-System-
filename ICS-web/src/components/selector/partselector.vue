@@ -2,20 +2,21 @@
 import {onMounted} from "vue";
 import  {part} from "./index.js";
 
-const parts=[
+// 定义产业链各部分数据
+const parts = [
   {
-    value:'上游',
-    label:'上游'
+    value: '上游', // 产业链部分的值
+    label: '上游'  // 产业链部分的标签
   },
   {
-    value:'中游',
-    label:'中游'
+    value: '中游', // 产业链部分的值
+    label: '中游'  // 产业链部分的标签
   },
   {
-    value:'下游',
-    label:'下游'
-  },
-]
+    value: '下游', // 产业链部分的值
+    label: '下游'  // 产业链部分的标签
+  }
+];
 
 
 

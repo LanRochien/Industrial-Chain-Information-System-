@@ -3,25 +3,25 @@ import {ref, onMounted, reactive, watch} from "vue";
 import {ElInput, ElMessage} from 'element-plus';
 import axios from "../../../api/api.js";
 
-const isLoading=ref(true)
+const isLoading = ref(true); // 是否正在加载数据的状态
 
-const ruleFormRef = ref();
-const tableData = ref([]);
+const ruleFormRef = ref(); // 表单引用
+const tableData = ref([]); // 表格数据
 
-// 分页
-const currentTableData = ref([])  //当前列表数据
-const currentPage = ref(1)  //当前页码
-const pageSize = 9;
-const totalItems = ref(tableData.value.length) //数据总条数
-const tables = ref([])
+// 分页相关
+const currentTableData = ref([]); // 当前显示的表格数据
+const currentPage = ref(1); // 当前页码
+const pageSize = 9; // 每页显示条数
+const totalItems = ref(tableData.value.length); // 数据总条数
+const tables = ref([]); // 分页显示的数据
 
-//页码变化
+// 处理页码变化
 const handleCurrentChange = page => {
   currentPage.value = page;
   let index = pageSize * (page - 1);
   const nums = pageSize * page;
-  tables.value = []
-  console.log(index, nums, tableData.value.length)
+  tables.value = [];
+  console.log(index, nums, tableData.value.length);
   for (let i = index; i < nums && i < tableData.value.length; i++) {
     if (tableData.value[i]) {
       tables.value.push(tableData.value[i]);
@@ -30,120 +30,113 @@ const handleCurrentChange = page => {
   console.log(tables);
   currentTableData.value = tables.value;
 
-  // // 更新总页数
-  // const totalPages = Math.ceil(totalItems.value / pageSize);
-  // if (currentPage.value > totalPages) {
-  //   currentPage.value = totalPages; // 如果当前页码大于总页数，则调整到最后一页
-  // }
-}
+
+};
 
 // 获取数据
 const getData = () => {
   for (let i = 0; i < pageSize; i++) {
     if (tableData.value[i]) {
-      tables.value.push(tableData.value[i])
+      tables.value.push(tableData.value[i]);
     }
   }
-  currentTableData.value = tables.value
-}
+  currentTableData.value = tables.value;
+};
 
+// 获取管理员数据
 function handleAdminData() {
-  let tempTableData = []
+  let tempTableData = [];
   axios({
     method: 'get',
     url: '/api/manage/getAdmin'
   }).then((res) => {
     for (let item of res.data) {
-        item.password='********'
-      tempTableData.push(item)
+      item.password = '********'; // 隐藏密码信息
+      tempTableData.push(item);
     }
-    tableData.value = tempTableData
-      isLoading.value=false
-  })
+    tableData.value = tempTableData;
+    isLoading.value = false; // 加载完成
+  });
 }
-
-
-
 
 // 发送添加请求
 function handlePostAdd(data) {
-    let admin={
-        adminName:data.name,
-        password:data.password
+  let admin = {
+    adminName: data.name,
+    password: data.password
+  };
+  axios({
+    method: 'post',
+    url: "/api/manage/addAdmin",
+    data: admin
+  }).then((res) => {
+    if (res.data) {
+      console.log(res.data);
+      if (res.data.msg == "添加成功") {
+        tableForm.value.adminId = res.data.data.adminId; // 设置管理员ID
+        tableData.value.push({
+          ...tableForm.value,
+        }); // 添加到表格数据
+        totalItems.value = tableData.value.length;
+        handleCurrentChange(currentPage.value);
+        console.log(tableData.value);
+        ElMessage({
+          message: '添加成功.',
+          type: 'success',
+        });
+      } else {
+        ElMessage.error('错误');
+      }
     }
-    axios({
-        method: 'post',
-        url: "/api/manage/addAdmin",
-        data:admin
-
-    }).then((res) => {
-        if (res.data) {
-            console.log(res.data)
-            if (res.data.msg == "添加成功") {
-                tableForm.value.adminId = res.data.data.adminId; // 设置 userId
-                // 添加到tableData
-                tableData.value.push({
-                    ...tableForm.value,
-                })
-                totalItems.value = tableData.value.length;
-                handleCurrentChange(currentPage.value);
-                console.log(tableData.value)
-                ElMessage({
-                    message: '添加成功.',
-                    type: 'success',
-                })
-            } else {
-                ElMessage.error('错误')
-            }
-        }
-    })
+  });
 }
-watch(tableData, ()=>(handleCurrentChange(currentPage.value)))
 
+// 监听表格数据变化
+watch(tableData, () => (handleCurrentChange(currentPage.value)));
+
+// 组件加载完成后执行获取管理员数据
 onMounted(() => {
-    handleAdminData()
-})
+  handleAdminData();
+});
+
 // 发送删除请求
 function handlePostDelete(data) {
-    let tempTableData = []
+  let tempTableData = [];
 
-    axios({
-        method: 'delete',
-        url: `/api/manage/delAdmin/${data}`,
-    }).then((res) => {
-        if (res.data) {
-            console.log('删除响应测试：', res.data)
-            if (res.data.msg == "删除成功") {
-                ElMessage({
-                    message: '删除成功.',
-                    type: 'success',
-                })
-                for (let item of res.data.data) {
-                    item.password='********'
-                    tempTableData.push(item)
-                }
-                tableData.value = tempTableData
-            } else {
-                ElMessage.error('错误')
-            }
+  axios({
+    method: 'delete',
+    url: `/api/manage/delAdmin/${data}`,
+  }).then((res) => {
+    if (res.data) {
+      console.log('删除响应测试：', res.data);
+      if (res.data.msg == "删除成功") {
+        ElMessage({
+          message: '删除成功.',
+          type: 'success',
+        });
+        for (let item of res.data.data) {
+          item.password = '********'; // 隐藏密码信息
+          tempTableData.push(item);
         }
-    })
+        tableData.value = tempTableData;
+      } else {
+        ElMessage.error('错误');
+      }
+    }
+  });
 }
-// 下面为增加、编辑弹窗
-// 添加弹窗
-const formLabelWidth = '140px'; //宽度
-let dialogFormVisible = ref(false); //控制弹窗是否显示
-let dialogTape = ref('error');  //判断弹窗类型
+
+// 弹窗相关
+const formLabelWidth = '140px'; // 弹窗标签宽度
+let dialogFormVisible = ref(false); // 控制弹窗显示状态
+let dialogTape = ref('error'); // 弹窗类型
 let tableForm = ref({
   id: '',
   name: '',
   password: '',
-})
+});
 
-
-
-
-// 添加操作
+// 打开添加弹窗
 const handleAdd = (data) => {
   dialogTape.value = 'add';
   dialogFormVisible.value = true;
@@ -152,61 +145,54 @@ const handleAdd = (data) => {
   if (ruleFormRef.value) {
     ruleFormRef.value.resetFields();
   }
+};
 
-}
-
-//编辑操作
+// 打开编辑弹窗
 const handleEdit = (index, row) => {
   dialogFormVisible.value = true;
   dialogTape.value = 'edit';
   console.log(row);
-  tableForm.value = {...row};
+  tableForm.value = { ...row };
   // 重置表单验证状态
   if (ruleFormRef.value) {
     ruleFormRef.value.resetFields();
   }
-}
+};
 
-// 变更
+// 弹窗确认操作
 const dialogConfirm = () => {
-  if (!ruleFormRef.value) return
+  if (!ruleFormRef.value) return;
   ruleFormRef.value.validate((valid) => {
     if (valid) {
       dialogFormVisible.value = false;
       // 判断是新增还是编辑
       if (dialogTape.value == 'add') {
-        handlePostAdd(tableForm.value)
+        handlePostAdd(tableForm.value);
       } else {
-        let index = tableData.value.findIndex(item => item.id === tableForm.value.id)
+        let index = tableData.value.findIndex(item => item.id === tableForm.value.id);
         console.log(index);
         // 根据当前索引替换对应数据
-        tableData.value[index] = tableForm.value
-        // handlePostEdit(tableForm.value)
+        tableData.value[index] = tableForm.value;
       }
     } else {
       console.log('表单验证失败');
     }
-  })
-}
-
-
+  });
+};
 
 // 删除操作
 const handleDelete = (index, row) => {
   console.log("删除操作所在行：", row);
-  const deleteIndex = tableData.value.findIndex(item => item.id === row.id)
+  const deleteIndex = tableData.value.findIndex(item => item.id === row.id);
   if (deleteIndex !== -1) {
-    console.log("删除测试");
-    // tableData.value.splice(deleteIndex, 1);
-    handlePostDelete(row.adminId)
+    handlePostDelete(row.adminId); // 发送删除请求
     totalItems.value = tableData.value.length; // 更新总数据条数
     // 更新分页数据
     handleCurrentChange(currentPage.value);
   }
 };
 
-
-// 以下为校验方法
+// 验证规则
 const validateName = (rule, value, callback) => {
   if (value === undefined || value === '') {
     callback(new Error('请输入管理员名称'));
@@ -217,7 +203,7 @@ const validateName = (rule, value, callback) => {
   } else {
     callback();
   }
-}
+};
 
 // 验证密码
 const validatePass = (rule, value, callback) => {
@@ -230,34 +216,33 @@ const validatePass = (rule, value, callback) => {
   } else {
     callback();
   }
-}
+};
 
-// 定义数据的验证规则
-//trigger: 'blur' -> 验证逻辑的触发方式:字段失去焦点时
+// 数据验证规则
 const rules = reactive({
-    adminId: [{validator: validateName, trigger: 'blur'}],
-  password: [{validator: validatePass, trigger: 'blur'}],
-})
+  adminId: [{ validator: validateName, trigger: 'blur' }],
+  password: [{ validator: validatePass, trigger: 'blur' }],
+});
 
-
-// 以下为搜索
-const searchKey = ref()
-currentTableData.value = tableData.value
+// 搜索相关
+const searchKey = ref();
+currentTableData.value = tableData.value;
 
 watch(searchKey, () => {
   if (searchKey.value == '') {
-    currentTableData.value = tableData.value
+    currentTableData.value = tableData.value;
   }
-})
+});
 
+// 执行搜索
 function doSearch(key) {
-  let data = tableData.value
-// fliter和正则表达式实现模糊搜索
-  let reg = new RegExp(key)
-  currentTableData.value = data.filter(item => reg.test(item.name))
-  console.log('搜索结果:', currentTableData.value) // 添加日志输出
+  let data = tableData.value;
+  let reg = new RegExp(key);
+  currentTableData.value = data.filter(item => reg.test(item.name)); // 使用正则表达式进行模糊搜索
+  console.log('搜索结果:', currentTableData.value);
   totalItems.value = currentTableData.value.length; // 更新总数据条数
 }
+
 </script>
 
 <template>

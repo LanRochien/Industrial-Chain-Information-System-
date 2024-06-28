@@ -51,21 +51,26 @@
 import axios from '../../api/api.js'
 import {useRouter} from "vue-router";
 
-const router=useRouter()
-function logOut(){
-  axios({
-      method:'get',
-      url:'api/user/logout'
-  }).then((res)=> {
-          if (res.data) {
+// 使用 Vue Router
+const router = useRouter()
 
-              router.push({
-                  path:'/'
-              })
-          }
-      }
-  )
+// 定义用户注销函数
+function logOut() {
+  // 发送 GET 请求到注销接口
+  axios({
+    method: 'get',
+    url: 'api/user/logout'
+  }).then((res) => {
+    // 如果响应数据存在，表示注销成功
+    if (res.data) {
+      // 使用 Vue Router 导航到首页
+      router.push({
+        path: '/'
+      })
+    }
+  })
 }
+
 </script>
 <style scoped>
 

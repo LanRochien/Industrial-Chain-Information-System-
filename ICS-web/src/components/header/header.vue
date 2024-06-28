@@ -3,39 +3,50 @@ import {ref} from 'vue'
 import {onMounted} from "vue";
 import {onUnmounted} from "vue";
 
-//控制header输出的用户信息是用户还是管理员
-const flag=ref(localStorage.getItem('flag'))
+// 使用 Vue Router
+const router = useRouter()
 
-const props=defineProps({
-  visible:Boolean
+// 定义 flag 变量来控制用户身份信息（用户还是管理员）
+const flag = ref(localStorage.getItem('flag'))
+
+// 定义 props，用于接收 visible 属性
+const props = defineProps({
+  visible: Boolean
 })
 
-const username=localStorage.getItem('username')
-const expiration=localStorage.getItem('expiration')
+// 从 localStorage 中获取用户名和过期时间
+const username = localStorage.getItem('username')
+const expiration = localStorage.getItem('expiration')
+
+// 格式化日期时间，返回年月日时分秒格式的字符串
 function formatDateTimeForHMSS() {
-  let date= new Date()
-  let y = 1900 + date.getYear();
-  let m = "0" + (date.getMonth() + 1);
-  let d = "0" + date.getDate();
-  let h = "0" + date.getHours();
-  let mm = "0" + date.getMinutes();
-  let s = date.getSeconds();
+  let date = new Date()
+  let y = 1900 + date.getYear()
+  let m = "0" + (date.getMonth() + 1)
+  let d = "0" + date.getDate()
+  let h = "0" + date.getHours()
+  let mm = "0" + date.getMinutes()
+  let s = date.getSeconds()
   if (s.toString().length < 2) {
-    s = "0" + s;
+    s = "0" + s
   }
-  return y + "年" + m.substring(m.length - 2, m.length) + "月" + d.substring(d.length - 2, d.length) + "日 " + h.substring(h.length - 2, h.length) + ":" + mm.substring(mm.length - 2, mm.length) + ":" + s;
+  return y + "年" + m.substring(m.length - 2, m.length) + "月" + d.substring(d.length - 2, d.length) + "日 " + h.substring(h.length - 2, h.length) + ":" + mm.substring(mm.length - 2, mm.length) + ":" + s
 }
-const currentTimes = ref();
-let timer
-onMounted(()=>{
-  timer=setInterval(()=>
-  {
-    currentTimes.value=formatDateTimeForHMSS()
-  })
 
+// 定义响应式变量 currentTimes，用来存储当前格式化后的时间字符串
+const currentTimes = ref()
+let timer
+
+// 组件挂载时启动定时器，每秒更新一次当前时间
+onMounted(() => {
+  timer = setInterval(() => {
+    currentTimes.value = formatDateTimeForHMSS()
+  }, 1000)
 })
-onUnmounted(()=>{
-  if (timer){
+
+// 组件卸载时清除定时器
+onUnmounted(() => {
+  if (timer) {
     clearInterval(timer)
   }
 })
