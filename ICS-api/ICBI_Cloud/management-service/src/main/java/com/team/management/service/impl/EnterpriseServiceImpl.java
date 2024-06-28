@@ -1,7 +1,10 @@
 package com.team.management.service.impl;
 
 import com.alibaba.nacos.shaded.org.checkerframework.checker.units.qual.A;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.team.domain.EnterpriseBasic;
 import com.team.management.domain.ResponseResult.EnterpriseResponseResult;
@@ -9,6 +12,7 @@ import com.team.management.domain.pojo.AddEnterprise;
 import com.team.management.domain.pojo.Industry;
 import com.team.management.domain.pojo.Industry_Enterprise;
 import com.team.management.domain.pojo.Tag;
+import com.team.management.domain.utils.PageResult;
 import com.team.management.mapper.EnterpriseMapper;
 import com.team.management.mapper.IndustryMapper;
 import com.team.management.mapper.IndustryName_EnterpriseNameMappper;
@@ -47,13 +51,26 @@ public class EnterpriseServiceImpl
 
 
     @Override
-    public List<AddEnterprise> GetAllEnterprise() {
-        List<AddEnterprise> enterprises = enterpriseMapper.getAllEnterprise();
+    public PageResult GetAllEnterprise(Integer start,Integer limit) {
+
+        //total为查询EnterpriseBasic表中记录的总数。
+        LambdaQueryWrapper<EnterpriseBasic> enterpriseBasicWrapper = new LambdaQueryWrapper<>();
+        Integer total = enterpriseMapper.selectCount(enterpriseBasicWrapper);
+
+        // 计算 offset
+        int offset = start * limit;
+
+        // 使用分页查询
+        List<AddEnterprise> enterprises = enterpriseMapper.getAllEnterprise(limit, offset);
+
+        // 为每个企业添加标签信息
         for (AddEnterprise enterprise : enterprises) {
             List<String> tags = enterpriseMapper.getTagsByEnterpriseId(enterprise.getEnterpriseId());
             enterprise.setTagList(tags);
         }
-        return enterprises;
+
+        // 返回分页结果
+        return new PageResult<>(total,enterprises);
     }
 
 
